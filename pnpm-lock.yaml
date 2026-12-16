@@ -76,8 +76,8 @@ catalogs:
       specifier: 16.1.5
       version: 16.1.5
     nodemailer:
-      specifier: 7.0.12
-      version: 7.0.12
+      specifier: 10.6.6
+      version: 10.6.6
     react:
       specifier: 19.2.4
       version: 19.2.4
@@ -154,7 +154,7 @@ importers:
         version: 16.1.5(@babel/core@7.28.6)(@opentelemetry/api@1.9.0)(@playwright/test@1.65.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       nodemailer:
         specifier: 'catalog:'
-        version: 7.0.12
+        version: 10.6.6
       react:
         specifier: 'catalog:'
         version: 19.2.4
@@ -1362,7 +1362,7 @@ importers:
     dependencies:
       nodemailer:
         specifier: 'catalog:'
-        version: 7.0.12
+        version: 10.6.6
     devDependencies:
       '@kit/eslint-config':
         specifier: workspace:*
@@ -5006,6 +5006,7 @@ packages:
   '@sentry/cli@2.58.4':
     resolution: {integrity: sha512-ArDrpuS8JtDYEvwGleVE+FgR+qHaOp77IgdGSacz6SZy6Lv90uX0Nu4UrHCQJz8/xwIcNxSqnN22lq0dH4IqTg==}
     engines: {node: '>= 10'}
+    deprecated: Use the sentry package instead.
     hasBin: true
 
   '@sentry/core@10.37.0':
@@ -8105,9 +8106,9 @@ packages:
     resolution: {integrity: sha512-6li2QanLsAXpIH2R6j77MzRyvOyrvdTqlKtO4CgBdHGNvN99ZZfyxszHc5o5+IZBWD5u6Hzwg83JoGXmqZNG9Q==}
     engines: {node: '>=18'}
 
-  nodemailer@7.0.12:
-    resolution: {integrity: sha512-H+rnK5bX2Pi/6ms3sN4/jRQvYSMltV6vqup/0SFOrxYYY/qoNvhXPlYq3e+Pm9RFJRwrMGbMIwi81M4dxpomhA==}
-    engines: {node: '>=6.0.0'}
+  nodemailer@10.6.6:
+    resolution: {integrity: sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==}
+    engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
@@ -17152,7 +17153,7 @@ snapshots:
 
   node-releases@2.0.63: {}
 
-  nodemailer@7.0.12: {}
+  nodemailer@10.6.6: {}
 
   normalize-path@3.0.0: {}
 
