@@ -52,7 +52,7 @@
     "@manypkg/cli": "^0.25.1",
     "@turbo/gen": "^2.11.11",
     "cross-env": "^10.0.0",
-    "prettier": "^3.8.1",
+    "prettier": "^3.10.2",
     "turbo": "2.11.11",
     "typescript": "^5.9.3"
   }
