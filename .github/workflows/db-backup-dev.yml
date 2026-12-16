@@ -72,7 +72,7 @@ jobs:
           echo "Backup file verified: $FILEPATH ($FILESIZE bytes)"
 
       - name: Upload to Azure Blob Storage
-        uses: azure/cli@9f7ce6f37c31b777ec6c6b6d1dfe7db79f497956 # v2.2.0
+        uses: azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52 # v3.0.0
         with:
           inlineScript: |
             FILENAME="${{ steps.filename.outputs.filename }}"
@@ -86,7 +86,7 @@ jobs:
             echo "Upload complete: $FILENAME"
 
       - name: Cleanup old backups (30-day retention)
-        uses: azure/cli@9f7ce6f37c31b777ec6c6b6d1dfe7db79f497956 # v2.2.0
+        uses: azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52 # v3.0.0
         with:
           inlineScript: |
             echo "Listing blobs older than 30 days..."
