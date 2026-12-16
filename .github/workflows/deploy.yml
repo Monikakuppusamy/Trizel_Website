@@ -1,0 +1,262 @@
+name: Deploy to Vercel
+
+# Deploys via the Vercel CLI authenticated with a service-account token
+# (VERCEL_TOKEN, owned by developer@malvinscm.com). Because the deploy is
+# performed by the token rather than by the pushing user's linked Vercel
+# account, Vercel's commit-author authorisation check is bypassed — individual
+# contributors never need to be members of the Vercel team. This is the
+# permanent fix for contractor rotation (external dev company transition).
+#
+# The BUILD runs on Vercel's infrastructure (we deliberately do NOT use
+# `vercel build --prebuilt` on the runner): Vercel injects all dashboard
+# environment variables at build time, which is required for NEXT_PUBLIC_* vars
+# (e.g. Supabase URL/key) to be inlined into the client bundle. Building on the
+# runner instead shipped a bundle missing those values and 500'd at runtime.
+#
+# Domains: `dev.trizel.ai` (branch develop) and `qa.trizel.ai` (branch qa) are
+# configured as branch-bound project domains in Vercel, and `trizel.ai` /
+# `www.trizel.ai` are the production domains. Vercel assigns these
+# automatically, so no explicit `vercel alias` step is needed.
+#
+# NOTE: Vercel Git auto-deploy must be DISABLED for this project, otherwise
+# every push deploys twice (once here, once via the Git integration). PR
+# preview deployments from the Git integration can stay enabled.
+#
+# TYPE GATE: `next build` cannot fail on a type error, because
+# apps/web/next.config.mjs sets `typescript: { ignoreBuildErrors: true }`.
+# workflow.yml does run `pnpm run typecheck`, but it is a *separate workflow*
+# and therefore cannot block this one — GitHub's `needs:` only works between
+# jobs in the same file. And vercel.json disables Git auto-deploy for main/qa/
+# develop, so this workflow is the only deploy path and thus the only place a
+# gate can live. Hence the `typecheck` job below, which `deploy` needs.
+# Without it, a type error reaches production unchallenged.
+
+# DISPATCH ONLY since 14 Oct 2026 (TRZ-093), with a repository guard and a scope refusal below.
+#
+# This is the deploy path inherited with the repository: a Vercel service-account token owned by
+# developer@malvinscm.com, deploying into the `malvin-scm` Vercel team, on any push to main, qa or
+# develop. In THIS repository that is a path from a push by any of six contributors to the client's
+# production project. It was inert only because of `allowed_actions: local_only` and the absence of
+# secrets, both of which are about to change.
+#
+# Guards, in order of how loudly they fail:
+#   1. no push trigger, so nothing deploys unasked
+#   2. the deploy guard job, apps/web/scripts/check-deploy-target.mjs (TRZ-249), which refuses unless
+#      the run is in svaanglobaltech/trizel-ai, GITHUB_REF is the chosen environment's branch (a tag of
+#      the same name does not count), the team VERCEL_ORG_ID resolves to (asked of the Vercel API) has
+#      the id SVAAN_VERCEL_TEAM_ID names, and VERCEL_SCOPE is set, is not the client's team and equals
+#      that team's slug. Team ids do not change, so a renamed team or a secret that still points at the
+#      client's team is refused. Any fact it cannot establish refuses.
+#   3. the GitHub Environment's deployment-branch rule (develop -> develop, qa -> qa, Production -> main),
+#      set in repository settings. The guard runs from the dispatched ref, so a branch that edits this
+#      file could drop it; the environment rule is what stops that, and the checklist (A5) requires it.
+#
+# VERCEL_SCOPE and SVAAN_VERCEL_TEAM_ID are GitHub variables (repository or `develop`/`qa`/`Production`
+# environment), not values in this file. Unset, the guard refuses. domestic/docs/develop-provisioning-checklist.md lists every
+# variable and secret this workflow reads.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        type: choice
+        options:
+          - develop
+          - qa
+          - Production
+
+# Cancel in-progress runs for the same branch
+concurrency:
+  group: deploy-${{ github.ref }}-${{ inputs.environment }}
+  # TRZ-085: never cancel a production run, so a refused run started by someone else cannot stop Sai's.
+  cancel-in-progress: ${{ inputs.environment != 'production' && inputs.environment != 'Production' }}
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  # The Vercel team every team-level command is told to use. Set it as a GitHub variable on the
+  # repository or the environment; it must be a Svaan-owned team, and the guard checks that.
+  VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE }}
+  # The id (team_...) of Svaan's Vercel team. The guard refuses any team whose id differs.
+  SVAAN_VERCEL_TEAM_ID: ${{ vars.SVAAN_VERCEL_TEAM_ID }}
+
+jobs:
+  # Refuses before anything is built, so the failure is one readable line rather than a deploy that
+  # half happened. Checked as a STEP and not only as a job-level `if`, because a skipped job reads as
+  # a pass in the checks list and this must read as a refusal.
+  guard:
+    name: ⛔ Deploy guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The chosen environment, so the guard reads the same VERCEL_ORG_ID and VERCEL_TOKEN the deploy will.
+    environment: ${{ inputs.environment }}
+    steps:
+      # TRZ-085: a production run starts only when Sai starts it. Required reviewers on the Production
+      # environment need GitHub Enterprise, which this organisation does not have, so this step is the
+      # human gate. It checks both the person who started the workflow and the person who started this
+      # attempt, so a re-run by someone else is refused too. It runs before any secret is read.
+      - name: Production runs only when Sai starts them (TRZ-085)
+        if: ${{ inputs.environment == 'production' || inputs.environment == 'Production' }}
+        run: |
+          if [ "$RUN_ACTOR" != "sairamamurthy5" ] || [ "$RUN_TRIGGER" != "sairamamurthy5" ]; then
+            echo "::error::Refused: a production run must be started by sairamamurthy5 (started by $RUN_ACTOR, this attempt by $RUN_TRIGGER)."
+            exit 1
+          fi
+          echo "Production run started by sairamamurthy5."
+        env:
+          RUN_ACTOR: ${{ github.actor }}
+          RUN_TRIGGER: ${{ github.triggering_actor }}
+
+      - name: Checkout the guard
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: apps/web/scripts/check-deploy-target.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Refuse any target that is not Svaan's own (TRZ-249)
+        run: node apps/web/scripts/check-deploy-target.mjs
+        env:
+          DEPLOY_TARGET: vercel
+          DEPLOY_ENVIRONMENT: ${{ inputs.environment }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+  # Gate. Must pass before anything is deployed; see TYPE GATE above.
+  typecheck:
+    name: ʦ Type Gate
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Type-checking apps/web needs more than the default heap. At 2048 tsc
+      # dies with `FATAL ERROR: Ineffective mark-compacts near heap limit` and
+      # exits 134 having printed ZERO `error TS` lines - a crash that reads as
+      # a pass to anyone counting errors instead of checking the exit status.
+      # Do not lower this. (Same value as the `typescript` job in workflow.yml.)
+      NODE_OPTIONS: '--max-old-space-size=4096'
+      DO_NOT_TRACK: 1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: lts/*
+          cache: 'pnpm'
+
+      # TRZ-315: a debug or test route blocks the deploy. The web `build` script runs the same check,
+      # but `vercel deploy` builds with the command set in the Vercel dashboard, so the gate does not
+      # rely on it. Node built-ins only, so it runs before install.
+      - name: No debug or test routes in the web app
+        run: node apps/web/scripts/check-no-debug-routes.mjs
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # `pnpm --filter web typecheck` is `tsc --noEmit` under apps/web's own
+      # strict config, and it is clean as of 23 Aug 2026 (measured, and proved
+      # able to fail with planted probes - see
+      # apps/web/docs/build-workaround-and-the-type-gate.md).
+      #
+      # Deliberately NOT the root `pnpm run typecheck`, which is
+      # `turbo typecheck --affected` and can therefore skip apps/web entirely
+      # when Turbo does not consider it affected. A deploy gate must be
+      # unconditional.
+      - name: Typecheck apps/web
+        run: pnpm --filter web typecheck
+
+  deploy:
+    name: Deploy
+    needs: typecheck
+    runs-on: ubuntu-latest
+    # The environment chosen at dispatch, which the guard has already matched against the branch.
+    environment: ${{ inputs.environment }}
+    steps:
+      # TRZ-085: repeated in every job that deploys, because "re-run job" reuses a guard job that passed.
+      - name: Production runs only when Sai starts them (TRZ-085)
+        if: ${{ inputs.environment == 'production' || inputs.environment == 'Production' }}
+        run: |
+          if [ "$RUN_ACTOR" != "sairamamurthy5" ] || [ "$RUN_TRIGGER" != "sairamamurthy5" ]; then
+            echo "::error::Refused: a production run must be started by sairamamurthy5 (started by $RUN_ACTOR, this attempt by $RUN_TRIGGER)."
+            exit 1
+          fi
+        env:
+          RUN_ACTOR: ${{ github.actor }}
+          RUN_TRIGGER: ${{ github.triggering_actor }}
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Resolve target environment
+        id: target
+        run: |
+          # For workflow_dispatch, translate the environment choice to a branch.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            case "${{ github.event.inputs.environment }}" in
+              Production) BRANCH=main ;;
+              qa)         BRANCH=qa ;;
+              *)          BRANCH=develop ;;
+            esac
+          else
+            BRANCH="${{ github.ref_name }}"
+          fi
+
+          if [ "$BRANCH" = "main" ]; then
+            IS_PROD=true
+          else
+            IS_PROD=false
+          fi
+
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "is_prod=$IS_PROD" >> "$GITHUB_OUTPUT"
+          echo "Deploying branch '$BRANCH' (production: $IS_PROD)"
+
+      - name: Staging and develop run without scheduled jobs (TRZ-081)
+        if: steps.target.outputs.is_prod != 'true'
+        run: |
+          # apps/web/vercel.json lists five scheduled jobs, three of them more often than daily. The Vercel
+          # Hobby plan refuses any deploy that carries a job more often than daily, which stopped the first
+          # staging deploy. Staging runs on made-up data and has no mail provider, so those jobs have nothing
+          # to do there. This edits only the copy on this runner and commits nothing; production keeps the
+          # file as it is.
+          jq '.crons = []' apps/web/vercel.json > "$RUNNER_TEMP/vercel.json"
+          mv "$RUNNER_TEMP/vercel.json" apps/web/vercel.json
+          jq -e '(.crons | length) == 0' apps/web/vercel.json
+
+      - name: Install Vercel CLI
+        # Pinned (not @latest): a deploy must not change behaviour because the tool published a new
+        # version. 65.15.0 was published on 12 Nov 2026. Move it on purpose, in a pull request.
+        run: npm install --global vercel@65.15.0
+
+      - name: Deploy to Vercel
+        id: deploy
+        run: |
+          # Build happens on Vercel (no --prebuilt) so dashboard env vars are
+          # injected. main → production; develop/qa → preview (Vercel serves
+          # their branch-bound domains automatically).
+          if [ "${{ steps.target.outputs.is_prod }}" = "true" ]; then
+            URL=$(vercel deploy --prod --scope=${{ env.VERCEL_SCOPE }} --token=${{ secrets.VERCEL_TOKEN }})
+          else
+            URL=$(vercel deploy --scope=${{ env.VERCEL_SCOPE }} --token=${{ secrets.VERCEL_TOKEN }})
+          fi
+          echo "Deployment URL: $URL"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Give the staging deployment a stable address (TRZ-081)
+        # A CLI preview deployment gets a new random address every time, but NEXT_PUBLIC_SITE_URL is baked into
+        # the build and the Supabase Auth redirect list needs one fixed address. When the environment has a
+        # STAGING_ALIAS_HOST variable (a free name under vercel.app, for example my-staging.vercel.app) and this is
+        # not a production deploy, the new deployment is aliased to it. Skipped when the variable is empty.
+        if: steps.target.outputs.is_prod != 'true' && vars.STAGING_ALIAS_HOST != ''
+        run: |
+          vercel alias set "${{ steps.deploy.outputs.url }}" "${{ vars.STAGING_ALIAS_HOST }}" --scope=${{ env.VERCEL_SCOPE }} --token=${{ secrets.VERCEL_TOKEN }}
+          echo "Stable address: https://${{ vars.STAGING_ALIAS_HOST }}"
+
+      - name: Deployment Info
+        run: |
+          echo "Branch: ${{ steps.target.outputs.branch }}"
+          echo "Production: ${{ steps.target.outputs.is_prod }}"
+          echo "Deployment URL: ${{ steps.deploy.outputs.url }}"
+          echo "Triggered at: $(date -u)"

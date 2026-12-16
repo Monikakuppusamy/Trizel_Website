@@ -1,0 +1,20 @@
+{
+  "subject": "Your {{productName}} Subscription is Now Active! ✨",
+  "previewText": "Your subscription is active and ready to use",
+  "heading": "Subscription Activated!",
+  "hello": "Hi {{name}},",
+  "helloGeneric": "Hello,",
+  "activated": "Congratulations! Your subscription for {{accountName}} is now active. You have full access to all {{productName}} features.",
+  "subscriptionDetails": "Active Subscription Details",
+  "plan": "Plan",
+  "price": "Price",
+  "subscriptionId": "Subscription ID",
+  "nextBilling": "Next Billing Date",
+  "featuresUnlocked": "Features Unlocked",
+  "accessInfo": "You now have access to all features included in the {{planName}} plan. Start exploring and make the most of your subscription!",
+  "manageBilling": "Manage Your Subscription",
+  "billingInfo": "Your subscription will automatically renew on the next billing date. You can manage your subscription, update payment methods, or view invoices from your billing dashboard.",
+  "support": "Need help getting started? Our support team is here to assist you. Feel free to reach out with any questions.",
+  "regards": "Welcome aboard!",
+  "team": "The {{productName}} Team"
+}

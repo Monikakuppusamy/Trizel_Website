@@ -1,0 +1,160 @@
+﻿charge_code,charge_name,description,segment,category
+1001,Cargo Rehandling,Charge for re-stuffing or re-stripping work,ORG,Handling and Storage
+1002,Inland Dangerous Goods Surcharge,Charge for handling cargo of a hazardous nature as classified under IMO regulations,ORG,Inland Transport
+1003,Yard Management,Charge for managing the trucks/containers at the yard by directing inbound and outbound trucks from the yard to the docks of the warehouse,ORG,Additional Charge
+1004,Inland Fuel Surcharge - Export,"Charge for inland (truck, rail or barge) fuel costs (including adjustments) at origin",ORG,Inland Transport
+1005,Lashing,Charge for lashing service for break bulk cargo and containers,ORG,Inland Transport
+1006,Lift on-off - Empty,Charge for lifting an empty container on or off the chassis,ORG,Handling and Storage
+1007,Re-labelling,"Charges related to re-labelling (reprinting and replacing of labels, including logistics label, inner carton label, and hangtags) and remarking of cartons",ORG,Additional Charge
+1008,Security Handling Fee,"Charge for providing additional security measures associated with protecting a transport, e.g. armed guards (depending on the geography)",ORG,Additional Charge
+1009,Cargo Release,Charges incurred for releasing of cargo,ORG,Additional Charge
+1010,Storage - CY,Charge for storage of full containers on off-dock depots (outside the terminal) and on inland depots,ORG,Handling and Storage
+1011,Inland FTL - Export,Charge for point-to-point transportation service of full trailer-loads at origin,ORG,Inland Transport
+1012,Trk Waiting Time,Truck wait time at supplier facility,ORG,Inland Transport
+1013,Additional customs Charge,"Charge for additional workload related to Customs, which is not included in standard price, e.g. Additional HS-codes, Additional Containers, Additional Invoices, etc",ORG,Documentation
+1014,Other - Origin,Charge for Ocean-based origin services ,ORG,Other
+1015,Booking Amendment Fee,Charge for amendments made to bookings on shipper request,ORG,Documentation
+1016,Cancellation Fee,Charge for cancellation of services by the shipper,ORG,Documentation
+1017,Certificate of Origin Fee,Charge for issuance or handling a Certificate of Origin,ORG,Documentation
+1018,CFS Receiving Charge,"Charge for receiving and unloading cargo, cargo storage for the agreed number of calendar days, container packing (including handling and labour cost), picking up of empty container from nominated CY, and drayage of laden container from the warehouse to the terminal.",ORG,Handling and Storage
+1019,Customs Clearance,Charge for arranging customs clearance of cargo,ORG,Customs Clearance
+1020,Customs Declaration - Export,Charge for issuance of Export Customs Declaration Form,ORG,Documentation
+1021,Dangerous Goods Documentation Fee,Charge for documentation processing for dangerous cargo,ORG,Documentation
+1022,Shunting,Charge for transport of container from container yard to container freight station and then to the port,ORG,Inland Transport
+1023,Empty Equipment Release,Charge for picking up an empty container from the carrier,ORG,Inland Transport
+1024,Container Haulage,Charge for movement of a full container from an inland point to a port,ORG,Inland Transport
+1025,Phytosanitary Certificate,"Charge for Government authenticated certificate confirming that plants, fruit or vegetables comply with health requirements",ORG,Documentation
+1026,Container Seal Charge,Charge for providing or checking container seals,ORG,Inland Transport
+1027,Documentation Fee,"Carrier SI handling, coordination with carriers to issue carrier BL at origin and release in destination, FCR or HBL issuance, coordination with vendor to collect, validate and send documents to the consignee and the consignee's nominated broker in destination.
+",ORG,Documentation
+1028,Fumigation Fee,"Charge for fumigation when it is requested by shipper or required by government authorities. This includes all expenses related to the fumigation, including transport of cargo to/from the facility",ORG,Handling and Storage Additional
+1029,Late Gate Fee,Charges for receiving containers after deadlines or delivering containers prior to completion of the discharge operation of the vessel from which they originated,ORG,Terminal
+1030,Lift On Lift Off,Charge for lifting a loaded container on or off the chassis,ORG,Handling and Storage
+1031,Tally Charge,"Charge for supervising the loading of a container and certifying what the shipper has declared on his packing list. It includes tally cargo details (PO, item, quantity, cartons), taking pictures after loading, putting canvas net and steel bar after loading, consolidating vendor's commercial documents etc.",ORG,Handling and Storage
+1032,Cargo Management,"Charge for overall cargo management which includes but not limited to  PO management, booking management, carrier management, vendor management, and performing updates to provide the customer visibility on three categories of milestones Origin, PTP and destination milestones
+- coordinating with carrier to reserve vessel space, release qualified empty container, and follow up vessel loading status
+- Coordinating exception follow-up and communication",ORG,Management
+1033,Booking cancellation Fee,Booking cancellation as per customer or Supplier request,ORG,Handling and Storage
+1034,AWB Fee,Charge for issuance of Master and House Airway Bills,ORG,Documentation
+1035,Carrier AMS Amendment Charge,Carrier charge for amendment to the manifest declaration under the US Customs 24hr Advanced Manifest Rule.,ORG,Documentation
+1036,Carrier AMS Filing Charge,Carrier charge for manifest declaration under the US Customs 24hr Advanced Manifest Rule.,ORG,Documentation
+1037,Cargo Sorting Fee,"Charge for sorting cargo in a proper sequence based on  SOP requirement in a warehouse / CFS facility, when cargo is delivered unsorted by vendor ",ORG,Handling and Storage Additional
+1038,CFS Storage Fee,Charge for storage of cargo at origin CFS,ORG,Handling and Storage Additional
+1039,Handling Charge,Charge for any administration charge. This can also be used for handling fees from co-loaders or sub contractors as pass though. ,ORG,Other
+1040,LCL Service Charge,Charge for LCL Value-added services related to consolidation and cargo loading and unloading,ORG,Handling and Storage
+1041,AWB Amendment Fee,Charge for making changes to the Airway Bill,ORG,Documentation
+1042,Road Transport Tolls and Fees,"Charge for Road Toll, Bridge Toll, Parking Fees or other infrastructure related tolls",ORG,Inland Transport
+1043,CFS Handling Fee,"Charge for Origin CFS handling, or co-loader facility handling at origin",ORG,Handling and Storage
+1044,Inland LTL - Export,"Charge for transportation service of less than truck load, where freight from several vendors are loaded together in one truck, at origin",ORG,Inland Transport
+1045,Futile Trip - Origin,Charge failed pickup of container due to cargo not ready,ORG,Inland Transport
+1046,VGM Filing Fee,Charge for submission of Verified Gross Mass (VGM) to the carrier on behalf of the shipper,ORG,Documentation
+1047,VGM Amendment Fee,Charge for amending Verified Gross Mass (VGM) after it has been submitted to the carrier,ORG,Documentation
+2001,Canal Expenses,"All expenses related to the vessel passing through a canal where fees are applied, e.g. the Panama, Suez, Kieler, Bandar Abbas",PTP,Ocean Freight
+2002,Additional Transport Documents,"Charge for additional transport documents (non-standard) that are required to be issued, e.g. Switch B/L in Singapore",PTP,Documentation
+2003,Ocean Freight - 20GP,Carrier charge for handling transportation of cargo from the first port of loading to the final port of discharge,PTP,Ocean Freight
+2004,Bill of Lading Amendment Fee,Carrier charge for amending the original bill of lading (including HBL) once issued. Charge can be also used for amendment of shipping instruction submitted to Non-FMC/Booking Agent,PTP,Documentation
+2005,Ocean Freight - 40GP,Carrier charge for handling transportation of cargo from the first port of loading to the final port of discharge,PTP,Ocean Freight
+2006,Ocean Freight - 40HC,Carrier charge for handling transportation of cargo from the first port of loading to the final port of discharge,PTP,Ocean Freight
+2007,Ocean Freight - DG,Carrier charge for handling transportation of cargo from the first port of loading to the final port of discharge,PTP,Ocean Freight
+2008,Bunker Adjustment Factor,Carrier charge to compensate for fluctuations in the price of vessel fuel (bunker),PTP,Ocean Freight
+2009,Cargo Insurance Premium,"Charge for insurance premium for protecting the cargo, from origin to destination",PTP,Additional Charge
+2010,ISPS / Security Charge,Charge imposed by carrier or terminal to recover costs related to making ships compliant with the International Ship and Port Facility Security (ISPS) Code,PTP,Ocean Freight
+2011,ISPS / Security Charge,Charge imposed by carrier or terminal to recover costs related to making ships compliant with the International Ship and Port Facility Security (ISPS) Code,PTP,Ocean Freight
+2012,Change of Destination,Carrier charge for transporting the container to a destination other than the one mentioned in the original transport document,PTP,Ocean Freight
+2013,Change of Vessel,Carrier charge for changing the vessel of the cargo,PTP,Ocean Freight
+2014,Congestion Surcharge,Surcharge for port or inland congestion,PTP,Ocean Freight
+2015,Dangerous Goods Surcharge - LCL / Air,"Charge for handling cargo of a hazardous nature as classified under IMO, ADR, RID and IATA DGR regulations",PTP,Ocean Freight
+2016,Emergency Bunker Surcharge - FCL,Carrier charge for extraordinary vessel fuel (bunker) cost,PTP,Ocean Freight
+2017,Emergency Bunker Surcharge - LCL,Carrier charge for extraordinary vessel fuel (bunker) cost,PTP,Ocean Freight
+2018,Emergency Risk Surcharge,Carrier charge for carrier risk in handling cargo,PTP,Ocean Freight
+2019,Environmental Fee,Carrier charge for Environmental fees,PTP,Ocean Freight
+2020,HBL fee,Charge for issuance and release fees of HBL at origin and destination,PTP,Documentation
+2021,Booking Fee,Booking fee for shipments under BCO contract,PTP,Management
+2022,Port Security Charge,Charge for port security costs. This charge will not apply for transshipment cargo,PTP,Terminal
+2023,Destination Terminal Handling Charge,Shipping line charges at discharge terminal,PTP,Terminal
+2024,Origin Terminal Handling Charge,"Charge for handling cargo at origin terminal, including basic move to the vessel / aircraft / train",PTP,Terminal
+2025,Overweight Charge,"For Inland Transport: Government Charge applied when gross weight exceeds the weight permitted by local regulations
+For Ocean Transport: Carrier surcharge applied when gross weight exceeds the permitted weight",PTP,Ocean Freight
+2026,Air Freight,Charge for airport to airport freight. ,PTP,Airfreight
+2027,War Risk Surcharge,Carrier charge for transit through areas affected by war,PTP,Ocean Freight
+2028,Air Freight Security Surcharge,"Carrier Charge for Airline Security measures, in case it is not included in Air Freight Rate",PTP,Airfreight
+2029,Air Freight Fuel Surcharge,"Carrier charge for Airline Fuel cost, in case it is not included in Air Freight Rate",PTP,Airfreight
+2030,AIR - Other,Other Charge for Air Freight-based services ,PTP,Other
+2031,Low Sulphur Surcharge,"Carrier charge incurred to cover costs associated with using fuel with low Sulphur content (0.5% or 0.1% for the Emission Control Area (ECA) zones), in line with the IMO2020 regulations",PTP,Ocean Freight
+2032,Dangerous Goods Surcharge - FCL,"Charge for handling cargo of a hazardous nature as classified under IMO, ADR, RID and IATA DGR regulations",PTP,Ocean Freight
+2033,Ocean - Other,Other Charge for ocean Freight-based services ,PTP,Other
+3001,Inland FTL - Import,Charge for point-to-point transportation service of full trailer-loads at destination,DEST,Inland Transport
+3002,Trk Waiting Time - DEST,Charge for having a truck wait times at delivery location,DEST,Inland Transport
+3003,Customs Declaration - Import,Charge for issuance of Import Customs Declaration Form,DEST,Documentation
+3004,Delivery Order," Charge for an order from the consignee, shipper or owner of cargo to a trucking company, terminal operator, carrier or warehouse, to deliver the cargo to another party",DEST,Documentation
+3005,Delivery Order Amendment Fee,Charge for amendments made to Delivery Order,DEST,Documentation
+3006,Off-Terminal Storage,Charge for storing containers at destination to reduce demurrage costs,DEST,Additional Charge
+3007,Electronic Cargo Release,Charge for releasing cargo against an electronic message,DEST,Documentation
+3008,Container Haulage,Charge for movement of a full container from a port to an inland point,DEST,Inland Transport
+3009,Destination Documentation Fee,Charge for documentation processing at destination,DEST,Documentation
+3010,Customs Duty,Government Duty imposed on imports (and sometimes on exports) by the customs authority,DEST,Customs Clearance
+3012,Inland LTL - Import,"Charge for transportation service of less than truck load, where freight from several vendors are loaded together in one truck, at destination",DEST,Inland Transport
+3013,Demurrage Fee,Charges incurred for storage incurred at terminal,DEST,Inland Transport
+3014,Detention Fee,Carrier charge outside of free time,DEST,Inland Transport
+3015,Destination CFS Handling Fee,"Charge for Destination CFS handling, or co-loader facility handling at destination",DEST,Handling and Storage
+3016,Destination CFS Storage Fee,Charge for storage of cargo at destination CFS,DEST,Handling and Storage Additional
+3017,Destination Handling Charge,Charge for any administration charge. This can also be used for handling fees from co-loaders or sub contractors as pass though. ,DEST,Other
+3018,Cargo Rehandling,Charge for re-stuffing or re-stripping work,DEST,Handling and Storage
+3019,Inland Dangerous Goods Surcharge,Charge for handling cargo of a hazardous nature as classified under IMO regulations,DEST,Inland Transport
+3020,Yard Management,Charge for managing the trucks/containers at the yard by directing inbound and outbound trucks from the yard to the docks of the warehouse,DEST,Additional Charge
+3021,Inland Fuel Surcharge - Export,"Charge for inland (truck, rail or barge) fuel costs (including adjustments) at origin",DEST,Inland Transport
+3022,Lashing,Charge for lashing service for break bulk cargo and containers,DEST,Inland Transport
+3023,Lift on-off - Empty,Charge for lifting an empty container on or off the chassis,DEST,Handling and Storage
+3024,Re-labelling,"Charges related to re-labelling (reprinting and replacing of labels, including logistics label, inner carton label, and hangtags) and remarking of cartons",DEST,Additional Charge
+3025,Security Handling Fee,"Charge for providing additional security measures associated with protecting a transport, e.g. armed guards (depending on the geography)",DEST,Additional Charge
+3026,Cargo Release,Charges incurred for container release,DEST,Additional Charge
+3027,Yard Storage,Charge for storage of full containers on off-dock depots (outside the terminal) and on inland depots,DEST,Handling and Storage
+3028,Additional Item Charge,"Charge for additional workload related to Customs, which is not included in standard price, e.g. Additional HS-codes, Additional Containers, Additional Invoices, etc",DEST,Documentation
+3029,Other - Destination,Charge for other destination based services ,DEST,Other
+3030,Cancellation Fee,Charge for cancellation of services by the shipper,DEST,Documentation
+3031,Customs Clearance,Charge for arranging customs clearance of cargo,DEST,Customs Clearance
+3032,Dangerous Goods Documentation Fee,Charge for documentation processing for dangerous cargo,DEST,Documentation
+3033,Shunting,Charge for transport of container from container yard to container freight station and then to the port,DEST,Inland Transport
+3034,Container Seal Charge,Charge for providing or checking container seals,DEST,Inland Transport
+3035,Lift On Lift Off,Charge for lifting a loaded container on or off the chassis,DEST,Handling and Storage
+3036,Road Transport Tolls and Fees,"Charge for Road Toll, Bridge Toll, Parking Fees or other infrastructure related tolls",DEST,Inland Transport
+3037,Futile Trip - Origin,Charge failed pickup of container due to cargo not ready,DEST,Inland Transport
+4001,Management Fee,"Charge for management of cargo, system maintenance, and other administration activities. This includes charges for Control Tower",MGMT,Management
+4002,Advance Charges Paid By Agent,Charge for collecting and paying of pass-through charges on behalf of the shipper,MGMT,Additional Charge
+4003,Cargo Declaration Amendment Fee,Charge for amending cargo declaration documents ,MGMT,Documentation
+4004,Cargo Insurance Management,Charge for enabling the procurement of cargo insurance ,MGMT,Additional Charge
+4005,Collect Acceptance Fee,Charge for arranging collect payment of charges (freight collection fee),MGMT,Other
+4006,Container / Truck Cleaning,"Charge for cleaning the container / truck on request of the shipper, consignee or the carrier",MGMT,Ocean Freight
+4007,Courier Document Fee,Charge for couriering transport documents on request of the customer or Shipper,MGMT,Additional Charge
+4008,Currency Adjustment Factor,Carrier charge applied to offset losses or gains resulting from fluctuations in currency exchange rates,MGMT,Ocean Freight
+4009,Customs Fine,"Penalty imposed by customs for being non-compliant, e.g. for use of wrong HS-code or incorrect data in customs entry",MGMT,Customs Clearance
+4010,Customs Inspection,"Charge for cargo inspection by customs authority, to appraise the cargo for duty purposes, to detect the presence of restricted or prohibited items, and to ensure compliance with all applicable laws",MGMT,Customs Clearance
+4011,Disbursement Fee,Administration fee associated with sums paid on behalf of a customer and subsequently recovered from the customer,MGMT,Other
+4012,Transport Document Amendment Fee,"Charge for amendment of transport documents at the request of the shipper, consignee",MGMT,Documentation
+4013,Transport Document Issuance Fee,"Charge for issuance of transport documents, e.g. CMR for inland haulage, Line franking fee",MGMT,Documentation
+4014,Container Weighing,"Charge for weighing containers by request of the shipper, consignee or their agents (not related to submission of VGM)",MGMT,Handling and Storage
+4015,Packing / Repacking Outer Carton,Charge for adhoc service request from vendor or customer to repack outer carton according to client's SOP requirement (material cost is excluded),MGMT,Handling and Storage
+4016,Classification Charge,Charge for classifying HS codes for the requested product,MGMT,Additional Charge
+4017,FCR Issuance Fee,Charge for issuing Forwarder Cargo Receipt (FCR),MGMT,Documentation
+4018,Labelling,"Charge for printing and placing labels (including logistics labels, inner carton labels, and hangtags), and marking and remarking of cartons",MGMT,Additional Charge
+4019,Palletizing,Charge for stacking cartons on a pallet,MGMT,Handling and Storage Additional
+4020,Survey Report Fee,Charge for conducting or arranging surveys and obtaining survey reports,MGMT,Documentation
+4021,Taxes,Taxes paid to the government authorities on behalf of the customer,MGMT,Other
+4022,Vendor Compliant Program,"Charge for ensuring that the customer's vendors adhere to required guidelines (e.g. Vendor Compliance Program, or similar). This charge covers issuance of vendor introduction letter to new vendors, vendor workshops, communication with vendors and visibility of vendor performance - booking, cargo receipt, shipment and documentation",MGMT,Additional Charge
+4023,X-Ray Scanning Fee,Charge for cargo scanning by x-ray at airport or CFS,MGMT,Additional Charge
+4024,Shrink Wrap,Charge for wrapping the cargo in transparent plastic film. The material cost is included,MGMT,Handling and Storage
+4025,Remarking,Charge for adhoc service request from vendor or customer to correct or change carton mark according to SOP requirement,MGMT,Handling and Storage
+4026,Special Transportation Fee,"Special surcharge for inland transportation, e.g. additional transportation fee during transit, fee for regular or extraordinary equipment rent, such as side-loader or deep-loader",MGMT,Ocean Freight
+4027,SCM - Other,Other Charges related to SCM services,MGMT,Other
+4028,Inland - Other,Other charge related to Inland services ,MGMT,Other
+4029,Warehousing - Other,Other Charges for Warehousing services ,MGMT,Other
+4030,Customs Consulting Fee,"Charge for Customs related activities like improving controls, duty refunds, TCO's etc",MGMT,Additional Charge
+4031,Customs Advance Payment Fee,Advance payment for Customs Duties and Taxes / VAT paid on behalf of the customer,MGMT,Customs Clearance
+4032,Handling In,Charge for all activities at a warehouse related to  goods receipt / unloading,MGMT,Handling and Storage
+4033,Handling Out,Charge for all activities at a warehouse related to goods dispatch / truck loading / container stuffing,MGMT,Handling and Storage
+4034,Warehouse Handling,Charge for all activities at a warehouse  related to  goods receipt and dispatch (other than Handling In and Handling Out) ,MGMT,Handling and Storage
+4035,Container repair,Charge for repairing a damaged container,MGMT,Ocean Freight
+4036,Container Haulage - Admin,"Charge for coordination of trucking, which is being done by the carrier",MGMT,Additional Charge
+4037,Netting,"Charge for fixing a net in the container, to prevent the cartons from falling / toppling over each other",MGMT,Handling and Storage
+3038,Destination Port Charges,Port charges at destination,DEST,Terminal
+9999,Other Charge,Custom charge not in standard list - use charge name to specify,MGMT,Other

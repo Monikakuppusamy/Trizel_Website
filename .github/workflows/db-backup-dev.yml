@@ -1,0 +1,139 @@
+name: Dev Database Backup
+
+# Backs up the Dev Supabase database to Azure Blob Storage
+# Schedule: 6am and 6pm AEST (UTC+10) = 8pm and 8am UTC (previous day)
+# Retention: 30 days — older backups are automatically purged
+
+on:
+  schedule:
+    # 8pm UTC = 6am AEST (next day)
+    - cron: '0 20 * * *'
+    # 8am UTC = 6pm AEST
+    - cron: '0 8 * * *'
+  workflow_dispatch: # Allow manual trigger for testing
+
+# Prevent concurrent backup runs — never cancel a backup in progress
+concurrency:
+  group: db-backup-dev
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Backup Dev Database to Azure
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Generate backup filename
+        id: filename
+        run: |
+          FILENAME="trizel-dev-$(date -u +%Y-%m-%d-%H).dump.gz"
+          echo "filename=$FILENAME" >> "$GITHUB_OUTPUT"
+          echo "Backup filename: $FILENAME"
+
+      - name: Run pg_dump and compress
+        env:
+          PGCONNECT_TIMEOUT: 30
+        run: |
+          FILENAME="${{ steps.filename.outputs.filename }}"
+          echo "Starting pg_dump for Dev database..."
+          pg_dump \
+            --no-owner \
+            --no-acl \
+            --clean \
+            --if-exists \
+            "${{ secrets.SUPABASE_DB_URL_DEV }}" \
+          | gzip > "/tmp/$FILENAME"
+          echo "pg_dump completed."
+
+      - name: Verify backup file
+        run: |
+          FILENAME="${{ steps.filename.outputs.filename }}"
+          FILEPATH="/tmp/$FILENAME"
+
+          if [ ! -f "$FILEPATH" ]; then
+            echo "ERROR: Backup file not found at $FILEPATH"
+            exit 1
+          fi
+
+          FILESIZE=$(stat -c%s "$FILEPATH")
+          echo "Backup file size: $FILESIZE bytes"
+
+          if [ "$FILESIZE" -eq 0 ]; then
+            echo "ERROR: Backup file is empty (0 bytes)"
+            exit 1
+          fi
+
+          echo "Backup file verified: $FILEPATH ($FILESIZE bytes)"
+
+      - name: Upload to Azure Blob Storage
+        uses: azure/cli@9f7ce6f37c31b777ec6c6b6d1dfe7db79f497956 # v2.2.0
+        with:
+          inlineScript: |
+            FILENAME="${{ steps.filename.outputs.filename }}"
+            echo "Uploading $FILENAME to Azure container trizel-dev-backups..."
+            az storage blob upload \
+              --connection-string "${{ secrets.AZURE_STORAGE_CONNECTION_STRING_DEV }}" \
+              --container-name trizel-dev-backups \
+              --name "$FILENAME" \
+              --file "/tmp/$FILENAME" \
+              --overwrite
+            echo "Upload complete: $FILENAME"
+
+      - name: Cleanup old backups (30-day retention)
+        uses: azure/cli@9f7ce6f37c31b777ec6c6b6d1dfe7db79f497956 # v2.2.0
+        with:
+          inlineScript: |
+            echo "Listing blobs older than 30 days..."
+
+            # Calculate the cutoff date (30 days ago) in UTC
+            CUTOFF_DATE=$(date -u -d "30 days ago" +%Y-%m-%dT%H:%M:%SZ)
+            echo "Cutoff date: $CUTOFF_DATE"
+
+            # List all blobs and filter by last-modified date
+            BLOBS_TO_DELETE=$(az storage blob list \
+              --connection-string "${{ secrets.AZURE_STORAGE_CONNECTION_STRING_DEV }}" \
+              --container-name trizel-dev-backups \
+              --num-results 1000 \
+              --query "[?properties.lastModified < '$CUTOFF_DATE'].name" \
+              --output tsv)
+
+            if [ -z "$BLOBS_TO_DELETE" ]; then
+              echo "No blobs older than 30 days found."
+            else
+              echo "Deleting blobs older than 30 days..."
+              while IFS= read -r BLOB_NAME; do
+                if [ -n "$BLOB_NAME" ]; then
+                  echo "Deleting: $BLOB_NAME"
+                  az storage blob delete \
+                    --connection-string "${{ secrets.AZURE_STORAGE_CONNECTION_STRING_DEV }}" \
+                    --container-name trizel-dev-backups \
+                    --name "$BLOB_NAME"
+                fi
+              done <<< "$BLOBS_TO_DELETE"
+              echo "Old backup cleanup complete."
+            fi
+
+      - name: Cleanup temporary files
+        if: always()
+        run: |
+          rm -f /tmp/trizel-dev-*.dump.gz
+          echo "Temporary files cleaned up."
+
+      - name: Notify on failure
+        if: failure()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `DB Backup Failed: Dev (${new Date().toISOString().split('T')[0]})`,
+              body: `Automated database backup for **Dev** environment failed.\n\n**Workflow run:** ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nPlease investigate and resolve immediately to avoid data loss.`,
+              labels: ['bug', 'infrastructure']
+            })

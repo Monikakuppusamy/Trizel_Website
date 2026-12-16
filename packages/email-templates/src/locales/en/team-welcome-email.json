@@ -1,0 +1,33 @@
+{
+  "subject": "Welcome to {{teamName}} on {{productName}}!",
+  "heading": "Welcome to {{productName}}! 🎉",
+  "hello": "Hello {{userName}},",
+  "welcome": "You've been added to {{teamName}} as {{role}}. We're excited to have you on board!",
+  "goToDashboard": "Go to Dashboard",
+  "quickTipsTitle": "Quick Tips to Get Started",
+  "tips": {
+    "uploadInvoices": {
+      "title": "Upload Invoices",
+      "description": "Easily upload freight invoices in PDF, Excel, or CSV format. Our AI will automatically extract key information."
+    },
+    "validateInvoices": {
+      "title": "Validate with One Click",
+      "description": "Use our intelligent validation to check invoices against rate cards and business rules instantly."
+    },
+    "reviewDiscrepancies": {
+      "title": "Review Discrepancies",
+      "description": "Get detailed breakdowns of any issues found, with clear explanations and suggested actions."
+    },
+    "exportReports": {
+      "title": "Export Reports",
+      "description": "Generate comprehensive reports for audit trails, analytics, and reconciliation purposes."
+    }
+  },
+  "needHelp": {
+    "title": "Need Help?",
+    "description": "We're here to support you every step of the way.",
+    "documentation": "Documentation",
+    "contactSupport": "Contact Support"
+  },
+  "footer": "You're receiving this email because you were added to {{teamName}} on {{productName}}."
+}

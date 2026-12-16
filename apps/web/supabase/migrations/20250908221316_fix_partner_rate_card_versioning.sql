@@ -1,0 +1,254 @@
+-- Fix create_rate_card_version function to handle partner relationships
+-- This allows partners to create versions of their own rate cards
+
+DROP FUNCTION IF EXISTS public.create_rate_card_version(uuid, text);
+
+CREATE OR REPLACE FUNCTION public.create_rate_card_version(
+  p_rate_card_id uuid, 
+  p_reason text DEFAULT NULL::text
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_new_rate_card_id uuid;
+  v_current_version integer;
+  v_new_version integer;
+  v_account_id uuid;
+  v_vendor_account_id uuid;
+  v_partner_relationship_id uuid;
+  v_result jsonb;
+  v_has_permission boolean := false;
+  v_new_version_id_text text;
+BEGIN
+  -- Get current rate card details
+  SELECT version_number, account_id, vendor_account_id, rate_card_id, partner_relationship_id
+  INTO v_current_version, v_account_id, v_vendor_account_id, v_new_version_id_text, v_partner_relationship_id
+  FROM rate_cards
+  WHERE id = p_rate_card_id;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Rate card not found';
+  END IF;
+
+  -- Check if user has permission
+  -- Allow if user has permission on the account
+  IF has_permission(auth.uid(), v_account_id, 'rate_cards.manage') THEN
+    v_has_permission := true;
+  -- Allow if user has permission on vendor account (for LSP)
+  ELSIF v_vendor_account_id IS NOT NULL 
+    AND has_permission(auth.uid(), v_vendor_account_id, 'rate_cards.manage') THEN
+    v_has_permission := true;
+  -- Allow if this is a partner rate card and the user is the partner
+  ELSIF v_partner_relationship_id IS NOT NULL THEN
+    SELECT EXISTS(
+      SELECT 1 FROM partner_relationships pr
+      WHERE pr.id = v_partner_relationship_id
+      AND pr.partner_user_id = auth.uid()
+      AND pr.status = 'active'
+    ) INTO v_has_permission;
+  END IF;
+
+  IF NOT v_has_permission THEN
+    RAISE EXCEPTION 'You do not have permission to create versions of this rate card';
+  END IF;
+
+  -- Calculate new version number
+  v_new_version := v_current_version + 1;
+
+  -- Generate new ID for the version
+  v_new_rate_card_id := gen_random_uuid();
+  
+  -- Generate new rate_card_id using the improved function
+  v_new_version_id_text := generate_rate_card_version_id(v_new_version_id_text, v_new_version);
+
+  -- Mark previous versions as not latest
+  UPDATE rate_cards
+  SET is_latest_version = false
+  WHERE (parent_rate_card_id = p_rate_card_id OR id = p_rate_card_id)
+  AND is_latest_version = true;
+
+  -- Create new rate card as a copy
+  INSERT INTO rate_cards (
+    id,
+    account_id,
+    vendor_account_id,
+    rate_card_id,
+    rate_card_name,
+    carrier_id,
+    transport_mode_id,
+    base_currency,
+    comments,
+    version_number,
+    parent_rate_card_id,
+    version_reason,
+    is_active,
+    approval_status,
+    created_by,
+    updated_by,
+    vendor_relationship_id,
+    supplier_code,
+    forwarder_name,
+    effective_from,
+    effective_to,
+    is_latest_version,
+    version_notes,
+    vendor_name,
+    approval_metadata,
+    approval_type,
+    transit_time_days,
+    demurrage_origin_days,
+    detention_origin_days,
+    demurrage_destination_days,
+    detention_destination_days,
+    charge_code_id,
+    is_subcontractor_rate,
+    source_subcontractor_id,
+    source_rate_card_id,
+    applied_markup_percentage,
+    applied_markup_type,
+    has_local_modifications,
+    created_from_template_update,
+    agreement_type,
+    vendor_data,
+    partner_relationship_id
+  )
+  SELECT 
+    v_new_rate_card_id,
+    account_id,
+    vendor_account_id,
+    v_new_version_id_text,
+    rate_card_name,
+    carrier_id,
+    transport_mode_id,
+    base_currency,
+    comments,
+    v_new_version,
+    p_rate_card_id,
+    p_reason,
+    false, -- New versions start as inactive
+    'draft', -- New versions start as draft
+    auth.uid(),
+    auth.uid(),
+    vendor_relationship_id,
+    supplier_code,
+    forwarder_name,
+    effective_from,
+    effective_to,
+    true, -- This is the latest version
+    p_reason,
+    vendor_name,
+    approval_metadata,
+    approval_type,
+    transit_time_days,
+    demurrage_origin_days,
+    detention_origin_days,
+    demurrage_destination_days,
+    detention_destination_days,
+    charge_code_id,
+    is_subcontractor_rate,
+    source_subcontractor_id,
+    source_rate_card_id,
+    applied_markup_percentage,
+    applied_markup_type,
+    has_local_modifications,
+    created_from_template_update,
+    agreement_type,
+    vendor_data,
+    partner_relationship_id
+  FROM rate_cards
+  WHERE id = p_rate_card_id;
+
+  -- Copy lane pairs
+  INSERT INTO rate_card_lane_pairs (
+    rate_card_id,
+    origin_location_id,
+    destination_location_id,
+    origin_unlocode,
+    destination_unlocode,
+    origin_country,
+    destination_country,
+    origin_city,
+    destination_city,
+    transit_time_days,
+    demurrage_origin_days,
+    detention_origin_days,
+    demurrage_destination_days,
+    detention_destination_days,
+    service_type_id,
+    incoterms_id,
+    container_type_id,
+    container_size_id,
+    created_by,
+    updated_by
+  )
+  SELECT 
+    v_new_rate_card_id,
+    origin_location_id,
+    destination_location_id,
+    origin_unlocode,
+    destination_unlocode,
+    origin_country,
+    destination_country,
+    origin_city,
+    destination_city,
+    transit_time_days,
+    demurrage_origin_days,
+    detention_origin_days,
+    demurrage_destination_days,
+    detention_destination_days,
+    service_type_id,
+    incoterms_id,
+    container_type_id,
+    container_size_id,
+    auth.uid(),
+    auth.uid()
+  FROM rate_card_lane_pairs
+  WHERE rate_card_id = p_rate_card_id;
+
+  -- Copy charges
+  INSERT INTO rate_card_charges (
+    rate_card_id,
+    charge_code_id,
+    charge_name,
+    amount,
+    currency,
+    charge_segment,
+    uom,
+    transport_mode,
+    container_type_id,
+    container_size_id,
+    created_by,
+    updated_by
+  )
+  SELECT 
+    v_new_rate_card_id,
+    charge_code_id,
+    charge_name,
+    amount,
+    currency,
+    charge_segment,
+    uom,
+    transport_mode,
+    container_type_id,
+    container_size_id,
+    auth.uid(),
+    auth.uid()
+  FROM rate_card_charges
+  WHERE rate_card_id = p_rate_card_id;
+
+  -- Return the new rate card ID
+  v_result := jsonb_build_object(
+    'new_rate_card_id', v_new_rate_card_id,
+    'version_number', v_new_version,
+    'rate_card_id', v_new_version_id_text
+  );
+
+  RETURN v_result;
+END;
+$$;
+
+-- Grant execute permission to authenticated users
+GRANT EXECUTE ON FUNCTION public.create_rate_card_version(uuid, text) TO authenticated;

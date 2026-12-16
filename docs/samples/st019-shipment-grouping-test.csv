@@ -1,0 +1,4 @@
+PO Number,Shipment Number/HBL/HAWB,MBL/MAWB,Origin Port,Destination Port,Container Number,Booking Date,Empty Pickup Date,Container Loading Date,Gate-In Date,ETD,ATD,ETA,ATA,Customs Clearance Date,Actual Delivery Date,Empty Return Date
+LOV-CN-2601,HBL-T1,MBLTEST-001,CNSHA,AUMEL,CONT-T1A,2026-06-01,,,,2026-06-05,,2026-06-25,,,,
+LOV-CN-2602,HBL-T1,MBLTEST-001,CNSHA,AUMEL,CONT-T1B,2026-06-01,,,,2026-06-05,,2026-06-25,,,,
+LOV-CN-2603,HBL-T2,MBLTEST-001,CNSHA,AUMEL,CONT-T2A,2026-06-02,,,,2026-06-06,,2026-06-26,,,,

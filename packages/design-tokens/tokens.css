@@ -1,0 +1,121 @@
+/*
+ * GENERATED from tokens.json by scripts/build.mjs. Do not edit by hand: edit tokens.json and run
+ *   node packages/design-tokens/scripts/build.mjs
+ * Spec: docs/design-system/DESIGN_SYSTEM.md. Owner: Sai (CODEOWNERS).
+ * This is the one file in the repository where a colour literal or a font name may be written.
+ */
+
+:root {
+  /* Brand */
+  /* Trizel Blue is the only accent. Brand Book v1.0. */
+  --trizel-blue: #0076CC;
+  --trizel-blue-hover: #0063AD;
+  --trizel-blue-wash: #EAF4FC;
+
+  /* Text */
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-tertiary: #94A3B8;
+  --on-accent: #FFFFFF;
+
+  /* Surfaces and lines */
+  --canvas: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-muted: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --white: var(--canvas);
+
+  /* Status */
+  /* Green, amber and red mean status and only status. They never decorate. The ink and border tokens have no dark value yet: dark mode must not ship until they do (CR-99). */
+  --ok: #10B981;
+  --ok-wash: #ECFDF5;
+  --ok-ink: #047857;
+  --ok-border: #A7F3D0;
+  --warn: #F59E0B;
+  --warn-wash: #FFFBEB;
+  --warn-ink: #B45309;
+  --warn-border: #FDE68A;
+  --error: #EF4444;
+  --error-wash: #FEF2F2;
+  --error-ink: #B91C1C;
+  --error-border: #FCA5A5;
+  --info: var(--trizel-blue);
+  --info-wash: #F0F8FF;
+  --info-ink: var(--trizel-blue-hover);
+  --info-border: #B0D7F5;
+
+  /* Honesty bar */
+  /* The strip that states sync and connection state. It sits on ink so it never competes with content. */
+  --bar-bg: #0F172A;
+  --bar-text: #E6EDF7;
+  --bar-action: #7CC0F5;
+
+  /* Type */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Inter', system-ui, sans-serif;
+  --font-email: Inter, Arial, Helvetica, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-h2: 24px;
+  --font-size-h1: 32px;
+  --font-size-metric: 36px;
+  --font-size-display: 40px;
+
+  /* Space, shape, elevation, motion, layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+  --icon-stroke: 1.75px;
+  --shadow-menu: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-dialog: 0 16px 40px rgba(15, 23, 42, 0.25);
+  --focus-ring: 0 0 0 3px var(--trizel-blue-wash);
+  --motion: 150ms ease-out;
+  --topbar-height: 56px;
+  --rail-width: 224px;
+}
+
+/* Dark mode: brand navy, never black. Only tokens with a dark value are redefined. */
+:root[data-theme='dark'],
+.dark {
+  /* Brand */
+  --trizel-blue: #3B9BE8;
+  --trizel-blue-hover: #7CC0F5;
+  --trizel-blue-wash: #11283F;
+  /* Text */
+  --text-primary: #E6EDF7;
+  --text-secondary: #C3CFE0;
+  --text-muted: #8FA1B8;
+  --text-tertiary: #5F7290;
+  --on-accent: #0B1628;
+  /* Surfaces and lines */
+  --canvas: #0B1628;
+  --bg-subtle: #10203A;
+  --bg-muted: #152742;
+  --border: #24344F;
+  /* Status */
+  --ok: #34D399;
+  --ok-wash: #0F2F28;
+  --warn: #FBBF24;
+  --warn-wash: #2F2610;
+  --error: #F87171;
+  --error-wash: #331A1F;
+  --info-wash: #11283F;
+  /* Honesty bar */
+  --bar-bg: #020617;
+  --bar-text: #E6EDF7;
+  --bar-action: #7CC0F5;
+}

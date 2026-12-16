@@ -1,0 +1,16 @@
+{
+  "subject": "Rate Card Approval Required: {{rateCardName}}",
+  "heading": "Rate Card Approval Request",
+  "hello": "Hello {{approverName}},",
+  "helloNoName": "Hello,",
+  "hasSubmitted": "has submitted a rate card",
+  "forApproval": "for approval for",
+  "rateCardDetails": "Rate Card Details",
+  "rateCardName": "Rate Card Name",
+  "vendor": "Vendor",
+  "effectivePeriod": "Effective Period",
+  "messageFromVendor": "Message from Vendor",
+  "reviewRateCard": "Review Rate Card",
+  "expiresOn": "This approval link expires on {{expiryDate}}",
+  "questions": "If you have any questions, please contact"
+}

@@ -1,0 +1,14 @@
+{
+  "subjectApproved": "Your {{productName}} account for {{companyName}} is approved",
+  "subjectRejected": "Your {{productName}} account application for {{companyName}}",
+  "headingApproved": "Application Approved",
+  "headingRejected": "Application Not Approved",
+  "accountTypeShipper": "shipper",
+  "accountTypeLsp": "logistics provider (LSP)",
+  "introApproved": "Good news: your {{accountType}} account application for {{companyName}} has been approved. Sign in to complete the activation of your account; you will have full access once it is active.",
+  "introRejected": "Thank you for applying for a {{accountType}} account for {{companyName}}. After review, we are not able to approve the application.",
+  "reasonHeading": "Reason",
+  "signIn": "Sign in",
+  "nextStepsRejected": "If you think this is a mistake, or the reason above can be put right, please reply to this email or contact our support team.",
+  "autoNotice": "This is an automated message about your account application."
+}

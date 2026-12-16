@@ -1,0 +1,43 @@
+{
+  "_about": "TRZ-314. Every place that creates the service-role client and that no entry in gate-census.json reaches, keyed file#declaration (file#<module> for code outside any declaration), with the gate that stands before it and why the caller's own session is not enough. Checked by check-service-role-sites.mjs: an unlisted call site fails, and so does a line whose call site is gone or that a census entry now reaches. A gap is a current failure, owned by a task.",
+
+  "apps/web/app/(auth)/vendor-onboarding/page.tsx#getInvitationDetails": { "gate": "token", "reason": "reads the vendor invitation by the invitation_token in the link; the invitee is not signed in and holds no row" },
+  "apps/web/app/(auth)/vendor-onboarding/page.tsx#checkUserExists": { "gate": "token", "reason": "asks whether a personal account exists for the email of the invitation the token named, to choose sign-in or sign-up; the invitee is not signed in" },
+  "apps/web/app/approve/page.tsx#ApprovalResponseFormWrapper": { "gate": "token", "reason": "the approver is reached by an emailed link and is not signed in; the approval is found by its token" },
+  "apps/web/app/approve/rate-card/page.tsx#RateCardApprovalFormWrapper": { "gate": "token", "reason": "the approver is reached by an emailed link and is not signed in; the rate card approval is found by its token" },
+  "apps/web/app/approve/rate-card/[id]/page.tsx#RateCardDetailsWrapper": { "gate": "token", "reason": "shows the card to the approver the token names, who is not signed in" },
+  "apps/web/app/home/[account]/rate-cards/[id]/approve/page.tsx#verifyApprovalToken": { "gate": "token", "reason": "finds the approval by its token or id; the token column is not readable by a signed-in session (20261127140000), so only the service role can match it" },
+  "apps/web/app/claim-business/[token]/page.tsx#getInvitationDetails": { "gate": "token", "reason": "reads the claim invitation by invite_token in the link, before the claimant holds any row" },
+  "apps/web/app/join/page.tsx#JoinTeamAccountPage": { "gate": "token", "reason": "reads the team invitation by invite_token (getInvitation takes the admin client by design: the invitee is not a member yet)" },
+  "apps/web/app/auth/accept-partner-invitation/page.tsx#AcceptPartnerInvitationPageContent": { "gate": "token", "reason": "reads the partner invitation by invitation_token in the link, before the partner holds any row" },
+  "apps/web/app/auth/sign-up/page.tsx#SignUpPage": { "gate": "token", "reason": "sign-up is by invitation only (TRZ-316): loads the open invitation the link's token names, for a visitor who is not signed in" },
+
+  "apps/web/app/admin/account-applications/[type]/[id]/_lib/server/get-application-details.ts#getApplicationDetails": { "gate": "super-admin", "reason": "super-admin review of an applicant's account, across tenants" },
+  "apps/web/app/admin/account-applications/_lib/server/get-account-applications.ts#getAccountApplications": { "gate": "super-admin", "reason": "super-admin list of account applications, across tenants" },
+  "apps/web/app/admin/accounts/[id]/billing/page.tsx#AdminAccountBillingPage": { "gate": "super-admin", "reason": "super-admin view of any account's billing" },
+  "apps/web/app/admin/accounts/[id]/usage/page.tsx#AdminAccountUsagePage": { "gate": "super-admin", "reason": "super-admin view of any account's usage" },
+  "packages/features/admin/src/components/admin-account-page.tsx#PersonalAccountPage": { "gate": "super-admin", "reason": "super-admin view of any personal account, rendered by app/admin/accounts/[id]/page.tsx" },
+
+  "apps/web/app/home/[account]/assigned-pos/_lib/server/assigned-po-queries.ts#getAssignedPos": { "gate": "permission", "reason": "after has_role_on_account on the LSP, reads the shipper-owned purchase orders and rate cards assigned to it, which the LSP's session cannot read" },
+  "apps/web/app/home/[account]/invoices/[id]/_components/invoice-detail-view.tsx#getInvoiceTasks": { "gate": "permission", "reason": "after has_permission on the invoice's account, reads the names of the members tasks are assigned to" },
+  "apps/web/app/home/[account]/purchase-orders/_lib/server/po-assignable-vendors.ts#getAssignableVendorsForPos": { "gate": "permission", "reason": "after canAccess / has_role_on_account on the shipper, reads vendor and LSP accounts and their rate cards across tenants to offer them for assignment" },
+  "apps/web/app/home/[account]/purchase-orders/_lib/server/po-assignment-queries.ts#getMatchingVendorLanesForPo": { "gate": "permission", "reason": "after canAccess / has_role_on_account on the shipper, reads vendor rate cards across tenants to match lanes" },
+  "apps/web/app/home/[account]/purchase-orders/_lib/server/po-lsp-directory.ts#getShipperLspDirectory": { "gate": "permission", "reason": "after canAccess / has_role_on_account on the shipper, reads its vendor relationships' LSP names" },
+
+  "packages/database-webhooks/src/server/services/database-webhook-handler.service.ts#DatabaseWebhookHandlerService": { "gate": "secret", "reason": "the database webhook: the signature is verified before the client is created, and the event is a server-to-server call with no user" },
+  "apps/web/supabase/functions/process-invoice/index.ts#<module>": { "gate": "secret", "reason": "guardInvoiceRequest decides first: the service role key as bearer, or a user token holding invoices.process on the account in the body" },
+  "apps/web/supabase/functions/process-pending-invoices/index.ts#<module>": { "gate": "secret", "reason": "classifyCaller decides first (handler.ts): the service role key as bearer, or a user token holding invoices.process on the account in the body" },
+  "apps/web/supabase/functions/process-pending-invoices/handler.ts#handleProcessPendingInvoices": { "gate": "secret", "reason": "classifyCaller decides before the database is touched: the service role key as bearer, or a user token holding invoices.process on the named account" },
+  "packages/cms/supabase/src/supabase-cms-client.ts#SupabaseCmsClient": { "gate": "public", "reason": "the blog's content reader: published posts are public, and the writes are the Keystatic admin's, behind the /keystatic super-admin check in proxy.ts" },
+  "packages/supabase/src/get-secret-key.ts#getSupabaseSecretKey": { "gate": "internal", "reason": "the getter getSupabaseServerAdminClient reads the key through; it creates no client and no caller reaches it but that wrapper" },
+  "packages/supabase/src/get-secret-key.ts#message": { "gate": "internal", "reason": "the error text naming the missing setting, beside getSupabaseSecretKey; it reads nothing" },
+
+  "apps/web/supabase/functions/process-incoming-emails/index.ts#<module>": { "gate": "secret", "reason": "classifyCaller decides before any mail is read: the service role key as bearer (the process-emails cron), every account; or a user token holding invoices.process on the account in the body, that account's mail only" },
+  "apps/web/supabase/functions/process-incoming-emails/index.ts#supabaseAdmin": { "gate": "secret", "reason": "the client the handler above uses, after its caller check" },
+  "apps/web/app/home/[account]/invoices/_lib/server/invoice-audit-trail.ts#getInvoiceAuditTrail": { "gate": "gap", "owner": "TRZ-314", "reason": "reads the names of the accounts in an invoice's audit trail with no check of its own; the page's caller check is not visible here" },
+  "apps/web/app/home/[account]/invoices/_lib/server/validation-notification.service.ts#sendPendingRateCardNotification": { "gate": "gap", "owner": "TRZ-314", "reason": "writes notifications for an invoice's account members; its caller's gate is not visible to the census" },
+  "apps/web/app/home/[account]/rate-cards/_lib/pending-carrier-notification.ts#notifyAdminOfPendingCarriers": { "gate": "gap", "owner": "TRZ-314", "reason": "writes notifications to the platform admins about pending carriers; its caller's gate is not visible to the census" },
+  "apps/web/app/home/[account]/shipments/[shipmentId]/page.tsx#ShipmentDetailPage": { "gate": "gap", "owner": "TRZ-314", "reason": "reads account names for the shipment's parties after only requireUser; row security on the shipment itself decides what the page shows, the names are read past it" },
+  "apps/web/app/home/[account]/vendors/_components/vendors-list.tsx#VendorsList": { "gate": "gap", "owner": "TRZ-314", "reason": "reads vendor accounts and their memberships with no check of its own" },
+  "apps/web/app/onboarding/lsp/page.tsx#LSPOnboardingPage": { "gate": "gap", "owner": "TRZ-314", "reason": "after auth.getUser only, reads accounts and vendor relationships and inserts during LSP onboarding" }
+}

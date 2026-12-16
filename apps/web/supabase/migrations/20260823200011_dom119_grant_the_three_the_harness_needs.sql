@@ -1,0 +1,88 @@
+-- 119 · TRZ-PLT · the three functions the test harness needs, granted where grants belong.
+--
+-- Half of a pair. The other half removes the function-grant loop from
+-- migrations/grants/GRANT-BRIDGE.sql, which granted `authenticated` EXECUTE on THIRTY functions to
+-- serve the THREE below. Read that file's header for the measurement; this one exists because
+-- those three grants have to come from somewhere, and a migration is where this lane's other 124
+-- function grants already come from.
+--
+--   public.gst_state_code(p_state text)                  dom070 · immutable, INVOKER
+--   public.trz_personas_for_role(p_role text)            dom062 · immutable, INVOKER
+--   public.seed_default_tenant_config(p_account_id uuid) dom004 · volatile,  INVOKER
+--
+-- Those three dom numbers are the file that DEFINES each one, read out of the migration directory
+-- with the comment-safe scanner rather than off a catalogue: no migration alters any of them and
+-- no migration other than this one grants any of them, which is the claim the next section rests
+-- on. An earlier draft of this header said dom028 and dom077, from memory, and both were wrong.
+--
+-- ── WHY THEY WERE MISSING, WHICH IS NOT INTERESTING, AND WHY IT WENT UNNOTICED, WHICH IS ──────
+-- Their own migrations simply did not grant them. That is an oversight of the ordinary kind: of
+-- this lane's 125 function names, 104 already carried an explicit `grant execute ... to
+-- authenticated, service_role` and these three were among the 21 that did not. Counted over the
+-- migration directory with the comment-safe scanner, before and after: 104 -> 107 granted, 21 ->
+-- 18 ungranted, 124 -> 127 grant statements.
+--
+-- It went unnoticed because something else kept granting them. Until PR #73 that was step 5's
+-- blanket `grant execute on all functions in schema public to authenticated, anon, service_role`;
+-- after #73 it was the grant bridge's repair loop. Either way the suites passed, so nobody had to
+-- find out that five of them depend on a grant no migration makes. Measured by taking the grant
+-- away: com_cross_tenant_rls, cus_customer_master and gst_customer_tax_identity fail on
+-- `permission denied for function gst_state_code`, flt_fleet_management on
+-- `trz_personas_for_role`, and rdy_tenant_provisioning on `seed_default_tenant_config`.
+--
+-- ── ALL THREE ARE SECURITY INVOKER, WHICH IS WHY THIS GRANT IS SAFE AND SMALL ────────────────
+-- Checked rather than assumed: `prosecdef=false` for all three. So EXECUTE does not hand the
+-- caller anybody else's privileges - the body runs as the caller, and every RLS policy and
+-- restrictive gate that applies to the caller still applies inside it. The two immutable ones are
+-- pure lookups over literals, with no table of any kind in either body: a GST state code from a
+-- state name, and the field personas an account role projects to.
+-- `seed_default_tenant_config` writes, and dom075's write gate on public.tenant_config is
+-- what decides whether the write lands - unchanged by this grant, precisely because the function
+-- is INVOKER.
+--
+-- It also means they do not enter scripts/rls-coverage-audit.sql check f at all: that census is
+-- SECURITY DEFINER functions only, so UNGATED_DEFINER stays asserted at zero and this file moves
+-- no ceiling of its own. The platform half of the census falls 91 -> 80, and that is the bridge
+-- change rather than this one.
+--
+-- This file also carries one COMMENT correction, at the bottom, for the one catalogue comment the
+-- bridge change makes false. It changes no privilege and no body.
+--
+-- ── WHY NOT LEAVE IT TO THE BRIDGE ───────────────────────────────────────────────────────────
+-- Because the bridge cannot tell the difference between a grant production holds out of band and
+-- a grant nobody ever meant to exist, and it said so in its own header before any of this. Having
+-- it supply these three meant it also supplied twenty-seven others, two of which are cron
+-- functions whose whole bodies are unscoped global mutations
+-- (docs/SEC-finding-platform-definer-functions.md). A grant that a suite genuinely needs belongs
+-- in a migration, where it is reviewed, named and reversible, and where the next reader can see
+-- WHY it exists.
+
+grant execute on function public.gst_state_code(text) to authenticated, service_role;
+grant execute on function public.trz_personas_for_role(text) to authenticated, service_role;
+grant execute on function public.seed_default_tenant_config(uuid) to authenticated, service_role;
+
+-- ── AND ONE COMMENT THE SIBLING CHANGE MAKES FALSE ───────────────────────────────────────────
+-- dom089's comment on public.trz_seed_assign_mawb gives the harness's blanket grant as the REASON
+-- its auth.uid() gate has to exist:
+--
+--     'Two things keep a session out: it is revoked from every role, AND it refuses outright when
+--      auth.uid() is not null - because the clean-room harness grants EXECUTE on every public
+--      function to authenticated, so the revoke alone does not hold during a test run.'
+--
+-- That clause stops being true the moment the grant bridge's function half comes out, and a
+-- catalogue comment that explains a gate by a condition that no longer holds is the kind of lie
+-- this lane keeps finding in its own work. Migrations are append-only here, so the correction is a
+-- comment statement rather than an edit to dom089.
+--
+-- The gate itself is NOT being relaxed and the sentence is not simply deleted, because the gate is
+-- still the only testable half. Measured on a copy of a migrated clean room, 14 Oct, by taking each
+-- half away in turn and re-running migrations/tests/mas_master_shipments.test.sql:
+--
+--   grant EXECUTE back, as the old loop did  -> MOD-09 and WR-08 red, WR-08b green
+--   delete the auth.uid() gate               -> WR-08b red, WR-08 STILL GREEN
+--
+-- The second line is why that suite's single WR-08 had to become two: with the grant gone the
+-- direct call is refused by the catalogue, `permission denied for function` is ALSO SQLSTATE 42501,
+-- and an assertion matching the code alone would have gone on passing with the gate deleted.
+comment on function public.trz_seed_assign_mawb(uuid, uuid, text, uuid, timestamptz) is
+  'AT-OPS-011 · the seed''s way in. Same implementation as public.assign_mawb without the session gates. Two things keep a session out, and dom119 corrected what dom089''s comment said about the first. ONE: no role holds EXECUTE. dom089''s `revoke all ... from public` is not what achieves that - PUBLIC had already lost EXECUTE to the bootstrap''s default privileges, so that statement changes no ACL at all - it is achieved by no migration ever granting it, and until dom119 the clean-room harness granted it back anyway (step 5''s blanket grant, then GRANT-BRIDGE.sql''s repair loop), which is what dom089''s comment described. TWO: it refuses outright when auth.uid() is not null, which holds whatever the ACL says and is the only half that can be tested. mas_master_shipments.test.sql MOD-09 records the first and WR-08b proves the second, through a SECURITY DEFINER caller owned by the same role so the nested call is checked against the owner and reaches the body. A fixture may backdate mawb_assigned_at; it may not skip the events.';

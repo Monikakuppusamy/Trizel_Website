@@ -1,0 +1,63 @@
+{
+  "editSection": {
+    "cannotEditTooltip": "Invoice is {{status}} and cannot be edited",
+    "saving": "Saving...",
+    "saveSuccess": "Changes saved",
+    "saveError": "Failed to save changes",
+    "saveErrorWithReason": "Failed to save: {{reason}}",
+    "header": {
+      "saving": "Saving header...",
+      "success": "Invoice header updated"
+    },
+    "tax": {
+      "saving": "Saving tax info...",
+      "success": "Tax info updated"
+    },
+    "voyage": {
+      "saving": "Saving voyage details...",
+      "success": "Voyage details updated"
+    },
+    "container": {
+      "saving": "Saving container details...",
+      "success": "Container details updated"
+    },
+    "exchange": {
+      "saving": "Saving exchange rate...",
+      "success": "Exchange rate updated"
+    },
+    "route": {
+      "saving": "Saving route timeline...",
+      "success": "Route timeline updated"
+    },
+    "multiCurrency": {
+      "saving": "Saving multi-currency line items...",
+      "success": "Multi-currency line items updated"
+    }
+  },
+  "correctedBadge": {
+    "tooltip": "Corrected by {{user}} {{timeAgo}}",
+    "unknownUser": "unknown"
+  },
+  "lineItems": {
+    "addRow": "Add Line Item",
+    "deleteRow": "Delete row",
+    "saveAll": "Save All Line Item Changes",
+    "savingAll": "Saving line items..."
+  },
+  "multiCurrency": {
+    "missingRatesWarning": "Grand total excludes {{count}} unconverted line(s): {{codes}}"
+  },
+  "statusLabels": {
+    "received": "Received",
+    "processing": "Processing",
+    "extracted": "Extracted",
+    "validated": "Validated",
+    "discrepancy_found": "Discrepancy",
+    "approved": "Approved",
+    "disputed": "Disputed",
+    "paid": "Paid"
+  },
+  "statusDescriptions": {
+    "extracted": "AI extraction complete. Awaiting validation against rate cards."
+  }
+}

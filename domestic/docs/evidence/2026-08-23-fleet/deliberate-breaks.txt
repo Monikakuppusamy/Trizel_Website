@@ -1,0 +1,92 @@
+TRZ-FLT · AT-OPS-015 · nerv/SESSIONS.md rule 12: before trusting any green, make it go red on purpose.
+
+Nine breaks, each one removing exactly one thing this lane added, then restored. Produced by the
+lane's own script against the working database; the CONTROL at the bottom is the same suite after
+every restore, and it is the thing that has to be 76/76 for any of the reds above to mean anything.
+
+TWO THINGS THIS FILE'S OWN FIRST RUN FOUND, which are the reason it is worth reading:
+
+  · The restore was incomplete. BREAK 2 and BREAK 7 replace functions dom080 owns
+    (trz_require_any, trz_outside_party_role), and the restore only re-applied dom093 and dom094.
+    So the damage LEAKED: every later break showed 13 extra reds it had not caused, and the control
+    finished at ok=63 not-ok=13. The control caught it. A break harness without a control is a
+    harness that reports somebody else's damage as your proof.
+
+  · BREAK 1 does not reach its plan line, and that is honest rather than a defect. With the write
+    gate gone, the driver seat's UPDATE actually renames `Flt Subcontracted` to `RLS Overwrite`
+    (which is what it did on the real demo tenant before dom093 — measured: UPDATE 1). Every later
+    assertion that looks that driver up by name then finds nothing, and the file dies at
+    "No such driver on this account." A suite that dies half way through is a FAILURE and not a
+    smaller number nobody reads (rule 12 again); cleanroom-verify.sh's step 6 treats a missing
+    1..N plan as a failure for exactly this reason.
+
+════════ BREAK 1 · the restrictive write gate on drivers removed (dom093 §2) ════════
+ not ok 10 - ST-03: the three RESTRICTIVE write gates on drivers, named. RESTRICTIVE ANDs onto the template rather than replacing it, so isolation and permissio
+ not ok 36 - RLS-01: a driver seat's direct INSERT is refused by the POLICY, by name. Before dom093 this returned INSERT 0 1.        +
+ not ok 38 - RLS-03: a direct UPDATE by a driver seat changes nothing. It does not raise - a restrictive `using` makes the row invisible to the update - so this
+ not ok 39 - RLS-04: and a direct DELETE removes nothing - including the one driver with NO history, whom the erasure trigger would have allowed through. The po
+ not ok 40 - RLS-05: the ops desk too. It holds shipments.manage, which is not this gate.        +
+ not ok 53 - DCT-02: three of the four remaining drivers are still active - the row was retired, not removed        +
+ not ok 60 - IDN-02: a seat whose role does not project to `driver` cannot be made the driver of record - the handset and the lorry receipt would disagree about
+ not ok 61 - IDN-03: nor can somebody with no membership at all - dom062 calls that a persona that answers to nothing        +
+ not ok 62 - IDN-04: and a login holding an outside-party role is refused AT THE TABLE, not only by the function - the same set dom061's AT-COM-017 guard and do
+ not ok 63 - IDN-05: one login is ONE driver record. flt_driver already has `Flt On An LR`; a second is a unique violation rather than a quietly duplicated huma
+psql:/Users/sr/projects/trizel-ai-flt/domestic/migrations/tests/flt_fleet_management.test.sql:394: ERROR:  No such driver on this account.
+
+════════ BREAK 2 · trz_require_any never refuses (the sentence that names the permission removed) ════════
+ not ok 25 - DRV-01: a DRIVER seat cannot add a driver, and the refusal NAMES the permission it lacks           +
+ not ok 26 - DRV-02: nor take one out of service - including HIMSELF, which is the act a handset would actually try        +
+ not ok 27 - DRV-03: nor bind a login to a driver record                                                            +
+ not ok 28 - DRV-04: nor add a vehicle                                                                            +
+ not ok 30 - DRV-06: what a driver may NOT read is the MANAGEMENT list, which joins auth.users emails, the platform role and the counted history - a different s
+ not ok 31 - AIR-01: an AIRPORT seat is refused too                                                             +
+ not ok 32 - DEL-01: and a DELIVERY seat                                                                        +
+ not ok 33 - ACC-01: and the ACCOUNTS seat - invoicing is not fleet administration                              +
+ not ok 34 - OPS-01: and the OPS DESK, which holds shipments.manage and reference_data.VIEW. This is PERM-07 made concrete: the desk that assigns drivers all da
+ not ok 43 - ISO-03: and asking for OUR fleet by account id is refused - it holds `owner` on its own account, which carries reference_data.manage THERE and noth
+ # Looks like you failed 10 tests of 76
+
+════════ BREAK 3 · the no-erase trigger removed (deletion allowed again) ════════
+ not ok 13 - ST-06: and both tables refuse an erasure at the table, not only at the screen        +
+ not ok 45 - ERA-01: a driver on a lorry receipt cannot be erased, and the message is a sentence naming what would be orphaned rather than a foreign-key constra
+ not ok 49 - ERA-05: and the delete is refused anyway. THIS is the case the schema alone did not cover: a driver whose only trace is a signature.        +
+ not ok 51 - ERA-07: and the same for a vehicle that has carried cargo                                                                              +
+ not ok 53 - DCT-02: three of the four remaining drivers are still active - the row was retired, not removed        +
+ # Looks like you failed 5 tests of 76
+
+════════ BREAK 4 · trz_driver_history stops counting signed documents and events ════════
+ not ok 48 - ERA-04: ...but they signed one POD, which is recorded against auth.users and carries no foreign key to public.drivers at all        +
+ not ok 49 - ERA-05: and the delete is refused anyway. THIS is the case the schema alone did not cover: a driver whose only trace is a signature.        +
+ not ok 53 - DCT-02: three of the four remaining drivers are still active - the row was retired, not removed        +
+ # Looks like you failed 3 tests of 76
+
+════════ BREAK 5 · deactivating a driver stops retiring the handset identity ════════
+ not ok 70 - ONE-05: deactivating a LINKED driver retires the handset identity too - a driver whose operational row is retired while their app still signs in is
+ not ok 71 - ONE-06: ...in the field_personas row itself        +
+ not ok 73 - ONE-08: unlinking an already-retired persona reports it retired nothing, rather than claiming an act it did not perform        +
+ # Looks like you failed 3 tests of 76
+
+════════ BREAK 6 · the link writes only public.drivers, not the handset identity (two acts, not one transaction) ════════
+ not ok 60 - IDN-02: a seat whose role does not project to `driver` cannot be made the driver of record - the handset and the lorry receipt would disagree about
+ not ok 61 - IDN-03: nor can somebody with no membership at all - dom062 calls that a persona that answers to nothing        +
+ not ok 68 - ONE-03: ...carrying the phone number from the DRIVER RECORD, replacing the +919000000105 the handset had. The lorry receipt prints one column and t
+ # Looks like you failed 3 tests of 76
+
+════════ BREAK 7 · trz_outside_party_role says nobody is an outside party ════════
+ not ok 5 - PERM-05: MEASURED ALTERNATIVE - `settings.manage`, the obvious-sounding gate, reaches THREE outside-party roles (vendor, subcontractor and shipper_a
+ not ok 6 - PERM-06: MEASURED ALTERNATIVE - and `shipments.manage` reaches shipper_account_manager and shipper_operations_coordinator        +
+ not ok 62 - IDN-04: and a login holding an outside-party role is refused AT THE TABLE, not only by the function - the same set dom061's AT-COM-017 guard and do
+ # Looks like you failed 3 tests of 76
+
+════════ BREAK 8 · the one-login-one-driver unique index dropped ════════
+ not ok 12 - ST-05: one login is ONE driver record - dom007 indexed (account_id, user_id) but did not constrain it        +
+ not ok 63 - IDN-05: one login is ONE driver record. flt_driver already has `Flt On An LR`; a second is a unique violation rather than a quietly duplicated huma
+ # Looks like you failed 2 tests of 76
+
+════════ BREAK 9 · trz_normalise_msisdn stops normalising (the phone census goes blind) ════════
+ not ok 75 - CEN-03: two spellings of one Indian mobile number compare EQUAL, so the phone census reports real disagreements and not formatting. These are the t
+ # Looks like you failed 1 test of 76
+
+── control · the suite green again after every restore ──
+ 1..76
+  ok=76 not-ok=0

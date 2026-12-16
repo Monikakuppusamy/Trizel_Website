@@ -1,0 +1,108 @@
+# CODEOWNERS: the review split approved by Sai on 19 Nov 2026 (plain-language version:
+# docs/governance/REVIEW_SPLIT.md).
+#
+# GitHub uses the LAST matching line, so this file runs from general to specific and the
+# Sai-only reserved paths are at the very bottom, where they win. Do not add a general rule
+# below them.
+#
+# Accounts: Sai @sairamamurthy5 · Vishnu @Vish-Svaan · Monika @Monikakuppusamy · Dhinesh P @dhineshkumarp-web
+#
+# Listing two owners on a line means EITHER may approve. The "who approves whose" convention
+# (Vishnu approves other people's database and backend PRs, Monika approves Vishnu's own, and so on)
+# is a team habit written in REVIEW_SPLIT.md. GitHub cannot enforce it, and an author never approves
+# their own pull request.
+#
+# Patterns follow .gitignore rules, with two limits: square brackets do not work, so the web app's
+# [account] folder is written with a star (home/*/...). A leading slash anchors a path to the repo root.
+#
+# This file only bites when "Require review from Code Owners" is on for the branch (a GitHub setting
+# applied by an organisation admin, not something a file can switch on).
+
+# ---- 1. Default: anything not matched below ---------------------------------------------------
+*                                         @Vish-Svaan @Monikakuppusamy
+
+# ---- 2. Web app layer: Monika approves others, Vishnu approves Monika's own -------------------
+/apps/web/app/                            @Monikakuppusamy @Vish-Svaan
+/apps/web/components/                     @Monikakuppusamy @Vish-Svaan
+/apps/web/styles/                         @Monikakuppusamy @Vish-Svaan
+/apps/web/config/                         @Monikakuppusamy @Vish-Svaan
+/packages/ui/                             @Monikakuppusamy @Vish-Svaan
+/domestic/packages/ui-harness/            @Monikakuppusamy @Vish-Svaan
+# i18n
+/packages/i18n/                           @Monikakuppusamy @Vish-Svaan
+/apps/web/lib/i18n/                       @Monikakuppusamy @Vish-Svaan
+
+# ---- 3. Database and backend: Vishnu approves others, Monika approves Vishnu's own ------------
+# Migrations (platform and domestic share history), seeds, pgTAP tests, schemas, rollbacks,
+# RLS and grant scripts, edge functions.
+**/supabase/migrations/                   @Vish-Svaan @Monikakuppusamy
+/apps/web/supabase/migrations_backup/     @Vish-Svaan @Monikakuppusamy
+/apps/web/supabase/schemas/               @Vish-Svaan @Monikakuppusamy
+/apps/web/supabase/rollbacks/             @Vish-Svaan @Monikakuppusamy
+/apps/web/supabase/seeds/                 @Vish-Svaan @Monikakuppusamy
+/apps/web/supabase/seed.sql               @Vish-Svaan @Monikakuppusamy
+/apps/web/supabase/tests/                 @Vish-Svaan @Monikakuppusamy
+/apps/web/supabase/scripts/               @Vish-Svaan @Monikakuppusamy
+**/supabase/functions/                    @Vish-Svaan @Monikakuppusamy
+/domestic/migrations/                     @Vish-Svaan @Monikakuppusamy
+# Domestic domain, actions and demo API, plus the clean-room, seed and reverse scripts.
+/domestic/packages/domain/                @Vish-Svaan @Monikakuppusamy
+/domestic/packages/actions/               @Vish-Svaan @Monikakuppusamy
+/domestic/packages/demo-api/              @Vish-Svaan @Monikakuppusamy
+/domestic/scripts/                        @Vish-Svaan @Monikakuppusamy
+# Route handlers (crons included) and server actions. Billing routes are taken back by section 5.
+/apps/web/app/api/                        @Vish-Svaan @Monikakuppusamy
+**/_lib/server/                           @Vish-Svaan @Monikakuppusamy
+# Server-side data access and request gates in the web app's lib folder.
+/apps/web/proxy.ts                        @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/server/                     @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/services/                   @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/middleware/                 @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/invoices/                   @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/rate-cards/                 @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/partners/                   @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/billing/                    @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/permissions.ts              @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/domestic-roles.ts           @Vish-Svaan @Monikakuppusamy
+/apps/web/lib/csrf.ts                     @Vish-Svaan @Monikakuppusamy
+
+# ---- 4. Tests and end-to-end: Dhinesh and Monika ---------------------------------------------
+/apps/e2e/                                @dhineshkumarp-web @Monikakuppusamy
+/domestic/playwright.config.ts            @dhineshkumarp-web @Monikakuppusamy
+# Test fixtures and shared test support for the web app and the domestic module.
+/apps/web/test/                           @dhineshkumarp-web @Monikakuppusamy
+/domestic/fixtures/                       @dhineshkumarp-web @Monikakuppusamy
+
+# ---- 5. SAI ONLY: reserved paths. Keep this section LAST so it wins ---------------------------
+# Deploy guard and workflows.
+/.github/workflows/                       @sairamamurthy5
+/apps/web/scripts/check-deploy-target.mjs @sairamamurthy5
+/apps/web/scripts/__tests__/check-deploy-target.test.ts  @sairamamurthy5
+# Sign-in configuration. Only the Supabase config files: the auth hook migration files are
+# database code and stay in section 3.
+/supabase/config.toml                     @sairamamurthy5
+/apps/web/supabase/config.toml            @sairamamurthy5
+# Secrets and env files: any tracked .env file, at any depth.
+.env*                                     @sairamamurthy5
+/apps/web/.env.production                 @sairamamurthy5
+# Billing, including the Stripe webhook route (apps/web/app/api/billing/webhook). The star in
+# home/*/billing covers both the [account] and (user) folders.
+/packages/billing/                        @sairamamurthy5
+/apps/web/app/api/billing/                @sairamamurthy5
+/apps/web/app/home/*/billing/             @sairamamurthy5
+# Billing logic, billing crons and billing config, plus the sign-in app config (Sai's choice, 19 Nov 2026).
+/apps/web/lib/billing/                    @sairamamurthy5
+/apps/web/app/api/cron/billing/           @sairamamurthy5
+/apps/web/app/api/cron/billing-cycle/     @sairamamurthy5
+/apps/web/app/api/admin/accounts/*/billing/  @sairamamurthy5
+/apps/web/app/home/*/_lib/server/team-account-billing-page.loader.ts  @sairamamurthy5
+/apps/web/config/billing*.config.ts       @sairamamurthy5
+/apps/web/config/auth.config.ts           @sairamamurthy5
+# Design system (decision of 24 Nov 2026): the tokens, their build and check, the allowlist, and the rules page. The baseline
+# file is also open to Monika, because CI proves it can only shrink (check-design-tokens.mjs --against), so a sweep pull
+# request that lowers it does not wait on Sai. This pair of lines must stay in this order: the last match wins.
+/packages/design-tokens/                  @sairamamurthy5
+/packages/design-tokens/baseline.json     @sairamamurthy5 @Monikakuppusamy
+/docs/design-system/                      @sairamamurthy5
+# This file itself.
+/.github/CODEOWNERS                       @sairamamurthy5

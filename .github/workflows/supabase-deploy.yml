@@ -1,0 +1,208 @@
+name: Deploy Supabase Migrations & Edge Functions
+
+# DISPATCH ONLY since 14 Oct 2026 (TRZ-093). The push trigger is deliberately gone.
+#
+# It fired on any push to main, qa or develop that touched a migration, and ran `supabase db push`
+# plus three edge-function deploys against whatever project SUPABASE_PROJECT_ID named, with no test
+# dependency and no approval. That was inert ONLY because this repository sets
+# `allowed_actions: local_only` and carries no Actions secrets - so the single change everybody wants
+# next, widening the policy so CI can run, would have armed it. Removed before that happens rather
+# than after, and before main, qa or develop exist at all: none of the three is a branch today.
+#
+# A deliberate migration deploy is still possible, by dispatching this workflow and naming the
+# environment. What is no longer possible is a deploy nobody asked for.
+#
+# THE DEPLOY GUARD (TRZ-249). Nothing is linked or applied until apps/web/scripts/check-deploy-target.mjs
+# has passed: the run is in svaanglobaltech/trizel-ai, the dispatched branch is the chosen environment's
+# branch, and the project SUPABASE_PROJECT_ID names belongs to the Svaan organisation
+# (variable SVAAN_SUPABASE_ORG_ID) and runs in Mumbai (ap-south-1, OQ-088), both asked of the Supabase
+# Management API. Any fact it cannot establish refuses. The environment is the one chosen at dispatch,
+# never one inferred from the branch. domestic/docs/develop-provisioning-checklist.md lists every
+# variable and secret this workflow reads.
+# THE CLI IS PINNED (TRZ-081). The Supabase CLI used to be installed as `latest`. v3.2.0 (16 Nov 2026) changed two
+# defaults that this workflow relied on: `db push` now targets the LOCAL database unless `--remote` is passed, and
+# any change to a hosted project asks for confirmation, which an unattended run cannot give (`--yes`). Both are now
+# stated, so the target is explicit and a later CLI release cannot change them. The guard job still runs first and
+# decides whether anything may be touched at all. Seeds are not applied (that needs `--include-seed`).
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        type: choice
+        options:
+          - develop
+          - qa
+          - production
+
+# Cancel in-progress runs for the same branch
+concurrency:
+  group: supabase-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: ⛔ Deploy guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: ${{ inputs.environment == 'production' && 'Production' || inputs.environment }}
+    steps:
+      # TRZ-085: a production run starts only when Sai starts it. Required reviewers on the Production
+      # environment need GitHub Enterprise, which this organisation does not have, so this step is the
+      # human gate. It checks both the person who started the workflow and the person who started this
+      # attempt, so a re-run by someone else is refused too. It runs before any secret is read.
+      - name: Production runs only when Sai starts them (TRZ-085)
+        if: ${{ inputs.environment == 'production' || inputs.environment == 'Production' }}
+        run: |
+          if [ "$RUN_ACTOR" != "sairamamurthy5" ] || [ "$RUN_TRIGGER" != "sairamamurthy5" ]; then
+            echo "::error::Refused: a production run must be started by sairamamurthy5 (started by $RUN_ACTOR, this attempt by $RUN_TRIGGER)."
+            exit 1
+          fi
+          echo "Production run started by sairamamurthy5."
+        env:
+          RUN_ACTOR: ${{ github.actor }}
+          RUN_TRIGGER: ${{ github.triggering_actor }}
+
+      - name: Checkout the guard
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: apps/web/scripts/check-deploy-target.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Refuse any target that is not Svaan's own (TRZ-249)
+        run: node apps/web/scripts/check-deploy-target.mjs
+        env:
+          DEPLOY_TARGET: supabase
+          DEPLOY_ENVIRONMENT: ${{ inputs.environment }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SVAAN_SUPABASE_ORG_ID: ${{ vars.SVAAN_SUPABASE_ORG_ID }}
+
+  # Detect which paths changed in the pushed commit range.
+  #
+  # CRITICAL: must pass `base: ${{ github.event.before }}` explicitly.
+  # Without it, dorny/paths-filter defaults to comparing against the
+  # repository's default branch (develop). On the develop→qa→main
+  # promotion flow this produces an EMPTY diff after a merge — because
+  # qa (or main) is `develop + merge-commit`, so `git diff develop...qa`
+  # has no content. As a result both migrations and edge-functions
+  # silently skipped on every promotion PR merge, leaving QA and Prod
+  # DBs days behind their deployed code (postmortem: PRs #290–#293,
+  # 4 migrations had to be applied manually via workflow_dispatch).
+  #
+  # `${{ github.event.before }}` is the previous tip of THIS branch
+  # before the current push. Diffing before...after captures exactly
+  # what the push brought in, which is what this workflow needs.
+  changes:
+    name: Detect Changed Paths
+    runs-on: ubuntu-latest
+    outputs:
+      migrations: ${{ steps.filter.outputs.migrations }}
+      functions: ${{ steps.filter.outputs.functions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Required so paths-filter can resolve ${{ github.event.before }}
+          # via git history. Default fetch-depth=1 only has the merge commit.
+          fetch-depth: 0
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          base: ${{ github.event.before }}
+          filters: |
+            migrations:
+              - 'apps/web/supabase/migrations/**'
+            functions:
+              - 'apps/web/supabase/functions/**'
+
+  migrations:
+    name: Apply Database Migrations
+    runs-on: ubuntu-latest
+    needs: [guard, changes]
+    environment: ${{ inputs.environment == 'production' && 'Production' || inputs.environment }}
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      needs.changes.outputs.migrations == 'true'
+    steps:
+      # TRZ-085: repeated in every job that deploys, because "re-run job" reuses a guard job that passed.
+      - name: Production runs only when Sai starts them (TRZ-085)
+        if: ${{ inputs.environment == 'production' || inputs.environment == 'Production' }}
+        run: |
+          if [ "$RUN_ACTOR" != "sairamamurthy5" ] || [ "$RUN_TRIGGER" != "sairamamurthy5" ]; then
+            echo "::error::Refused: a production run must be started by sairamamurthy5 (started by $RUN_ACTOR, this attempt by $RUN_TRIGGER)."
+            exit 1
+          fi
+        env:
+          RUN_ACTOR: ${{ github.actor }}
+          RUN_TRIGGER: ${{ github.triggering_actor }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 3.2.0
+
+      - name: Link Supabase project
+        run: supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_ID }}
+        working-directory: apps/web
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+      - name: Apply migrations
+        run: supabase db push --remote --yes
+        working-directory: apps/web
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+
+  edge-functions:
+    name: Deploy Edge Functions
+    runs-on: ubuntu-latest
+    needs: [guard, changes]
+    environment: ${{ inputs.environment == 'production' && 'Production' || inputs.environment }}
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      needs.changes.outputs.functions == 'true'
+    steps:
+      # TRZ-085: repeated in every job that deploys, because "re-run job" reuses a guard job that passed.
+      - name: Production runs only when Sai starts them (TRZ-085)
+        if: ${{ inputs.environment == 'production' || inputs.environment == 'Production' }}
+        run: |
+          if [ "$RUN_ACTOR" != "sairamamurthy5" ] || [ "$RUN_TRIGGER" != "sairamamurthy5" ]; then
+            echo "::error::Refused: a production run must be started by sairamamurthy5 (started by $RUN_ACTOR, this attempt by $RUN_TRIGGER)."
+            exit 1
+          fi
+        env:
+          RUN_ACTOR: ${{ github.actor }}
+          RUN_TRIGGER: ${{ github.triggering_actor }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 3.2.0
+
+      - name: Link Supabase project
+        run: supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_ID }}
+        working-directory: apps/web
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+      - name: Deploy process-incoming-emails
+        run: supabase functions deploy process-incoming-emails --no-verify-jwt --yes
+        working-directory: apps/web
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+      - name: Deploy process-invoice
+        run: supabase functions deploy process-invoice --no-verify-jwt --yes
+        working-directory: apps/web
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+      - name: Deploy process-pending-invoices
+        run: supabase functions deploy process-pending-invoices --no-verify-jwt --yes
+        working-directory: apps/web
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

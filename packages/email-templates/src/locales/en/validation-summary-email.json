@@ -1,0 +1,21 @@
+{
+  "subjectClean": "✅ Invoice {{invoiceNumber}} Validated Successfully",
+  "subjectDiscrepancies": "⚠️ Invoice {{invoiceNumber}} - {{count}} Discrepancies Found",
+  "heading": "Invoice Validation Complete",
+  "hello": "Hello {{recipientName}},",
+  "validationCompleted": "The validation for invoice {{invoiceNumber}} from {{vendorName}} has been completed.",
+  "noIssuesFound": "No Issues Found",
+  "invoiceValidatedSuccessfully": "The invoice has been validated successfully with no discrepancies.",
+  "discrepanciesFound": "{{count}} Discrepancies Found",
+  "totalDifference": "Total difference: {{amount}}",
+  "discrepancyBreakdown": "Discrepancy Breakdown:",
+  "rateDiscrepancies": "Rate discrepancies: {{count}}",
+  "surchargeDiscrepancies": "Surcharge discrepancies: {{count}}",
+  "taxDiscrepancies": "Tax discrepancies: {{count}}",
+  "invoiceInfo": "Invoice Information",
+  "invoiceNumber": "Invoice Number",
+  "amount": "Amount",
+  "vendor": "Vendor",
+  "viewFullDetails": "View Full Validation Details",
+  "automatedValidation": "This validation was performed automatically by {{productName}}'s intelligent validation system."
+}

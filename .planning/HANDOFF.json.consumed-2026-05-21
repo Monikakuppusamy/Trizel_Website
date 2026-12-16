@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-05-20T21:14:22.251Z",
+  "context": "default",
+  "phase": "50",
+  "phase_name": "editable-invoice-detail-fields",
+  "phase_dir": ".planning/phases/50-editable-invoice-detail-fields",
+  "status": "phase_complete_shipped",
+  "active_branch": "develop",
+  "session_summary": "Phase 50 wave 1 gap closure (50-11/12/13/14) + 5 high-impact ancillary fixes shipped end-to-end to develop. 3 PRs merged, edge functions deployed and verified, migration drift resolved. 3 follow-up plans queued.",
+  "merged_prs_this_session": [
+    {"number": 260, "title": "Phase 50: editable invoice detail fields", "merge_commit": "7366e76d", "base": "develop"},
+    {"number": 261, "title": "fix(invoice-extraction): broaden tax-breakdown rule beyond Polish KSeF", "merge_commit": "ccc0a702", "base": "develop"},
+    {"number": 262, "title": "fix(migrations): sync Phase 50 audit-trail migration timestamp", "merge_commit": "7d1ae751", "base": "develop"}
+  ],
+  "completed_plans_this_session": [
+    {"id": "50-11", "name": "EditableSectionWrapper button placement", "status": "complete", "uat": "approved"},
+    {"id": "50-12", "name": "CorrectedFieldBadge tooltip anchoring", "status": "complete", "uat": "approved"},
+    {"id": "50-13", "name": "Line-item add persistence + sonner.unwrap", "status": "complete", "uat": "approved"},
+    {"id": "50-14", "name": "Multi-currency line-item totals + edge FX port + Polish KSeF prompt fix", "status": "complete", "uat": "tests-only (no true multi-currency invoice available)"}
+  ],
+  "ancillary_fixes_shipped": [
+    {"name": "sonner v2 .unwrap() across 11 edit handlers", "commit": "e2f3c9d8", "impact": "was silently dropping every Phase 50 save in production"},
+    {"name": "Polish KSeF / general tax-breakdown extraction prompt", "commits": ["3a5d8204", "db4f081d", "e5da063c"], "impact": "phantom line items from tax-restatement rows"},
+    {"name": "currency_id resolution in edge function", "commit": "03ddb7bc", "impact": "UI fell back to USD when extracted_data.currency=EUR"},
+    {"name": "Invoice header date formatting", "commit": "6b32ffcd", "impact": "raw ISO dates in header card"},
+    {"name": "rerunValidationSafe race quick patch (no-op)", "commits": ["162b9a0f", "48084b07"], "impact": "validation pipeline was corrupting user edits"},
+    {"name": "Gemini API retry on 503/429/5xx", "commit": "3bc97c2a", "impact": "transient extraction failures"},
+    {"name": "Phase 50 migration timestamp drift fix", "commit": "91d28bb2", "impact": "unblocked supabase-deploy workflow"}
+  ],
+  "deployment_status": {
+    "dev": {
+      "vercel_app": "deployed",
+      "edge_function_process_invoice": {"version": 17, "deployed_at": "2026-05-20T12:34:19Z", "verified": "via supabase-dev MCP - all fixes present in deployed code"},
+      "migration_is_user_correction": "applied (timestamp 20260518050526, originally applied manually for UAT testing)"
+    },
+    "qa": "pending develop->qa promotion",
+    "prod": "pending qa->main promotion"
+  },
+  "follow_up_plans_queued": [
+    {
+      "id": "50-15",
+      "name": "rate-validation service read-only post-edit (proper fix)",
+      "status": "quick-patch shipped, proper fix pending",
+      "context": "rerunValidationSafe is currently a no-op across all 7 phase-50 edit actions. Proper fix is to rework rate-validation.service.ts:createOrUpdateInvoiceLineItem to never write to invoice_line_items post-edit, only line_item_validations. When shipped, restore rerunValidationSafe body AND revert the 4 inverted tests (each has 'Plan 50-15' marker in code)."
+    },
+    {
+      "id": "50-16",
+      "name": "Seed-data field normalization",
+      "status": "pending",
+      "context": "Legacy seed invoices INV-VAL-006/007/008 use unit_rate/currency in extracted_data.line_items JSONB; canonical schema expects rate/currency_code. Form silently coerces missing fields to 0/null, corrupting data on save. Fix: normalizer at read boundary OR seed migration."
+    },
+    {
+      "id": "multi-currency-crud",
+      "name": "Multi-Currency Breakdown CRUD write/read key mismatch",
+      "status": "pending",
+      "context": "updateInvoiceMultiCurrencyAction writes to extracted_data.multi_currency_line_items (zombie key) but UI reads from extracted_data.line_items. Edits report success but disappear. Apply the 50-13 dual-write pattern."
+    }
+  ],
+  "blocking_constraints": [],
+  "uncommitted_files": [
+    {"path": ".claude/settings.local.json", "reason": "session permissions - unrelated, pre-existing dirty"},
+    {"path": "apps/web/app/home/[account]/shipments/_components/po-autocomplete-combobox.tsx", "reason": "unrelated, pre-existing dirty from start of session"},
+    {"path": "agent-os/specs/2026-02-19-lsp-specific-dashboard/", "reason": "untracked, pre-existing"},
+    {"path": "csv_templates/trizel_charge_codes_final.csv", "reason": "untracked, pre-existing"}
+  ],
+  "next_action": "Choose one of: (1) Pick up Plan 50-15 proper fix - highest impact, quick patch is in place and architectural debt is real. (2) Plan 50-16 seed normalization. (3) Multi-currency CRUD write/read key mismatch. (4) Get a true multi-currency invoice and UAT Plan 50-14's render path properly.",
+  "context_notes": "Phase 50 is fully shipped on dev. Email to Nagi drafted at /Users/sanjeevkumar/Documents/phase-50-summary-to-nagi.html. The 4 inverted tests for the Plan 50-15 quick patch are in invoice-edit-actions.test.ts (2 tests) and invoice-edit-integration.test.ts (2 tests) - each marked with 'Plan 50-15' comments.",
+  "key_artifacts": {
+    "email_to_nagi": "/Users/sanjeevkumar/Documents/phase-50-summary-to-nagi.html",
+    "phase_summaries": ".planning/phases/50-editable-invoice-detail-fields/50-{11,12,13,14}-SUMMARY.md"
+  }
+}

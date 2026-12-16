@@ -1,0 +1,145 @@
+# A string used to distinguish different Supabase projects on the same host. Defaults to the working
+# directory name when running `supabase init`.
+project_id = "trizel-ai"
+
+[api]
+# Port to use for the API URL.
+port = 64321
+# Schemas to expose in your API. Tables, views and stored procedures in this schema will get API
+# endpoints. public and storage are always included.
+schemas = ["public", "storage", "graphql_public"]
+# Extra schemas to add to the search_path of every request. public is always included.
+extra_search_path = ["public", "extensions"]
+# The maximum number of rows returns from a view, table, or stored procedure. Limits payload size
+# for accidental or malicious requests.
+max_rows = 1000
+
+[db]
+# Port to use for the local database URL.
+port = 64322
+# The database major version to use. This has to be the same as your remote database's. Run `SHOW
+# server_version;` on the remote database to check.
+major_version = 17
+
+[studio]
+# Port to use for Supabase Studio.
+port = 64323
+
+# Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
+# are monitored, and you can view the emails that would have been sent from the web interface.
+[local_smtp]
+# Port to use for the email testing server web interface.
+port = 64324
+smtp_port = 64325
+pop3_port = 64326
+
+[storage]
+# The maximum file size allowed (e.g. "5MB", "500KB").
+file_size_limit = "50MiB"
+
+[auth]
+# The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
+# in emails.
+site_url = "http://localhost:3000"
+# A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
+additional_redirect_urls = ["http://localhost:3000", "http://localhost:3000/auth/callback", "http://localhost:3000/update-password"]
+# How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 seconds (one
+# week).
+jwt_expiry = 3600
+# Allow/disallow new user signups to your project.
+enable_signup = true
+enable_manual_linking = true
+
+# Enable TOTP MFA
+[auth.mfa.totp]
+verify_enabled = true
+enroll_enabled = true
+
+[auth.email]
+# Allow/disallow new user signups via email to your project.
+enable_signup = true
+# If enabled, a user will be required to confirm any email change on both the old, and new email
+# addresses. If disabled, only the new email is required to confirm.
+double_confirm_changes = true
+# If enabled, users need to confirm their email address before signing in.
+enable_confirmations = true
+
+# Use an external OAuth provider. The full list of providers are: `apple`, `azure`, `bitbucket`,
+# `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin`, `notion`, `twitch`,
+# `twitter`, `slack`, `spotify`, `workos`, `zoom`.
+[auth.external.apple]
+enabled = false
+client_id = ""
+secret = ""
+# Overrides the default auth redirectUrl.
+redirect_uri = ""
+# Overrides the default auth provider URL. Used to support self-hosted gitlab, single-tenant Azure,
+# or any other third-party OIDC providers.
+url = ""
+
+[auth.rate_limit]
+email_sent = 1000
+
+# Invite-only sign-up (TRZ-316, migration dom137). Auth calls this function before it creates any user and refuses the
+# request unless the address holds an open team, customer, claim-business, partner or vendor invitation. enable_signup above
+# stays true on purpose: the partner and vendor invitations create their invitee through the public sign-up. The hosted
+# projects need the same hook switched on in the dashboard; docs/infra/01-devops.md records the setting per environment.
+[auth.hook.before_user_created]
+enabled = true
+uri = "pg-functions://postgres/public/trz_before_user_created"
+
+[auth.email.template.invite]
+subject = "You are invited to Trizel"
+content_path = "./supabase/templates/invite-user.html"
+
+[auth.email.template.confirmation]
+subject = "Confirm your email"
+content_path = "./supabase/templates/confirm-email.html"
+
+[auth.email.template.recovery]
+subject = "Reset your password"
+content_path = "./supabase/templates/reset-password.html"
+
+[auth.email.template.email_change]
+subject = "Confirm your email change"
+content_path = "./supabase/templates/change-email-address.html"
+
+[auth.email.template.magic_link]
+subject = "Sign in to Trizel"
+content_path = "./supabase/templates/magic-link.html"
+
+[analytics]
+enabled = true
+port = 64327
+backend = "postgres"
+
+[db.migrations]
+# EMPTIED 14 Oct 2026 (TRZ-093). It read ["./schemas/*.sql"].
+#
+# That turns on Supabase's declarative schema: `supabase db diff` then treats those files as the
+# desired state of the database and generates a migration to make the database match. Measured on
+# 14 Oct: the glob matches 52 files, all of them platform (accounts, memberships, subscriptions,
+# inaudit, purchase orders, shipment tracking). ZERO of them mention a single domestic object, while
+# the database is built from 587 migrations of which 89 are domestic, and those 89 create 62 tables,
+# 19 views, 125 function names and 13 enum types, by the reverse generator's own count in
+# domestic/migrations/reverse/REVERSE.sql.
+#
+# CORRECTION, 14 Oct: this comment first said "219 tables". 219 is the count of tables carrying RLS
+# across the WHOLE database, platform included, and attributing it to the domestic migrations
+# overstated the domestic schema by more than three times. The conclusion is unchanged, because a
+# declared state covering only the platform proposes removing the domestic schema whatever its size,
+# but the number was wrong and wrong in the direction that makes a finding sound larger.
+#
+# So a diff taken against any database carrying the domestic schema proposed removing all of it.
+# Not in any workflow, which is why nothing has gone wrong yet: it is a developer-machine trap, and
+# it fires the first time somebody runs `supabase db diff` to generate a migration. Six people are
+# about to start.
+#
+# Empty is the conservative setting and matches the root supabase/config.toml. `db diff` falls back
+# to comparing against the migration history, which is how this project's schema is actually
+# defined. Re-enabling it requires the domestic schema to be declared too, which is a real piece of
+# work and not a config flag.
+schema_paths = []
+
+[db.seed]
+sql_paths = ['seed.sql', './seeds/*.sql']

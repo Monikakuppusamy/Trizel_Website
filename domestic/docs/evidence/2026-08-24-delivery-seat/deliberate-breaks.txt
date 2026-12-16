@@ -1,0 +1,46 @@
+AT-FIN-023 · the four named seats · rule 12 record
+Database: trizel_cleanroom_224614 (Engine trizel-pg, 192.168.1.5:55432)
+Date: 24 August 2026
+
+THE GAP
+  AT-FIN-023 names four seats that must be refused cost: driver, airport, delivery, customer.
+  The suite proved ONE representative unprivileged seat (lsp_viewer). `delivery` had zero
+  assertions anywhere on the money surface. Three quarters of the acceptance rested on a
+  resemblance between roles rather than on a measurement of each.
+
+THE ROLES, READ FROM role_permissions RATHER THAN FROM THEIR NAMES (rule 16)
+  lsp_driver          shipments.pickup, shipments.view                                  (2)
+  lsp_airport_staff   shipments.flight, shipments.mawb, shipments.view, shipments.weigh (4)
+  lsp_delivery_staff  documents.view, shipments.deliver, shipments.view                 (3)
+  customer            8 permissions, none of them a cost permission
+  Cost permissions are held by exactly seven roles: lsp_account_manager, lsp_accounts,
+  lsp_billing_specialist, lsp_management, lsp_operations_manager, lsp_owner, owner.
+
+BREAK A · insert into role_permissions ('lsp_delivery_staff','costs.view')
+  RED:   MP-10[delivery] - "lsp_delivery_staff must hold none of the cost permissions"
+         MP-11           - expected 7 roles, got 8
+  GREEN: MP-10[driver], MP-10[airport], MP-10[customer] - unchanged
+  This is the load-bearing one. Only the delivery case failed, which is what proves the four
+  cases are bound to their own roles rather than passing together for one shared reason.
+  Restored: delivery back to 3 permissions.
+
+BREAK B · comment out `await assertCostVisible(run, accountId)` in rateCardService.ts:789
+  RED:   MP-04 and all four MP-10 cases (5 failed | 7 passed | 2 skipped)
+  Restored from a copy taken before the edit; control run 12 passed | 2 skipped.
+
+BREAK C · insert into role_permissions ('lsp_airport_staff','costs.view')
+  RED:   pgTAP not ok 18 GRANT-05, not ok 19 GRANT-06
+  Restored: airport back to 4 permissions; suite back to 0 not-ok.
+
+WHAT WAS CHECKED AND FOUND ALREADY SHUT
+  lsp_delivery_staff holds documents.view, and a tax invoice is a document, so the figure could
+  have leaked through the document surface rather than the money panel. It does not:
+  lr_documents_money_visibility gates kind IN (tax_invoice, credit_note) on
+  ARRAY[invoices.view, invoices.create, invoices.process, invoices.admin, costs.view,
+  analytics.view, reports.view], and none of the three field seats holds any of them.
+  `customer` DOES hold analytics.view and so reaches its own tax invoice - intended, and the
+  same fact DOC10's GP-01b records from the other direction.
+
+FINAL
+  vitest opsMoneyPanel.integration.test.ts   12 passed | 2 skipped (HTTP, no API running)
+  pgTAP  cost_gates_exclude_counterparties   21/21, 0 not-ok

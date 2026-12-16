@@ -1,0 +1,89 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# node dependencies
+node_modules
+.pnp
+.pnp.js
+
+# testing
+coverage
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# production
+build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# turbo
+.turbo
+
+# ide
+.idea/
+.vscode/
+.zed
+
+# contentlayer
+.contentlayer/
+
+# ts-node cache
+node-compile-cache/
+
+# Excel files (test data)
+*.xlsx
+
+# Environment files with secrets (never commit)
+# .env.development, .env.production, .env.qa and .env.test are TRACKED.
+# Corrected 23 Aug 2026 (AT-WEBQ-003): this line used to say they hold
+# "non-secret config only". They do not. .env.development and .env.test both
+# carry SUPABASE_SECRET_KEY. That value belongs to the LOCAL Supabase stack
+# and reaches nothing off the machine, but the sentence was a false guarantee
+# and a false guarantee is how the next real key gets committed under it.
+# Anything that authenticates against a hosted service goes in .env.local
+# (below) or the deployment platform's secret store, never in these files.
+# Inventory and store mapping: SECRETS.md.
+.env
+.env.local
+
+# Local debugging
+local-debug/
+
+# agent-os v2
+agent-os/recaps/
+agent-os/config.yml
+.agent-os/apps/web/supabase/functions/.env
+apps/web/supabase/.env
+.claude/
+supabase/snippets/
+.claude/
+supabase/snippets/
+!apps/web/.claude/settings.json
+
+# Supabase Studio SQL Editor autosaves (local scratch)
+apps/web/supabase/snippets/
+
+# Backup files
+*.bak
+
+# Playwright MCP scratch output (snapshots, console logs) - never product
+.playwright-mcp/

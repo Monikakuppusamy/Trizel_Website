@@ -1,0 +1,34 @@
+task_groups:
+  - name: Database Schema and Migrations
+    claude_code_subagent: implementer
+    standards:
+      - all
+  - name: Provider Abstraction and Token Extraction
+    claude_code_subagent: implementer
+    standards:
+      - all
+  - name: API Endpoints for Token Usage Data
+    claude_code_subagent: implementer
+    standards:
+      - all
+  - name: @kit/token-usage Package
+    claude_code_subagent: implementer
+    standards:
+      - all
+  - name: Dashboard and Settings Integration
+    claude_code_subagent: implementer
+    standards:
+      - all
+  - name: Test Review & Gap Analysis
+    claude_code_subagent: implementer
+    standards:
+      - all
+
+
+
+
+
+
+
+
+

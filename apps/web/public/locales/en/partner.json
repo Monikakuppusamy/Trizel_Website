@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "welcome": "Partner Dashboard - {{lspName}}",
+    "partnerCode": "Partner Code: {{code}}",
+    "relationshipStatus": "Status: {{status}}",
+    "createRateCard": "Create Rate Card",
+    "tabs": {
+      "overview": "Overview",
+      "rateCards": "Rate Cards",
+      "notifications": "Notifications"
+    },
+    "recentRateCards": "Recent Rate Cards",
+    "recentNotifications": "Recent Notifications",
+    "noRateCards": "No rate cards yet",
+    "noNotifications": "No notifications",
+    "allRateCards": "All Rate Cards",
+    "allNotifications": "All Notifications",
+    "noRateCardsYet": "No rate cards created yet",
+    "createFirstRateCard": "Create Your First Rate Card",
+    "noNotificationsYet": "No notifications yet",
+    "privacyNotice": "As a partner, you can create and manage rate cards for {{lspName}}. Your rates are private - the LSP will add their markup separately for customers."
+  },
+  "stats": {
+    "totalRateCards": "Total Rate Cards",
+    "activeRateCards": "Active Rate Cards",
+    "pendingApproval": "Pending Approval",
+    "expiringRateCards": "Expiring Soon"
+  },
+  "sidebar": {
+    "partnerPortal": "Partner Portal",
+    "dashboard": "Dashboard",
+    "rateCards": "Rate Cards",
+    "notifications": "Notifications",
+    "partnershipDetails": "Partnership Details"
+  },
+  "rateCards": {
+    "pageTitle": "Partner Rate Cards",
+    "createTitle": "Create Rate Card",
+    "createDescription": "Create a new rate card for your LSP partner",
+    "editTitle": "Edit Rate Card",
+    "editDescription": "Edit your partner rate card"
+  }
+}

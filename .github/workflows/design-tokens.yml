@@ -1,0 +1,91 @@
+name: Design Tokens
+
+# The design system's check (decision of 24 Nov 2026, docs/design-system/DESIGN_SYSTEM.md). It fails a pull request that adds a
+# hard-coded colour, a gradient, a blur or an off-brand font to product code, and one that raises the baseline.
+# `packages/design-tokens/scripts/check-design-tokens.mjs` is the checker; this workflow is where it runs in CI.
+#
+# Built like `no-debug-routes.yml`: NO `uses:`, NO branch filter on `pull_request` (every pull request, whatever its base),
+# and NO `paths` filter (a filtered job that does not run is a required check that never arrives). The scripts use Node
+# built-ins only and Node is on every `ubuntu-latest` runner, so there is no install step and no action to allow-list.
+#
+# It is a ratchet to zero: baseline.json records today's violations and may only shrink. On Thu 17 Dec 2026 baseline.json is
+# deleted and the check is strict everywhere. Making this a required check is a ruleset change by Sai, made after the first
+# green run on the default branch (the job name below is the check name).
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - develop
+      - qa
+      - 'domestic/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-tokens-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  design-tokens:
+    name: 🎨 Design tokens
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git, as in `no-debug-routes.yml`: refs/pull/<n>/HEAD, because the /merge ref is not reliably written here.
+      - name: Check out the commit under test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ -n "${PR_NUMBER:-}" ]; then ref="refs/pull/${PR_NUMBER}/head"; else ref="${GITHUB_REF}"; fi
+          git init -q .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch -q --depth 1 origin "$ref"
+          git checkout -q FETCH_HEAD
+          echo "checked out $(git rev-parse --short HEAD) from $ref"
+
+      # On a pull request, read the target branch's baseline so the check can prove this one was not raised. A first run
+      # where the target has no baseline yet simply has nothing to compare.
+      - name: Read the target branch's baseline
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          git fetch -q --depth 1 origin "$BASE_REF"
+          if git show FETCH_HEAD:packages/design-tokens/baseline.json > "${RUNNER_TEMP}/base-baseline.json" 2>/dev/null; then
+            echo "BASE_BASELINE=${RUNNER_TEMP}/base-baseline.json" >> "$GITHUB_ENV"
+            echo "target branch has a baseline"
+          else
+            rm -f "${RUNNER_TEMP}/base-baseline.json"
+            echo "target branch has no baseline yet"
+          fi
+
+      # A branch cut before the design-system check landed has no checker to run. Say what to do instead of a raw
+      # "Cannot find module". It must FAIL, not skip: a skipped required check is a way round it.
+      - name: Refuse a branch that predates the design-system check
+        run: |
+          set -euo pipefail
+          if [ ! -f packages/design-tokens/scripts/check-design-tokens.mjs ]; then
+            echo "::error title=Update your branch::This branch was cut before the design-system check was added, so it has nothing to run. Update it from the target branch (GitHub's 'Update branch' button, or: git fetch origin && git merge origin/<target>) and push. The check then runs on your branch."
+            exit 1
+          fi
+
+      # A clean run means nothing until the checkers are proven able to fire: both self-tests break a rule on purpose and
+      # require a failure. The generated token files must match tokens.json. Then the real check.
+      - name: Self-test, check the generated tokens, then check the code
+        run: |
+          set -euo pipefail
+          node packages/design-tokens/scripts/build.mjs --self-test
+          node packages/design-tokens/scripts/check-design-tokens.mjs --self-test
+          node packages/design-tokens/scripts/build.mjs --check
+          if [ -n "${BASE_BASELINE:-}" ]; then
+            node packages/design-tokens/scripts/check-design-tokens.mjs --against "$BASE_BASELINE"
+          else
+            node packages/design-tokens/scripts/check-design-tokens.mjs
+          fi

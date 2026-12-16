@@ -1,0 +1,94 @@
+-- Fix the incorrectly assigned lane pair from the template update
+-- The lane pair was assigned to the original approved rate card instead of the new draft version
+
+-- First, let's identify the problematic lane pair
+-- Lane pair ID: 4b945900-3f35-4f34-94c1-968246459af6
+-- It was assigned to rate_card_id: b38e2108-3138-43ad-a7d8-7a38f7b017c7 (original approved)
+-- It should be assigned to rate_card_id: 65ac15ad-09cd-4b8c-8511-8acdb660f74d (new draft)
+
+-- Update the lane pair to point to the correct rate card
+UPDATE public.rate_card_lane_pairs 
+SET rate_card_id = '65ac15ad-09cd-4b8c-8511-8acdb660f74d'
+WHERE id = '4b945900-3f35-4f34-94c1-968246459af6';
+
+-- Also update the account_id to match the new rate card's account
+UPDATE public.rate_card_lane_pairs 
+SET account_id = (
+    SELECT account_id 
+    FROM public.rate_cards 
+    WHERE id = '65ac15ad-09cd-4b8c-8511-8acdb660f74d'
+)
+WHERE id = '4b945900-3f35-4f34-94c1-968246459af6';
+
+-- Now let's add the template charge to this lane pair
+-- We need to get the template details first
+INSERT INTO public.rate_card_charges (
+    account_id, lane_pair_id, charge_code_id, charge_amount, charge_currency,
+    unit_of_measurement_id, charge_segment, exchange_rate_to_base,
+    base_currency_amount, minimum_charge, maximum_charge, apply_per_container,
+    is_active, is_mandatory, sort_order, created_at, updated_at, created_by,
+    updated_by, origin_currency, ptp_currency, destination_currency, uom,
+    charge_description, charge_template_id, is_template_linked, template_snapshot,
+    charge_code
+)
+SELECT 
+    (SELECT account_id FROM public.rate_cards WHERE id = '65ac15ad-09cd-4b8c-8511-8acdb660f74d'),
+    '4b945900-3f35-4f34-94c1-968246459af6',
+    ct.charge_code_id,
+    ct.amount,
+    ct.currency,
+    NULL,
+    ct.charge_segment,
+    NULL,
+    ct.amount,
+    NULL,
+    NULL,
+    true,
+    true,
+    true,
+    1,
+    NOW(),
+    NOW(),
+    ct.created_by,
+    ct.updated_by,
+    ct.currency,
+    ct.currency,
+    ct.currency,
+    ct.uom,
+    ct.description,
+    ct.id,
+    true,
+    jsonb_build_object(
+        'template_id', ct.id,
+        'template_code', ct.template_code,
+        'name', ct.name,
+        'transport_mode', ct.transport_mode,
+        'container_size_id', ct.container_size_id,
+        'container_type_id', ct.container_type_id,
+        'charge_code', ct.charge_code,
+        'charge_code_id', ct.charge_code_id,
+        'charge_segment', ct.charge_segment,
+        'uom', ct.uom,
+        'description', ct.description,
+        'currency', ct.currency,
+        'amount', ct.amount,
+        'effective_from', ct.effective_from,
+        'effective_to', ct.effective_to,
+        'is_active', ct.is_active,
+        'created_at', ct.created_at,
+        'updated_at', ct.updated_at
+    ),
+    ct.charge_code
+FROM public.charge_templates ct
+WHERE ct.id = (
+    SELECT charge_template_id 
+    FROM public.rate_card_charges 
+    WHERE lane_pair_id = '696a0dd6-9857-4909-98e8-e99fab595751' 
+    AND is_template_linked = true 
+    LIMIT 1
+)
+AND NOT EXISTS (
+    SELECT 1 FROM public.rate_card_charges rcc 
+    WHERE rcc.lane_pair_id = '4b945900-3f35-4f34-94c1-968246459af6'
+    AND rcc.charge_template_id = ct.id
+);

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "main": false,
+      "qa": false,
+      "develop": false
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/process-emails",
+      "schedule": "0 */2 * * *"
+    },
+    {
+      "path": "/api/cron/process-shipment-emails",
+      "schedule": "0 */2 * * *"
+    },
+    {
+      "path": "/api/cron/validate-invoices",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/cron/auto-reject-expired-rate-cards",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/rate-card-expiry-notifications",
+      "schedule": "0 */4 * * *"
+    }
+  ]
+}

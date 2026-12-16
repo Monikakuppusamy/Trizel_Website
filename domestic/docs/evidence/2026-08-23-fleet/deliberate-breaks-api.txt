@@ -1,0 +1,103 @@
+TRZ-FLT · AT-OPS-015 · rule 12 for the API half: make every check go red on purpose.
+
+Four breaks against packages/domain/tests/fltFleet.integration.test.ts (24 tests), each restored
+before the next. The CONTROL at the bottom is the same suite after every restore.
+
+WHAT THE FIRST ATTEMPT AT THIS FILE GOT WRONG, because it is the useful part.
+
+The obvious break - "weaken the route check and watch the API assertions go red" - produced 24/24
+GREEN. Not because the check does nothing, but because THREE layers refuse a fleet write and any
+one of them produces the same 403 with the same sentence:
+
+    1. requireAny() in packages/demo-api/routes/flt.ts
+    2. trz_require_any() inside the dom094 function, which is where the sentence is composed
+    3. dom093's restrictive policy on public.drivers / public.vehicles
+
+A break that leaves two of three standing proves nothing at all, and a suite that cannot tell them
+apart will report a hole as a pass. So BREAK A removes BOTH database layers and leaves only the
+route, and BREAK A2 removes the route as well. The difference between them is the measurement:
+
+    BREAK A   19/24 pass · the five API refusal tests stay GREEN, so the route alone is refusing
+    BREAK A2  14/24 pass · the same five go RED (`expected 201 to be 403`) and FIVE forged driver
+              rows actually land in public.drivers
+
+BREAK B is the mirror image - the policy removed, the route intact - and only the RLS assertions
+go red. Between A/A2 and B, each layer has been shown to refuse on its own.
+
+════════ BREAK A · BOTH database layers removed, the ROUTE check left alone ════════
+  Three layers refuse a fleet write: the route check, the gate inside the dom094 function,
+  and dom093's restrictive policy. No SINGLE break can turn an API refusal green, which is
+  what defence in depth means and also why a naive break proves nothing. So this removes the
+  two database layers and leaves only the route: the suite must stay GREEN, and the only
+  thing that can be refusing is packages/demo-api/routes/flt.ts.
+   × AT-OPS-015 · driver and vehicle management > ravi is refused by RLS too, with the route bypassed entirely 19ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > anita is refused by RLS too, with the route bypassed entirely 5ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > suresh is refused by RLS too, with the route bypassed entirely 5ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > raghav is refused by RLS too, with the route bypassed entirely 3ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > priya is refused by RLS too, with the route bypassed entirely 3ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 19 passed (24)
+
+════════ BREAK A2 · ...and now the route check too, so NOTHING refuses ════════
+  The same state as BREAK A plus one edit to routes/flt.ts. What must happen: the five API
+  refusal assertions go red and a forged driver row actually lands - which is what the route
+  check was doing in BREAK A, and could not be seen doing while either database layer stood.
+   × AT-OPS-015 · driver and vehicle management > ravi is refused every fleet write at the API, with the permission named 8ms
+     → expected 201 to be 403 // Object.is equality
+   × AT-OPS-015 · driver and vehicle management > anita is refused every fleet write at the API, with the permission named 4ms
+     → expected 201 to be 403 // Object.is equality
+   × AT-OPS-015 · driver and vehicle management > suresh is refused every fleet write at the API, with the permission named 4ms
+     → expected 201 to be 403 // Object.is equality
+   × AT-OPS-015 · driver and vehicle management > raghav is refused every fleet write at the API, with the permission named 3ms
+     → expected 201 to be 403 // Object.is equality
+   × AT-OPS-015 · driver and vehicle management > priya is refused every fleet write at the API, with the permission named 3ms
+     → expected 201 to be 403 // Object.is equality
+   × AT-OPS-015 · driver and vehicle management > ravi is refused by RLS too, with the route bypassed entirely 9ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > anita is refused by RLS too, with the route bypassed entirely 3ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > suresh is refused by RLS too, with the route bypassed entirely 2ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > raghav is refused by RLS too, with the route bypassed entirely 2ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > priya is refused by RLS too, with the route bypassed entirely 2ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  10 failed | 14 passed (24)
+  forged rows left behind by the unrefused writes: 5
+
+════════ BREAK B · the RESTRICTIVE write policies dropped, the route check intact ════════
+  The mirror image. What must happen: the RLS assertions go red and the API ones stay green,
+  which is what makes the two layers independent rather than one check written twice.
+   × AT-OPS-015 · driver and vehicle management > ravi is refused by RLS too, with the route bypassed entirely 13ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > anita is refused by RLS too, with the route bypassed entirely 2ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > suresh is refused by RLS too, with the route bypassed entirely 3ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > raghav is refused by RLS too, with the route bypassed entirely 3ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+   × AT-OPS-015 · driver and vehicle management > priya is refused by RLS too, with the route bypassed entirely 2ms
+     → promise resolved "Result{ command: 'INSERT', …(9) }" instead of rejecting
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 19 passed (24)
+
+════════ BREAK C · the link writes public.drivers only, not the handset identity ════════
+  Two acts instead of one transaction. What must happen: the persona and the phone assertions
+  go red - which is the state the census found on the real demo tenant.
+   × AT-OPS-015 · driver and vehicle management > linking refuses a seat whose platform role does not project to the driver persona 10ms
+     → expected 200 to be 403 // Object.is equality
+   × AT-OPS-015 · driver and vehicle management > the link moves the phone number too, because the lorry receipt and the handset read different columns 12ms
+     → expected '+919840012358' to be '+919840012360' // Object.is equality
+   × AT-OPS-015 · driver and vehicle management > and refuses a handset number another person already signs in on, in words 15ms
+     → expected 200 to be 409 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 21 passed (24)
+
+── control · the suite green again after every restore ──
+      Tests  24 passed (24)

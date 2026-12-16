@@ -1,0 +1,94 @@
+-- dom130 · TRZ-203 · filing a pod_photo document against a lorry receipt is gated at INSERT.
+--
+-- MEASURED BEFORE THIS FILE EXISTED (clean room, 18 Oct 2026, dom001 to dom127 applied). All 25 platform roles were seated in one
+-- tenant, one seat each, and each was made to INSERT a document of kind pod_photo against a lorry receipt of that tenant, directly
+-- against the database as role authenticated with RLS in force (doc_pod_photo_write_gate.test.sql, the PP group, run before this file
+-- existed): 25 of 25 were admitted, among them the 18 roles that hold neither shipments.deliver nor documents.generate (lsp_viewer,
+-- lsp_driver, lsp_airport_staff, lsp_management and the platform roles). Seating every role in one tenant is how the answer for each is
+-- read; the product does not make a customer or a vendor a member of a carrier's tenant. The reason is the set of policies the table
+-- carries for this command: the tenant policy (010) and, from dom102, a parent-LR visibility policy and a money policy that is
+-- conditioned on kind in ('tax_invoice', 'credit_note'). None of the three is about what a seat may DO to a lorry receipt, and none
+-- is conditioned on pod_photo, so membership of the tenant and sight of the lorry receipt were the only conditions.
+--
+-- HOW. The dom102 idiom for the money kinds, on INSERT only (dom102 pairs its money gate with an UPDATE twin,
+-- lr_documents_money_update_visibility; this file adds no UPDATE policy, see below): ONE policy, `as restrictive`, so it ANDs onto the
+-- permissive tenancy policy and the two restrictive INSERT policies of dom102 and takes access away without touching them;
+-- `to authenticated`, so service_role, the table owner and the SECURITY DEFINER functions are untouched; never `for all`; conditioned
+-- on kind (`kind <> 'pod_photo' or ...`), so every other kind is admitted exactly as before; the set is a text[] literal inside the
+-- policy and is asked through public.trz_may_see (dom061), which also admits a caller on their OWN personal account, as every write
+-- gate from dom122 on does. The policy is named lr_documents_write_gate_insert (isolation-convention section 2.2, rule 1), so
+-- writeGates.integration.test.ts reads it with the others.
+--
+-- THE SET, AND WHERE IT COMES FROM. The database is the floor under the services, so the set is the union of what every code path
+-- that files a pod_photo asserts (isolation-convention section 2.2, rule 2):
+--   * POST /photos/chunk, the handset. Registered on shipments.deliver (dom063). The route inserts the document in the transaction that
+--     deletes the staging row and fixes the kind as 'pod_photo'. The staging row is gated on shipments.deliver (dom126), so a seat that
+--     reaches the document insert has already passed that gate.
+--   * POST /doc/upload, the desk. Registered on documents.generate (dom103) and asserted before anything is read
+--     (documentService.UPLOAD_PERMISSIONS). pod_photo is one of its four uploadable kinds: the desk files a countersigned POD that
+--     arrived by email.
+-- Seven of the 25 platform roles hold either permission (live catalogue, 18 Oct 2026): lsp_account_manager, lsp_accounts,
+-- lsp_billing_specialist, lsp_delivery_staff, lsp_operations_manager, lsp_owner and owner. shipments.deliver is held by five of them and
+-- documents.generate by six. lsp_delivery_staff holds the first and not the second; lsp_accounts and lsp_billing_specialist hold the
+-- second and not the first. So neither permission alone would do: shipments.deliver alone refuses the desk's upload, documents.generate
+-- alone refuses the handset. The other 18 roles are refused. A set for the other kinds is NOT chosen here: no code in the repository
+-- writes signature or other, and the credit-note document path (documentService.generateCreditNote, behind
+-- POST /fin/credit-notes/:id/document) asserts no documents.generate and relies on the money permissions dom102 enforces, so a
+-- table-wide set would either refuse it or stop meaning anything.
+--
+-- WHAT THIS CHANGES, in status terms. A seat that holds neither permission is now refused, with 42501, when it INSERTs a document of
+-- kind pod_photo. That bounds direct filing and nothing more: UPDATE is not gated (see below), so it does not bound every way a row of
+-- that kind can come to exist. No flow in the repository is expected to change. A refused INSERT is an ordinary Postgres error;
+-- POST /photos/chunk would answer it as HTTP 500 (the catch at the end of the server, as for a refused first chunk), but a seat that
+-- reaches its document insert has already passed the staging gate on shipments.deliver; POST /doc/upload asserts documents.generate
+-- before it reads anything, so a seat that reaches its INSERT holds the permission. Neither route is expected to meet the refusal.
+-- Shown by the photo and upload suites of the demo API, unchanged and green, and by the census, which imports UPLOAD_PERMISSIONS
+-- and reads the registry row of each route against this policy.
+--
+-- WHAT THIS DOES NOT CHANGE.
+--   * The other kinds (lr, mawb, signature, other) are admitted exactly as before. tax_invoice and credit_note stay on dom102's money
+--     gate and nothing else.
+--   * Reads are unchanged. There is still no DELETE policy and no DELETE privilege on this table.
+--   * UPDATE is not gated by this file and is not decided here. authenticated holds UPDATE on lr_documents (dom037) and the
+--     restrictive UPDATE conditions are the parent-LR and money visibility policies of dom102, which say who may SEE the row. No code in
+--     the repository sets out to update a pod_photo row: the UPDATE statements on the table are withdraw_invoice_documents (dom017, kind
+--     tax_invoice only) and the `on conflict do update` of documentService.store(), which writes the generated kinds. But that upsert
+--     does not set kind and matches on (account_id, operation_id), so it updates whatever row holds the operation id it computes, a
+--     pod_photo row included. Measured by the independent review of this file (18 Oct 2026, in a rolled-back transaction): a seat that
+--     files a pod_photo at the operation id of a tax invoice makes the next store() of that invoice leave the invoice bytes in a row of
+--     kind pod_photo, which a driver can then read; the operation id of a tax invoice is derived from the lorry receipt alone. That
+--     hole predates this file and this file does not close it: a seat the gate refuses (a driver, in a second measurement of the review)
+--     can pre-file a document of a kind no gate names (lr, mawb, signature or other) at the same operation id and get the same result,
+--     and this file refuses only the pod_photo form of it, the form the customer portal's 'Proof of delivery' is built from (dom035).
+--     An INSERT gate cannot close it, and neither can an UPDATE policy in general: in an ON CONFLICT DO UPDATE a policy sees only the
+--     stored row, whose kind does not change, so it cannot tell a regenerated document from one that collided. Measured by the review,
+--     a restrictive UPDATE policy using (kind <> 'pod_photo') turns the pod_photo form into a store() that fails with 42501 and leaves
+--     the other kinds open. It is closed by changing store(): update only when the stored kind matches and treat a mismatch as an
+--     error, or key the row on the kind, or use an operation id a seat cannot predict. Where it is tracked is the founder's decision:
+--     it belongs with the UPDATE decision this file leaves open. So a seat that can see
+--     the lorry receipt can also change a stored pod_photo row today, and can change the kind of a document it can see to pod_photo (the UP
+--     group of the suite pins both). dom102 pairs its money INSERT gate with an UPDATE twin and this file does not, so this gate
+--     bounds who can file a pod_photo by INSERT and not every way a row of that kind can come to exist: the roles it refuses can still
+--     end up with one. Whether UPDATE should be gated, and how (for example by making pod_photo rows immutable to authenticated), is a
+--     separate decision with its own commit; gating it turns the UP cases red on purpose.
+--
+-- WHAT THIS DOES NOT CLAIM.
+--   * A seat that holds either permission can file a pod_photo with any content the table's constraints accept (20 MiB and nine
+--     content types, dom103). RLS has no column rule.
+--   * The gate is keyed on a permission, and a permission is held per (account, role). A customer principal holds `owner` on its OWN
+--     account, and `owner` holds both permissions, so the gate does not separate such a principal from staff on that principal's own
+--     account. Nor does anything tie a document's account_id to the account of the lorry receipt it points at: dom102's parent-LR
+--     policy checks that the lorry receipt is visible to the caller, not whose it is, and trz_may_see admits a caller on its OWN
+--     personal account. So a seat can file a document into its own personal account against a lorry receipt it can see, and the
+--     tenant does not see such a row (the PA cases of the suite pin both for pod_photo). Not changed here, and not specific to pod_photo.
+--   * No audit record of a refusal is added; a refused INSERT is an ordinary Postgres error.
+--
+-- TO TAKE THIS GATE OFF BY HAND: drop policy "lr_documents_write_gate_insert" on public.lr_documents;
+-- Nothing else changes: the table, its grants and its other policies stay.
+--
+-- RANGE ORDER (rule 9): references public.lr_documents (010) and public.trz_may_see (061). Both LOWER than 130.
+
+drop policy if exists "lr_documents_write_gate_insert" on public.lr_documents;
+create policy "lr_documents_write_gate_insert" on public.lr_documents
+  as restrictive for insert to authenticated
+  with check (kind <> 'pod_photo' or (select public.trz_may_see(account_id, array['shipments.deliver','documents.generate'])));

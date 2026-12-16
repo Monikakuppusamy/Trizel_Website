@@ -1,0 +1,31 @@
+rate_card_name,carrier_name,service_type,currency,origin_location,port_of_loading,port_of_discharge,delivery_location,charge_code,charge_name,amount,segment,transit_time_days,description,lane_valid_from,lane_valid_to
+ANLU China to Australia 2025,ANLU,Ocean Freight,USD,CNSHA,CNSHA,AUMEL,AUMEL,2001,Basic Ocean Freight,1200.00,PTP,15,Shanghai factory to Melbourne warehouse,2025-01-01,2025-03-31
+ANLU China to Australia 2025,ANLU,Ocean Freight,USD,CNSHA,CNSHA,AUMEL,AUMEL,2004,Bunker Adjustment Factor,350.00,PTP,15,Fuel surcharge,2025-01-01,2025-03-31
+ANLU China to Australia 2025,ANLU,Ocean Freight,USD,CNSHA,CNSHA,AUMEL,AUMEL,1008,Origin Pickup & Loading,180.00,ORG,15,Door pickup service at origin,2025-01-01,2025-03-31
+ANLU China to Australia 2025,ANLU,Ocean Freight,USD,CNSHA,CNSHA,AUMEL,AUMEL,3001,Terminal Handling Charge,275.00,DEST,15,Destination terminal charges,2025-01-01,2025-03-31
+ANLU China to Australia 2025,ANLU,Ocean Freight,USD,CNSHA,CNSHA,AUMEL,AUMEL,3015,Final Delivery,220.00,DEST,15,Door delivery at destination,2025-01-01,2025-03-31
+ANLU China to Australia 2025,ANLU,Ocean Freight,USD,CNSHA,CNSHA,AUMEL,AUMEL,3002,Import Documentation,150.00,DEST,15,Import documentation processing,2025-01-01,2025-03-31
+ANLU Port to Port Service,ANLU,Ocean Freight,USD,CNYTN,CNYTN,AUMEL,AUMEL,2001,Basic Ocean Freight,765.00,PTP,15,Basic ocean freight service,2025-04-01,2025-06-30
+ANLU Port to Port Service,ANLU,Ocean Freight,USD,CNYTN,CNYTN,AUMEL,AUMEL,2004,Bunker Adjustment Factor,250.00,PTP,15,Fuel surcharge,2025-04-01,2025-06-30
+ANLU Yantai to Melbourne Service,ANLU,Ocean Freight,USD,CNYTN,CNYTN,AUMEL,AUMEL,1008,Door Pickup Service,160.00,ORG,12,Pickup from shipper premises,2025-01-01,2025-12-31
+ANLU Yantai to Melbourne Service,ANLU,Ocean Freight,USD,CNYTN,CNYTN,AUMEL,AUMEL,2001,Basic Ocean Freight,1100.00,PTP,12,Ocean freight service,2025-01-01,2025-12-31
+Ocean Freight Inc Trans-Pacific,Ocean Freight Inc.,Ocean Freight,USD,USLAX,USLAX,AUMEL,AUSYD,2001,Trans-Pacific Ocean Freight,1850.00,PTP,18,USA to Australia ocean freight,2025-01-01,2025-06-30
+Ocean Freight Inc Trans-Pacific,Ocean Freight Inc.,Ocean Freight,USD,USLAX,USLAX,AUMEL,AUSYD,3001,Terminal Handling Charge,320.00,DEST,18,Melbourne terminal charges,2025-01-01,2025-06-30
+Ocean Freight Inc Trans-Pacific,Ocean Freight Inc.,Ocean Freight,USD,USLAX,USLAX,AUMEL,AUSYD,3015,Interstate Delivery,380.00,DEST,18,Melbourne to Sydney delivery,2025-01-01,2025-06-30
+Ocean Freight Inc Trans-Pacific,Ocean Freight Inc.,Ocean Freight,USD,USLAX,USLAX,AUMEL,AUSYD,3003,Customs Clearance,125.00,DEST,18,Australian customs clearance,2025-01-01,2025-06-30
+Europe to Australia Express,Euro Shipping Lines,Ocean Freight,USD,DEHAM,DEHAM,AUMEL,AUMEL,2001,Basic Ocean Freight,1450.00,PTP,25,Europe to Australia main freight,,
+Europe to Australia Express,Euro Shipping Lines,Ocean Freight,USD,DEHAM,DEHAM,AUMEL,AUMEL,2004,Bunker Adjustment Factor,420.00,PTP,25,Fuel adjustment,,
+Europe to Australia Express,Euro Shipping Lines,Ocean Freight,USD,DEHAM,DEHAM,AUMEL,AUMEL,1008,Origin Services,200.00,ORG,25,Hamburg pickup and handling,,
+Europe to Australia Express,Euro Shipping Lines,Ocean Freight,USD,DEHAM,DEHAM,AUMEL,AUMEL,3001,Terminal Handling Charge,290.00,DEST,25,Melbourne terminal handling,,
+Europe to Australia Express,Euro Shipping Lines,Ocean Freight,USD,DEHAM,DEHAM,AUMEL,AUMEL,3015,Final Delivery,250.00,DEST,25,Melbourne delivery service,,
+Trans-Pacific Express Service,Pacific Express Lines,Ocean Freight,USD,USLAX,USLAX,JPTOK,JPTOK,2001,Basic Ocean Freight,980.00,PTP,14,LA to Tokyo express service,2025-01-01,2025-03-31
+Trans-Pacific Express Service,Pacific Express Lines,Ocean Freight,USD,USLAX,USLAX,JPTOK,JPTOK,2004,Bunker Adjustment Factor,280.00,PTP,14,Fuel surcharge,2025-01-01,2025-03-31
+Trans-Pacific Express Service,Pacific Express Lines,Ocean Freight,USD,USLAX,USLAX,JPTOK,JPTOK,2005,Peak Season Surcharge,150.00,PTP,14,Seasonal adjustment,2025-01-01,2025-03-31
+Asia to Europe Express,Global Container Lines,Ocean Freight,USD,SGSIN,SGSIN,NLRTM,NLRTM,1008,Origin Pickup,175.00,ORG,21,Singapore pickup service,2025-02-01,2025-05-31
+Asia to Europe Express,Global Container Lines,Ocean Freight,USD,SGSIN,SGSIN,NLRTM,NLRTM,2001,Basic Ocean Freight,1380.00,PTP,21,Singapore to Rotterdam,2025-02-01,2025-05-31
+Asia to Europe Express,Global Container Lines,Ocean Freight,USD,SGSIN,SGSIN,NLRTM,NLRTM,2004,Bunker Adjustment Factor,390.00,PTP,21,Fuel adjustment,2025-02-01,2025-05-31
+Asia to Europe Express,Global Container Lines,Ocean Freight,USD,SGSIN,SGSIN,NLRTM,NLRTM,2006,Emergency Bunker Surcharge,120.00,PTP,21,Additional fuel costs,2025-02-01,2025-05-31
+Mediterranean Express Service,Mediterranean Shipping,Ocean Freight,USD,ESALG,ESALG,FRLHR,FRLHR,2001,Basic Ocean Freight,450.00,PTP,8,Short sea shipping,2025-01-01,2025-12-31
+Mediterranean Express Service,Mediterranean Shipping,Ocean Freight,USD,ESALG,ESALG,FRLHR,FRLHR,3001,Terminal Handling Charge,120.00,DEST,8,Le Havre terminal,2025-01-01,2025-12-31
+Mediterranean Express Service,Mediterranean Shipping,Ocean Freight,USD,ESALG,ESALG,FRLHR,FRLHR,3015,Local Delivery,85.00,DEST,8,Final delivery service,2025-01-01,2025-12-31
+US East Coast to UK Service,Atlantic Container Lines,Ocean Freight,USD,USNYC,USNYC,GBFXT,GBFXT,1008,Origin Services,195.00,ORG,12,NYC pickup and handling,2025-03-01,2025-08-31

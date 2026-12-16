@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#
+# Pre-commit secret scan (AT-WEBQ-004).
+#
+# Installed by `git config core.hooksPath .githooks`, which the root
+# "prepare" script sets automatically on `pnpm install`. Scans only staged
+# files - scripts/scan-secrets.sh --staged runs the same detectors and the
+# same allowlist as the full-tree CI gate, just scoped to what is about to be
+# committed so this stays fast enough to run on every commit.
+
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+if ! scripts/scan-secrets.sh --staged; then
+  echo >&2
+  echo 'commit blocked: a staged file looks like it contains a credential (see FINDING above).' >&2
+  echo '  - false positive?  add the exact matched value to scripts/secret-scan-allowlist.txt, with a reason and date.' >&2
+  echo '  - genuine secret?  remove it from the file before committing.' >&2
+  echo '  - must commit anyway (rare)?  git commit --no-verify' >&2
+  exit 1
+fi

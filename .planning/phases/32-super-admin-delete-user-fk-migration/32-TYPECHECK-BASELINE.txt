@@ -1,0 +1,209 @@
+
+> trizel-ai@2.23.12 typecheck /Users/vjvihsy/claude-projects/trizel-ai
+> turbo typecheck --affected --cache-dir=.turbo
+
+• turbo 2.7.6
+• Packages in scope: //, @kit/accounts, @kit/admin, @kit/analytics, @kit/auth, @kit/billing, @kit/billing-gateway, @kit/cms, @kit/cms-types, @kit/database-webhooks, @kit/email-templates, @kit/eslint-config, @kit/i18n, @kit/keystatic, @kit/lemon-squeezy, @kit/mailers, @kit/mailers-shared, @kit/manual-billing, @kit/monitoring, @kit/monitoring-core, @kit/next, @kit/nodemailer, @kit/notifications, @kit/otp, @kit/policies, @kit/resend, @kit/sentry, @kit/shared, @kit/stripe, @kit/supabase, @kit/team-accounts, @kit/token-usage, @kit/ui, @kit/wordpress, dev-tool, web
+• Running typecheck in 36 packages
+• Remote caching disabled
+@kit/shared:typecheck: cache miss, executing c303dc04249ddae1
+@kit/ui:typecheck: cache miss, executing 578a9139dcb0a0aa
+@kit/analytics:typecheck: cache miss, executing 1535730a8e97832d
+@kit/monitoring-core:typecheck: cache miss, executing 19324572df6b514d
+@kit/mailers-shared:typecheck: cache miss, executing 6c3f4c6143c2cf0e
+@kit/cms-types:typecheck: cache miss, executing a666b9fb5d97040a
+@kit/resend:typecheck: cache miss, executing 0cbdb12b245b8143
+@kit/nodemailer:typecheck: cache miss, executing 67948220e884f6c4
+@kit/sentry:typecheck: cache miss, executing b1784c4d8b67e2c7
+@kit/supabase:typecheck: cache miss, executing cada53192f6b0e57
+@kit/shared:typecheck: 
+@kit/shared:typecheck: > @kit/shared@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/shared
+@kit/shared:typecheck: > tsc --noEmit
+@kit/shared:typecheck: 
+@kit/analytics:typecheck: 
+@kit/analytics:typecheck: > @kit/analytics@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/analytics
+@kit/analytics:typecheck: > tsc --noEmit
+@kit/analytics:typecheck: 
+@kit/ui:typecheck: 
+@kit/ui:typecheck: > @kit/ui@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/ui
+@kit/ui:typecheck: > tsc --noEmit
+@kit/ui:typecheck: 
+@kit/monitoring-core:typecheck: 
+@kit/monitoring-core:typecheck: > @kit/monitoring-core@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/monitoring/core
+@kit/monitoring-core:typecheck: > tsc --noEmit
+@kit/monitoring-core:typecheck: 
+@kit/cms-types:typecheck: 
+@kit/cms-types:typecheck: > @kit/cms-types@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/cms/types
+@kit/cms-types:typecheck: > tsc --noEmit
+@kit/cms-types:typecheck: 
+@kit/resend:typecheck: 
+@kit/resend:typecheck: > @kit/resend@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/mailers/resend
+@kit/resend:typecheck: > tsc --noEmit
+@kit/resend:typecheck: 
+@kit/mailers-shared:typecheck: 
+@kit/mailers-shared:typecheck: > @kit/mailers-shared@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/mailers/shared
+@kit/mailers-shared:typecheck: > tsc --noEmit
+@kit/mailers-shared:typecheck: 
+@kit/nodemailer:typecheck: 
+@kit/nodemailer:typecheck: > @kit/nodemailer@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/mailers/nodemailer
+@kit/nodemailer:typecheck: > tsc --noEmit
+@kit/nodemailer:typecheck: 
+@kit/supabase:typecheck: 
+@kit/supabase:typecheck: > @kit/supabase@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/supabase
+@kit/supabase:typecheck: > tsc --noEmit
+@kit/supabase:typecheck: 
+@kit/sentry:typecheck: 
+@kit/sentry:typecheck: > @kit/sentry@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/monitoring/sentry
+@kit/sentry:typecheck: > tsc --noEmit
+@kit/sentry:typecheck: 
+@kit/policies:typecheck: cache miss, executing 832290e4fad3e47d
+@kit/i18n:typecheck: cache miss, executing cce52d606b8be452
+@kit/policies:typecheck: 
+@kit/policies:typecheck: > @kit/policies@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/policies
+@kit/policies:typecheck: > tsc --noEmit
+@kit/policies:typecheck: 
+@kit/wordpress:typecheck: cache miss, executing fb3f51e91c2dff7e
+@kit/keystatic:typecheck: cache miss, executing 8a964d696ac984c4
+@kit/i18n:typecheck: 
+@kit/i18n:typecheck: > @kit/i18n@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/i18n
+@kit/i18n:typecheck: > tsc --noEmit
+@kit/i18n:typecheck: 
+@kit/mailers:typecheck: cache miss, executing b8b2ad20e06dc07f
+@kit/monitoring:typecheck: cache miss, executing 37db58d96b53a888
+@kit/keystatic:typecheck: 
+@kit/keystatic:typecheck: > @kit/keystatic@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/cms/keystatic
+@kit/keystatic:typecheck: > tsc --noEmit
+@kit/keystatic:typecheck: 
+@kit/wordpress:typecheck: 
+@kit/wordpress:typecheck: > @kit/wordpress@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/cms/wordpress
+@kit/wordpress:typecheck: > tsc --noEmit
+@kit/wordpress:typecheck: 
+@kit/auth:typecheck: cache miss, executing 59eb53ed20964d28
+@kit/mailers:typecheck: 
+@kit/mailers:typecheck: > @kit/mailers@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/mailers/core
+@kit/mailers:typecheck: > tsc --noEmit
+@kit/mailers:typecheck: 
+@kit/monitoring:typecheck: 
+@kit/monitoring:typecheck: > @kit/monitoring@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/monitoring/api
+@kit/monitoring:typecheck: > tsc --noEmit
+@kit/monitoring:typecheck: 
+@kit/auth:typecheck: 
+@kit/auth:typecheck: > @kit/auth@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/features/auth
+@kit/auth:typecheck: > tsc --noEmit
+@kit/auth:typecheck: 
+@kit/billing:typecheck: cache miss, executing 49ce455d1dcab65f
+@kit/notifications:typecheck: cache miss, executing 259d593de9e8383a
+@kit/billing:typecheck: 
+@kit/billing:typecheck: > @kit/billing@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/billing/core
+@kit/billing:typecheck: > tsc --noEmit
+@kit/billing:typecheck: 
+@kit/notifications:typecheck: 
+@kit/notifications:typecheck: > @kit/notifications@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/features/notifications
+@kit/notifications:typecheck: > tsc --noEmit
+@kit/notifications:typecheck: 
+@kit/token-usage:typecheck: cache miss, executing 478bd7413f614300
+@kit/email-templates:typecheck: cache miss, executing 549c5cf345549e70
+@kit/cms:typecheck: cache miss, executing 0ab7b75efa41d21e
+@kit/token-usage:typecheck: 
+@kit/token-usage:typecheck: > @kit/token-usage@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/token-usage
+@kit/token-usage:typecheck: > tsc --noEmit
+@kit/token-usage:typecheck: 
+@kit/email-templates:typecheck: 
+@kit/email-templates:typecheck: > @kit/email-templates@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/email-templates
+@kit/email-templates:typecheck: > tsc --noEmit
+@kit/email-templates:typecheck: 
+@kit/next:typecheck: cache miss, executing 713829f0f40f2a42
+@kit/stripe:typecheck: cache miss, executing 9f311e6dd8bcddfb
+@kit/cms:typecheck: 
+@kit/cms:typecheck: > @kit/cms@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/cms/core
+@kit/cms:typecheck: > tsc --noEmit
+@kit/cms:typecheck: 
+@kit/lemon-squeezy:typecheck: cache miss, executing d7e596f1cb117960
+@kit/next:typecheck: 
+@kit/next:typecheck: > @kit/next@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/next
+@kit/next:typecheck: > tsc --noEmit
+@kit/next:typecheck: 
+@kit/stripe:typecheck: 
+@kit/stripe:typecheck: > @kit/stripe@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/billing/stripe
+@kit/stripe:typecheck: > tsc --noEmit
+@kit/stripe:typecheck: 
+@kit/lemon-squeezy:typecheck: 
+@kit/lemon-squeezy:typecheck: > @kit/lemon-squeezy@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/billing/lemon-squeezy
+@kit/lemon-squeezy:typecheck: > tsc --noEmit
+@kit/lemon-squeezy:typecheck: 
+@kit/manual-billing:typecheck: cache miss, executing a9664317c82a789e
+@kit/manual-billing:typecheck: 
+@kit/manual-billing:typecheck: > @kit/manual-billing@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/billing/manual
+@kit/manual-billing:typecheck: > tsc --noEmit
+@kit/manual-billing:typecheck: 
+@kit/otp:typecheck: cache miss, executing 8522854e52aa524e
+@kit/otp:typecheck: 
+@kit/otp:typecheck: > @kit/otp@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/otp
+@kit/otp:typecheck: > tsc --noEmit
+@kit/otp:typecheck: 
+@kit/admin:typecheck: cache miss, executing 72c3a65eec461865
+@kit/admin:typecheck: 
+@kit/admin:typecheck: > @kit/admin@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/features/admin
+@kit/admin:typecheck: > tsc --noEmit
+@kit/admin:typecheck: 
+@kit/billing-gateway:typecheck: cache miss, executing 4028b5c29fd4b9f6
+@kit/accounts:typecheck: cache miss, executing 1d9b671d3ecb5629
+@kit/team-accounts:typecheck: cache miss, executing 02b2360404bdc182
+@kit/database-webhooks:typecheck: cache miss, executing 6a6988d70eba9d7b
+@kit/billing-gateway:typecheck: 
+@kit/billing-gateway:typecheck: > @kit/billing-gateway@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/billing/gateway
+@kit/billing-gateway:typecheck: > tsc --noEmit
+@kit/billing-gateway:typecheck: 
+@kit/accounts:typecheck: 
+@kit/accounts:typecheck: > @kit/accounts@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/features/accounts
+@kit/accounts:typecheck: > tsc --noEmit
+@kit/accounts:typecheck: 
+@kit/team-accounts:typecheck: 
+@kit/team-accounts:typecheck: > @kit/team-accounts@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/features/team-accounts
+@kit/team-accounts:typecheck: > tsc --noEmit
+@kit/team-accounts:typecheck: 
+@kit/database-webhooks:typecheck: 
+@kit/database-webhooks:typecheck: > @kit/database-webhooks@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/packages/database-webhooks
+@kit/database-webhooks:typecheck: > tsc --noEmit
+@kit/database-webhooks:typecheck: 
+web:typecheck: cache miss, executing f417d62902546915
+web:typecheck: 
+web:typecheck: > web@0.1.0 typecheck /Users/vjvihsy/claude-projects/trizel-ai/apps/web
+web:typecheck: > tsc --noEmit
+web:typecheck: 
+web:typecheck: app/approve/page.tsx(50,10): error TS2345: Argument of type '"debug_approval_request"' is not assignable to parameter of type '"is_team_member" | "accept_invitation" | "accept_partner_invitation" | "accept_received_customer_invitation" | "accept_received_vendor_invitation" | "accept_subcontractor_invitation" | ... 251 more ... | "verify_nonce"'.
+web:typecheck: app/home/(user)/_components/user-dashboard.tsx(78,16): error TS2345: Argument of type '"get_user_invoice_stats"' is not assignable to parameter of type '"is_team_member" | "accept_invitation" | "accept_partner_invitation" | "accept_received_customer_invitation" | "accept_received_vendor_invitation" | "accept_subcontractor_invitation" | ... 251 more ... | "verify_nonce"'.
+web:typecheck: app/home/(user)/_components/user-dashboard.tsx(120,12): error TS7053: Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'Boolean'.
+web:typecheck:   Property '0' does not exist on type 'Boolean'.
+web:typecheck: app/home/[account]/charge-templates/_components/charge-template-form-dialog.tsx(413,9): error TS2322: Type '{ id: string | undefined; charge_code_id: string | null; uom: string; currency: string; amount: number; description: string | null; sort_order: number; taxes: { tax_type_id: string; override_rate?: number | ... 1 more ... | undefined; }[] | undefined; }[]' is not assignable to type '{ charge_code_id: string | null; currency: string; sort_order: number; amount: number; base_charge_code_ids: string[]; uom: string; id?: string | undefined; description?: string | null | undefined; taxes?: { ...; }[] | undefined; }[]'.
+web:typecheck:   Property 'base_charge_code_ids' is missing in type '{ id: string | undefined; charge_code_id: string | null; uom: string; currency: string; amount: number; description: string | null; sort_order: number; taxes: { tax_type_id: string; override_rate?: number | ... 1 more ... | undefined; }[] | undefined; }' but required in type '{ charge_code_id: string | null; currency: string; sort_order: number; amount: number; base_charge_code_ids: string[]; uom: string; id?: string | undefined; description?: string | null | undefined; taxes?: { ...; }[] | undefined; }'.
+web:typecheck: app/home/[account]/charge-templates/_components/create-charge-template-dialog.tsx(327,11): error TS2322: Type '{ charge_code_id: string | null; uom: string; currency: string; amount: number; description: string | null; sort_order: number; taxes: { tax_type_id: string; override_rate?: number | null | undefined; }[] | undefined; }[]' is not assignable to type '{ charge_code_id: string | null; currency: string; sort_order: number; amount: number; base_charge_code_ids: string[]; uom: string; id?: string | undefined; description?: string | null | undefined; taxes?: { ...; }[] | undefined; }[]'.
+web:typecheck:   Property 'base_charge_code_ids' is missing in type '{ charge_code_id: string | null; uom: string; currency: string; amount: number; description: string | null; sort_order: number; taxes: { tax_type_id: string; override_rate?: number | null | undefined; }[] | undefined; }' but required in type '{ charge_code_id: string | null; currency: string; sort_order: number; amount: number; base_charge_code_ids: string[]; uom: string; id?: string | undefined; description?: string | null | undefined; taxes?: { ...; }[] | undefined; }'.
+web:typecheck: app/home/[account]/charge-templates/_components/publish-template-dialog.tsx(238,35): error TS2339: Property 'account_name' does not exist on type '{ id: string; name: string; vendor_name: string | null; linked_charges_count: number; overridden_charges_count: number; is_linked: boolean; }'.
+web:typecheck: app/home/[account]/charge-templates/_components/publish-template-dialog.tsx(239,83): error TS2339: Property 'account_name' does not exist on type '{ id: string; name: string; vendor_name: string | null; linked_charges_count: number; overridden_charges_count: number; is_linked: boolean; }'.
+web:typecheck: app/home/[account]/charge-templates/new/page.tsx(171,7): error TS2322: Type '{ charge_code_id: string | null | undefined; uom: string; currency: string; amount: number; description: string | null | undefined; sort_order: number; taxes: { tax_type_id: string; override_rate?: number | ... 1 more ... | undefined; }[] | undefined; base_charge_code_ids: string[]; }[]' is not assignable to type '{ charge_code_id: string | null; currency: string; sort_order: number; amount: number; base_charge_code_ids: string[]; uom: string; description?: string | null | undefined; id?: string | undefined; taxes?: { ...; }[] | undefined; }[]'.
+web:typecheck:   Type '{ charge_code_id: string | null | undefined; uom: string; currency: string; amount: number; description: string | null | undefined; sort_order: number; taxes: { tax_type_id: string; override_rate?: number | ... 1 more ... | undefined; }[] | undefined; base_charge_code_ids: string[]; }' is not assignable to type '{ charge_code_id: string | null; currency: string; sort_order: number; amount: number; base_charge_code_ids: string[]; uom: string; description?: string | null | undefined; id?: string | undefined; taxes?: { ...; }[] | undefined; }'.
+web:typecheck:     Types of property 'charge_code_id' are incompatible.
+web:typecheck:       Type 'string | null | undefined' is not assignable to type 'string | null'.
+web:typecheck:         Type 'undefined' is not assignable to type 'string | null'.
+web:typecheck: app/home/[account]/invoices/_lib/server/approval-actions.ts(108,56): error TS2345: Argument of type '"cancel_approval_request"' is not assignable to parameter of type '"is_team_member" | "accept_invitation" | "accept_partner_invitation" | "accept_received_customer_invitation" | "accept_received_vendor_invitation" | "accept_subcontractor_invitation" | ... 251 more ... | "verify_nonce"'.
+web:typecheck: app/home/[account]/rate-cards/_lib/server/rate-card-actions.ts(370,12): error TS2345: Argument of type '"import_sample_rate_cards_for_account"' is not assignable to parameter of type '"is_team_member" | "accept_invitation" | "accept_partner_invitation" | "accept_received_customer_invitation" | "accept_received_vendor_invitation" | "accept_subcontractor_invitation" | ... 251 more ... | "verify_nonce"'.
+web:typecheck: app/home/[account]/rate-cards/_lib/server/rate-card-actions.ts(389,17): error TS18047: 'data' is possibly 'null'.
+web:typecheck: app/home/[account]/rate-cards/_lib/server/rate-card-actions.ts(389,22): error TS2339: Property 'imported_count' does not exist on type 'string | number | boolean | { [key: string]: Json | undefined; } | Json[]'.
+web:typecheck:   Property 'imported_count' does not exist on type 'string'.
+web:typecheck: app/home/[account]/rate-cards/_lib/server/rate-card-actions.ts(390,15): error TS18047: 'data' is possibly 'null'.
+web:typecheck: app/home/[account]/rate-cards/_lib/server/rate-card-actions.ts(390,20): error TS2339: Property 'errors' does not exist on type 'string | number | boolean | { [key: string]: Json | undefined; } | Json[]'.
+web:typecheck:   Property 'errors' does not exist on type 'string'.
+web:typecheck:  ELIFECYCLE  Command failed with exit code 2.
+web:typecheck: ERROR: command finished with error: command (/Users/vjvihsy/claude-projects/trizel-ai/apps/web) /Users/vjvihsy/.nvm/versions/node/v20.20.0/bin/pnpm run typecheck exited (2)
+web#typecheck: command (/Users/vjvihsy/claude-projects/trizel-ai/apps/web) /Users/vjvihsy/.nvm/versions/node/v20.20.0/bin/pnpm run typecheck exited (2)
+
+ Tasks:    32 successful, 33 total
+Cached:    0 cached, 33 total
+  Time:    11.308s 
+Failed:    web#typecheck
+
+ WARNING  no output files found for task @kit/manual-billing#typecheck. Please check your `outputs` key in `turbo.json`
+ ERROR  run failed: command  exited (2)
+ ELIFECYCLE  Command failed with exit code 2.
+Exit: 2

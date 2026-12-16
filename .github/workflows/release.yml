@@ -1,0 +1,167 @@
+name: Release
+
+# Cuts a release every time code reaches `main`, which is also the production
+# deploy branch (see deploy.yml). The tag and the GitHub Release are therefore
+# always in step with what is actually live — the manual tagging this replaced
+# had drifted months behind production.
+#
+# Versioning is CalVer: v<YYYY>.<MM>.<sequence-within-that-month>, e.g. the
+# first August 2026 release is v2026.08.1 and the next is v2026.08.2.
+#
+# The release notes describe the commit range `<previous tag>..<this commit>`
+# measured on `main`. Because the range is measured on `main` and not on
+# `develop`, an entry can only ever list work that genuinely reached
+# production; anything still queued on `develop` or `qa` appears in a later
+# release instead.
+#
+# The notes are stored in two places, neither of which is a branch: the
+# annotated tag message (so `git show <tag>` prints them locally, offline, with
+# no GitHub involved) and the GitHub Release body. Nothing is ever committed to
+# any branch, so this workflow needs no push access to `main`, `develop`, or
+# anywhere else. See docs/infra/02-release-automation.md.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only — print the notes without tagging or publishing'
+        required: false
+        type: boolean
+        # Defaults to true so a careless manual run previews instead of
+        # releasing. Untick deliberately to re-cut a real release from main.
+        default: true
+
+# Never cut two releases at once, and never cancel a run mid-tag.
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+permissions:
+  # contents: write covers the tag ref and the Releases API. Neither is a branch
+  # push, so branch protection stays irrelevant to this workflow.
+  contents: write
+  # pull-requests: read is required to look up PR titles for the notes. Without
+  # it the API returns 403 and the notes fall back to the merge commit subject,
+  # which GitHub truncates.
+  pull-requests: read
+
+jobs:
+  release:
+    name: Tag and publish
+    runs-on: ubuntu-latest
+    steps:
+      # A real release may only ever be cut from `main`, because the notes range
+      # and the "this is what is in production" guarantee are both defined by
+      # main's history. Without this, a manual run launched against `develop`
+      # with the dry-run box unticked would tag develop's HEAD as a release,
+      # poisoning both the version sequence and the next release's range.
+      # Previewing from any branch stays allowed.
+      - name: Refuse to release from a branch other than main
+        if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Refusing to cut a release from '${{ github.ref_name }}'. Releases are cut from main only. Re-run with the 'dry run' box ticked to preview the notes from this branch."
+          exit 1
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history + tags: the version and the notes are both derived
+          # from the tag graph.
+          fetch-depth: 0
+
+      - name: Compute CalVer version
+        id: version
+        run: |
+          set -euo pipefail
+
+          YEAR="$(date -u +%Y)"
+          MONTH="$(date -u +%m)"
+          PREFIX="v${YEAR}.${MONTH}."
+
+          # Highest sequence number already used this month.
+          LAST_SEQ="$(git tag --list "${PREFIX}*" \
+            | sed "s|^${PREFIX}||" \
+            | grep -E '^[0-9]+$' \
+            | sort -n \
+            | tail -1 || true)"
+
+          VERSION="${PREFIX}$(( ${LAST_SEQ:-0} + 1 ))"
+
+          # Previous release tag reachable from this commit, used as the start
+          # of the notes range. Empty on the very first automated release.
+          PREVIOUS="$(git describe --tags --abbrev=0 HEAD 2>/dev/null || true)"
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "previous=$PREVIOUS" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+          echo "Releasing $VERSION (previous: ${PREVIOUS:-none})"
+
+      - name: Generate release notes
+        id: notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          bash .github/scripts/release-notes.sh \
+            "${{ steps.version.outputs.previous }}" \
+            "${{ github.sha }}" > /tmp/notes.md
+
+          # The annotated tag carries the same notes, with a one-line subject.
+          {
+            echo "Release ${{ steps.version.outputs.version }} (${{ steps.version.outputs.date }})"
+            echo ""
+            cat /tmp/notes.md
+          } > /tmp/tag-message.md
+
+          echo "----- release notes -----"
+          cat /tmp/tag-message.md
+          echo "-------------------------"
+
+      - name: Create tag
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # --cleanup=verbatim is REQUIRED: git's default cleanup treats lines
+          # starting with '#' as comments and would silently delete every
+          # markdown category heading ("### Features", "### Fixes") from the
+          # tag message.
+          git tag -a "${{ steps.version.outputs.version }}" \
+            --cleanup=verbatim \
+            -F /tmp/tag-message.md
+          git push origin "${{ steps.version.outputs.version }}"
+
+      - name: Publish GitHub Release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          gh release create "${{ steps.version.outputs.version }}" \
+            --title "${{ steps.version.outputs.version }}" \
+            --notes-file /tmp/notes.md \
+            --target "${{ github.sha }}"
+
+      - name: Summary
+        if: ${{ !inputs.dry_run }}
+        run: |
+          {
+            echo "### Released ${{ steps.version.outputs.version }}"
+            echo ""
+            echo "- Commit: \`${{ steps.version.outputs.short_sha }}\`"
+            echo "- Previous release: \`${{ steps.version.outputs.previous || 'none' }}\`"
+            echo "- Release: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ steps.version.outputs.version }}"
+            echo ""
+            cat /tmp/notes.md
+          } >> "$GITHUB_STEP_SUMMARY"

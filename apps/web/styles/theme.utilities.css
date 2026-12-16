@@ -1,0 +1,49 @@
+@utility container {
+  margin-inline: auto;
+
+  @apply px-4 lg:px-8 xl:max-w-[80rem];
+}
+
+/* Heading font utilities */
+@utility font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Success color utilities */
+@utility bg-success {
+  background-color: var(--success);
+}
+
+@utility text-success {
+  color: var(--success);
+}
+
+@utility border-success {
+  border-color: var(--success);
+}
+
+/* Warning color utilities */
+@utility bg-warning {
+  background-color: var(--warning);
+}
+
+@utility text-warning {
+  color: var(--warning);
+}
+
+@utility border-warning {
+  border-color: var(--warning);
+}
+
+/* Info color utilities */
+@utility bg-info {
+  background-color: var(--info);
+}
+
+@utility text-info {
+  color: var(--info);
+}
+
+@utility border-info {
+  border-color: var(--info);
+}

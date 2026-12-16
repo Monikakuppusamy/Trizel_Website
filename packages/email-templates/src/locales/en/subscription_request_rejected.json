@@ -1,0 +1,18 @@
+{
+  "subject": "Update on Your Subscription Request",
+  "previewText": "Your subscription request requires additional information",
+  "heading": "Subscription Request Update",
+  "hello": "Hi {{name}},",
+  "helloGeneric": "Hello,",
+  "rejected": "Thank you for your interest in the {{planName}} plan for {{accountName}}. After reviewing your request, we need some additional information before we can proceed.",
+  "reason": "Feedback from our team:",
+  "whatNext": "What can you do next?",
+  "nextSteps": "We'd love to help you get started. Here are your options:",
+  "step1": "Review the feedback provided above",
+  "step2": "Contact our support team to discuss your requirements",
+  "step3": "Submit a new request with the updated information",
+  "contactSupport": "Please feel free to reach out to our support team at {{email}} if you have any questions or would like to discuss alternative options.",
+  "apology": "We apologize for any inconvenience and look forward to working with you to find the right solution.",
+  "regards": "Best regards,",
+  "team": "The {{productName}} Team"
+}

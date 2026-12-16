@@ -1,0 +1,6 @@
+Rate Card Name,Origin Port,Destination Port,Service Type,Container Type,Currency,Valid From,Valid To,Lane Valid From,Lane Valid To,Base Rate,BAF,CAF,THC Origin,THC Destination,Documentation Fee,Notes
+CNSHA-AUMEL Q1 2025,CNSHA,AUMEL,FCL,20GP,USD,01/01/2025,31/12/2025,01/01/2025,31/03/2025,1500,200,50,150,175,75,Q1 2025 rates with lane validity
+CNSHA-AUMEL Q1 2025,CNSHA,AUMEL,FCL,40GP,USD,01/01/2025,31/12/2025,01/01/2025,31/03/2025,2800,350,50,150,175,75,Q1 2025 rates with lane validity
+CNSHA-AUMEL Q1 2025,CNSHA,AUMEL,FCL,40HC,USD,01/01/2025,31/12/2025,01/01/2025,31/03/2025,3000,400,50,150,175,75,Q1 2025 rates with lane validity
+SGSIN-AUSYD Full Year,SGSIN,AUSYD,FCL,20GP,USD,01/01/2025,31/12/2025,,,1400,180,40,130,160,70,Full year rates - no lane validity specified
+SGSIN-AUSYD Full Year,SGSIN,AUSYD,FCL,40GP,USD,01/01/2025,31/12/2025,,,2600,300,40,130,160,70,Full year rates - no lane validity specified

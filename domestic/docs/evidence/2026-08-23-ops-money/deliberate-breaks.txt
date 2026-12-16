@@ -1,0 +1,63 @@
+TRZ-MONEY · rule 12 · "before trusting any green, make it go red on purpose"
+
+Four mutants, each applied ALONE, the demo API restarted on every one so the HTTP half saw the
+mutant too, and the suite restored and re-run to 9/9 between each. Verbatim output.
+
+Control before any mutant:
+    ✓ packages/domain/tests/opsMoneyPanel.integration.test.ts (9 tests) 1291ms
+      Tests  9 passed (9)
+
+════════ MUTANT A · `await assertCostVisible(run, accountId)` deleted from
+                     rateCardService.grossProfit ════════
+   × MP-04 · grossProfit() refuses the seat that cannot see cost, rather than answering 66ms
+     → promise resolved "{ revenue_paise: 296600, …(4) }" instead of rejecting
+   AssertionError: promise resolved "{ revenue_paise: 296600, …(4) }" instead of rejecting
+      Tests  1 failed | 8 passed (9)
+
+  Read that resolved value: 296600 paise of revenue, from a seat that reads zero cost rows. That
+  is the whole defect in one line of test output.
+
+════════ MUTANT B · ratingFor() sends `cost_lines: costs` unconditionally instead of omitting
+                     the key ════════
+   × MP-05 · ratingFor() OMITS cost_lines and gross_profit for that seat; the keys are absent, not empty 111ms
+     → an empty array reads as "no costs"; the key must be absent: expected true to be false
+   × MP-08 · over HTTP, a field seat gets 200 with no charge, no cost and no GP key 103ms
+     → expected [ 'cost_lines', …(5) ] to deeply equal [ 'cost_permissions', …(4) ]
+      Tests  2 failed | 7 passed (9)
+
+════════ MUTANT C · COST_VISIBILITY_PERMISSIONS gains 'reports.view' ════════
+   × MP-01 · the service's cost gate is the array dom084 put on the policy, not a second opinion 13ms
+     → expected [ 'costs.view', 'partners.manage' ] to deeply equal [ 'costs.view', …(2) ]
+   × MP-04 · grossProfit() refuses the seat that cannot see cost, rather than answering 86ms
+     → promise resolved "{ revenue_paise: 296600, …(4) }" instead of rejecting
+   × MP-05 · ratingFor() OMITS cost_lines and gross_profit for that seat; the keys are absent, not empty 212ms
+     → expected true to be false
+   × MP-07 · the fabricated margin is reproducible from the viewer's own rows, and is NOT what it is served 303ms
+     → expected { revenue_paise: 296600, …(4) } to be undefined
+      Tests  4 failed | 5 passed (9)
+
+  The most instructive of the four. Widening the gate by ONE permission is exactly the change that
+  hands lsp_viewer the fabricated margin, because lsp_viewer holds reports.view and not costs.view.
+  MP-01 caught it without knowing any of that: it noticed only that the service and the policy had
+  stopped agreeing.
+
+════════ MUTANT D · the planted cost line lands under a different description ════════
+  First attempt was invalid SQL, which failed beforeAll and SKIPPED all nine. A skip is not a red,
+  so the mutant was rewritten to keep the INSERT and change only its description:
+
+   × MP-02 · the privileged seat reads both sides, INCLUDING the row this suite planted 53ms
+     → the row this suite planted must be visible to the seat that may see cost: expected +0 to be 1
+   × MP-03 · the unprivileged seat reads the sell side and zero cost rows, on the same LR 169ms
+     → expected +0 to be 1
+      Tests  2 failed | 7 passed (9)
+
+Control after every restore:
+    ✓ packages/domain/tests/opsMoneyPanel.integration.test.ts (9 tests) 1402ms
+      Tests  9 passed (9)
+
+── one level up: a check in THIS folder that was not checking ──────────────────────────────────
+The first version of the per-seat census in rows-behind-the-figures.txt ran as `supabase_admin`
+with no `auth.uid()`, so `trz_has_any` returned FALSE for the operations desk as well as for the
+driver. Read quickly it looks like the finding; it is the absence of a session. Re-run through
+`makerkit.authenticate_as`, one session per seat, and the ops desk answers true. Recorded here
+rather than quietly fixed, because it is the same family as the wave-7 defect the rule names.

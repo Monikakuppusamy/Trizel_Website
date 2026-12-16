@@ -1,0 +1,90 @@
+TRZ-MONEY · the Postgres rows behind every figure in this folder
+database trizel_money_203502 on the Engine (192.168.1.5:55432, container trizel-pg) · captured 2026-08-23T15:32:51Z
+
+═══ 01/02 · BLIS/MAA/26/001025 · created by the desk during this walkthrough (CreateBooking -> CreateDraftLR) ═══
+ line_no | charge_code | quantity |   unit   | rate_paise | amount_paise | is_disbursement | is_auto_rated |                  rate_source                   |   card_code    
+---------+-------------+----------+----------+------------+--------------+-----------------+---------------+------------------------------------------------+----------------
+       1 | FREIGHT     |  240.000 | KG       |       6400 |      1536000 | f               | t             | rate_line:6f9f9b34-3b87-457b-9147-379b668dfeb5 | RC-SI-2026-AIR
+       2 | PICKUP      |    1.000 | SHIPMENT |      60000 |        60000 | f               | t             | rate_line:129d3436-dfe9-4e7c-8d28-ab40840e4ba0 | RC-SI-2026-AIR
+       3 | HANDLING    |  240.000 | KG       |        150 |        36000 | f               | t             | rate_line:a21da9f5-0f5f-403a-b92f-747b302d07af | RC-SI-2026-AIR
+       4 | MATHADI     |    1.000 | SHIPMENT |      15000 |        15000 | t               | t             | rate_line:4af65a8e-cdbc-4902-80f9-2b2d00edfe9c | RC-SI-2026-AIR
+(4 rows)
+
+ line_no |    cost_code     | quantity |   unit   | rate_paise | amount_paise | is_auto_rated |                   rate_source                    | vendor_code |     category     
+---------+------------------+----------+----------+------------+--------------+---------------+--------------------------------------------------+-------------+------------------
+       1 | AIR_FREIGHT      |  240.000 | KG       |       4100 |       984000 | t             | vendor_rate:fc45e5a7-0fb4-4535-a427-ad2785eb294e | AIRIND      | airline
+       2 | PICKUP_TRANSPORT |    1.000 | SHIPMENT |      40000 |        40000 | t             | vendor_rate:e8aaac8f-0722-41ef-a75a-fddf5679dd9f | CCM         | pickup_transport
+(2 rows)
+
+ revenue_paise 
+---------------
+       1632000
+(1 row)
+
+
+═══ 03 · BLIS/MAA/26/000940 · seeded, and it loses money ═══
+ line_no | charge_code | rate_paise | amount_paise | is_disbursement | is_auto_rated |    rate_source    
+---------+-------------+------------+--------------+-----------------+---------------+-------------------
+       1 | FREIGHT     |       4200 |       201600 | f               | t             | seed:rate-per-kg
+       2 | PICKUP      |      60000 |        60000 | f               | t             | seed:flat
+       3 | HANDLING    |      35000 |        35000 | f               | t             | seed:flat
+       4 | MATHADI     |      15000 |        15000 | t               | f             | seed:disbursement
+(4 rows)
+
+ line_no |     cost_code      |     vendor_name      | rate_paise | amount_paise | is_auto_rated | rate_source 
+---------+--------------------+----------------------+------------+--------------+---------------+-------------
+       1 | AIR_FREIGHT        | Airline (per MAWB)   |       4600 |       220800 | f             | 
+       2 | PICKUP_TRANSPORT   | Chennai Cargo Movers |      40000 |        40000 | f             | 
+       3 | DELIVERY_TRANSPORT | Metro Last Mile      |      45000 |        45000 | f             | 
+(3 rows)
+
+
+═══ 04/05 · the authorisation census, per seat ═══
+NOTE: the first version of this block ran as supabase_admin with no auth.uid(), so trz_has_any
+answered FALSE for every seat including the ops desk - a census that cannot say yes is not a
+census. Re-run below through makerkit.authenticate_as, one session per seat.
+
+seat       role                     cost_gate  sell_gate  charge_rows cost_rows
+priya      lsp_operations_manager   true       true       213         121
+ops        lsp_operations_manager   true       true       213         121
+kavitha    lsp_account_manager      true       true       213         121
+deepa      lsp_management           true       true       213         121
+raghav     lsp_accounts             true       true       213         121
+meena      lsp_billing_specialist   true       true       213         121
+ravi       lsp_driver               false      false      0           0
+bala       lsp_driver               false      false      0           0
+anita      lsp_airport_staff        false      false      0           0
+nithya     lsp_airport_staff        false      false      0           0
+suresh     lsp_delivery_staff       false      false      0           0
+selvam     lsp_driver               false      false      0           0
+
+═══ every platform role · sell gate vs cost gate (the thirteen) ═══
+              role              | cost_gate_dom084 | sell_gate_dom064 |       shape       
+--------------------------------+------------------+------------------+-------------------
+ customer                       | f                | t                | SELL WITHOUT COST
+ invoice_admin                  | f                | t                | SELL WITHOUT COST
+ invoice_approver               | f                | t                | SELL WITHOUT COST
+ invoice_processor              | f                | t                | SELL WITHOUT COST
+ invoice_viewer                 | f                | t                | SELL WITHOUT COST
+ lsp_viewer                     | f                | t                | SELL WITHOUT COST
+ member                         | f                | t                | SELL WITHOUT COST
+ partner                        | f                | t                | SELL WITHOUT COST
+ shipper_account_manager        | f                | t                | SELL WITHOUT COST
+ shipper_auditor                | f                | t                | SELL WITHOUT COST
+ shipper_finance_controller     | f                | t                | SELL WITHOUT COST
+ shipper_operations_coordinator | f                | t                | SELL WITHOUT COST
+ vendor                         | f                | t                | SELL WITHOUT COST
+ lsp_account_manager            | t                | t                | 
+ lsp_accounts                   | t                | t                | 
+ lsp_airport_staff              | f                | f                | 
+ lsp_billing_specialist         | t                | t                | 
+ lsp_delivery_staff             | f                | f                | 
+ lsp_driver                     | f                | f                | 
+ lsp_management                 | t                | t                | 
+ lsp_operations_manager         | t                | t                | 
+ lsp_owner                      | t                | t                | 
+ owner                          | t                | t                | 
+ shipper_procurement_manager    | f                | f                | 
+ subcontractor                  | f                | f                | 
+(25 rows)
+

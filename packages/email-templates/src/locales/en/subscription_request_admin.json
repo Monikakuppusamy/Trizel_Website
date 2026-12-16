@@ -1,0 +1,16 @@
+{
+  "subject": "New Subscription Request - {{accountName}}",
+  "previewText": "{{accountName}} has requested {{planName}} subscription",
+  "heading": "New Subscription Request",
+  "newRequest": "A new subscription request has been submitted and requires your review.",
+  "accountDetails": "Account Information",
+  "accountName": "Account Name",
+  "accountType": "Account Type",
+  "requestedBy": "Requested By",
+  "subscriptionDetails": "Subscription Details",
+  "plan": "Plan",
+  "price": "Price",
+  "submittedOn": "Submitted On",
+  "reviewRequest": "Review Request",
+  "reminder": "Please review this request within 24-48 hours. The customer is waiting for approval to start using their selected plan."
+}

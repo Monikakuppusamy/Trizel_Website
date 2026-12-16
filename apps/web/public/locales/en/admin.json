@@ -1,0 +1,64 @@
+{
+  "transportModeMappings": {
+    "title": "Transport Mode Container Mappings",
+    "description": "Configure which container types and sizes are available for each transport mode",
+    "addMapping": "Add Mapping",
+    "createMapping": "Create Mapping",
+    "editMapping": "Edit Mapping",
+    "noMappings": "No mappings configured yet",
+    "noMappingsForMode": "No container mappings found for this transport mode",
+    "selectTransportMode": "Transport Mode:",
+    "transportMode": "Transport Mode",
+    "containerType": "Container Type",
+    "containerTypeDescription": "The type of container (e.g., FCL, LCL, Air Cargo)",
+    "requiresSize": "Requires Size Selection",
+    "requiresSizeDescription": "Whether users must select a specific container size for this type",
+    "availableSizes": "Available Container Sizes",
+    "availableSizesDescription": "Select which container sizes are available for this container type",
+    "displayOrder": "Display Order",
+    "displayOrderDescription": "Lower numbers appear first in the list",
+    "errorLoading": "Failed to load transport mode mappings"
+  },
+  "accountApplications": {
+    "pageTitle": "Account Applications",
+    "title": "Account Applications",
+    "description": "Review and approve new account applications",
+    "metrics": {
+      "total": "Total Applications",
+      "totalDescription": "All time applications",
+      "pending": "Pending Review",
+      "pendingDescription": "Awaiting approval",
+      "shippers": "Shipper Applications",
+      "shipperDescription": "Customer to shipper upgrades",
+      "lsps": "LSP Applications",
+      "lspDescription": "Vendor to LSP upgrades"
+    },
+    "tabs": {
+      "pending": "Pending",
+      "all": "All Applications",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "noPending": "No pending applications",
+    "noApplications": "No applications found",
+    "review": {
+      "title": "Review Application",
+      "description": "Review the application for {{company}}",
+      "action": "Select Action",
+      "approve": "Approve Application",
+      "requestDocuments": "Request Additional Documents",
+      "reject": "Reject Application",
+      "notes": "Review Notes",
+      "notesHint": "Internal: recorded with the review and never sent to the applicant.",
+      "rejectionReason": "Rejection Reason",
+      "rejectionReasonHint": "Sent to the applicant in the rejection email.",
+      "submit": "Submit Review",
+      "submitting": "Submitting...",
+      "approveSuccess": "Application for {{company}} has been approved",
+      "rejectSuccess": "Application for {{company}} has been rejected",
+      "request_documentsSuccess": "Application for {{company}} marked as documents pending",
+      "emailNotSent": "The decision is saved, but the email to the applicant could not be sent ({{reason}}).",
+      "error": "Failed to review application"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+/*
+* modern-theme.css
+*
+* Modern theme with teal/cyan accent colors complementing Trizel branding
+* Applied to existing MakerKit sidebar components
+*/
+
+/* Clean, minimal modern styling */
+@layer utilities {
+    /* Light mode sidebar with subtle blue gradient */
+    div[data-sidebar="sidebar"] {
+        background: linear-gradient(180deg, 
+            oklch(0.98 0.005 243) 0%, 
+            oklch(0.95 0.008 243) 100%
+        ) !important;
+        border-right: 1px solid oklch(0.9 0.01 243) !important;
+    }
+    
+    /* Dark mode sidebar - much darker like reference */
+    .dark div[data-sidebar="sidebar"] {
+        background: linear-gradient(180deg, 
+            oklch(0.05 0.002 240) 0%, 
+            oklch(0.03 0.001 240) 100%
+        ) !important;
+        border-right: 1px solid oklch(0.15 0.005 240) !important;
+    }
+}
+
+/* Keep only essential sidebar styling */
+[data-sidebar="menu-button"] {
+    @apply transition-all duration-200 rounded-lg;
+}
+
+[data-sidebar="menu-button"]:hover {
+    @apply bg-sidebar-accent/50;
+}
+
+/* Active state for sidebar menu buttons - subtle background highlight */
+[data-sidebar="menu-button"][data-active="true"] {
+    background-color: oklch(from var(--sidebar-primary) l c h / 0.12);
+}
+
+.dark [data-sidebar="menu-button"][data-active="true"] {
+    background-color: oklch(from var(--sidebar-primary) l c h / 0.15);
+}
+
+/* Icon styling */
+[data-sidebar="menu-button"][data-active="true"] svg {
+    @apply text-primary;
+}
+
+/* Modern Dark Theme Styling */
+@layer utilities {
+    /* Dark mode cards with subtle glow */
+    .dark .card, .dark [class*="card"] {
+        background: linear-gradient(145deg, 
+            var(--card) 0%, 
+            oklch(from var(--card) calc(l + 0.02) c h) 100%
+        ) !important;
+        border: 1px solid var(--border) !important;
+        box-shadow: 
+            0 4px 12px -4px oklch(0 0 0 / 0.4),
+            0 0 0 1px oklch(from var(--primary) l c h / 0.1) !important;
+    }
+    
+    /* Dark mode buttons with glow effects */
+    .dark button[data-variant="default"], .dark .btn-primary {
+        background: linear-gradient(135deg, 
+            var(--primary) 0%, 
+            oklch(from var(--primary) calc(l + 0.1) calc(c * 0.9) h) 100%
+        ) !important;
+        border: 1px solid oklch(from var(--primary) l c h / 0.6) !important;
+        box-shadow: 
+            0 4px 12px -2px oklch(from var(--primary) l c h / 0.3),
+            0 0 20px -10px oklch(from var(--primary) l c h / 0.4) !important;
+    }
+    
+    .dark button[data-variant="default"]:hover, .dark .btn-primary:hover {
+        transform: translateY(-1px) !important;
+        box-shadow: 
+            0 6px 16px -2px oklch(from var(--primary) l c h / 0.4),
+            0 0 24px -8px oklch(from var(--primary) l c h / 0.5) !important;
+    }
+    
+    /* Dark mode badges with better contrast */
+    .dark .badge, .dark [class*="badge"] {
+        background: linear-gradient(135deg, 
+            var(--primary) 0%, 
+            oklch(from var(--primary) calc(l + 0.08) calc(c * 0.8) h) 100%
+        ) !important;
+        color: var(--primary-foreground) !important;
+        border: 1px solid oklch(from var(--primary) l c h / 0.6) !important;
+        box-shadow: 0 0 8px -2px oklch(from var(--primary) l c h / 0.3) !important;
+    }
+    
+    /* Dark mode tables */
+    .dark .table, .dark table, .dark [class*="table"] {
+        background: var(--card) !important;
+        border: 1px solid var(--border) !important;
+    }
+    
+    .dark .table thead tr, .dark table thead tr, .dark [class*="table"] thead tr {
+        background: var(--muted) !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+    
+    .dark .table tbody tr:hover, .dark table tbody tr:hover {
+        background: oklch(from var(--primary) l c h / 0.1) !important;
+    }
+    
+    /* Dark mode alerts */
+    .dark .alert, .dark [class*="alert"] {
+        background: var(--card) !important;
+        border: 1px solid var(--border) !important;
+    }
+    
+    /* Page background with subtle texture */
+    .dark {
+        background-image: 
+            radial-gradient(circle at 20% 50%, oklch(from var(--primary) l c h / 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, oklch(from var(--primary) l c h / 0.02) 0%, transparent 50%);
+    }
+}
+

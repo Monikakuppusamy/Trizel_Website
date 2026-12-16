@@ -1,0 +1,17 @@
+{
+  "subject": "Partnership Invitation from {{lspName}}",
+  "heading": "Join {{lspName}}'s Partner Network",
+  "hello": "Hello {{invitedCompanyEmail}},",
+  "mainText": "<strong>{{inviter}}</strong> from <strong>{{lspName}}</strong> has invited your company to join their partner network on <strong>{{productName}}</strong>.",
+  "personalMessage": "Message from {{inviter}}:",
+  "benefitsHeading": "Benefits of Joining the Partner Network:",
+  "benefit1": "Access to new business opportunities",
+  "benefit2": "Streamlined shipment collaboration",
+  "benefit3": "Automated invoicing and payments",
+  "benefit4": "Shared rate cards and pricing transparency",
+  "joinAsSubcontractor": "Join as Partner",
+  "acceptInvitation": "Accept Partnership Invitation",
+  "copyPasteLink": "or copy and paste this URL into your browser:",
+  "invitationIntendedFor": "This invitation is intended for {{invitedCompanyEmail}}.",
+  "questionsContact": "If you have any questions about this partnership invitation, please contact {{inviter}} at {{lspName}}."
+}

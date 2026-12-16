@@ -1,0 +1,109 @@
+════════ BREAK 1 · trz_outside_party_role always says 'not an outside party' ════════
+ not ok 40 - VEN-02: and it is FOUR roles, not one - the three shipper_* seats are in the same state as `customer`, which the handover did not name        
+ not ok 41 - VEN-03: trz_outside_party_role names EXACTLY the set migration 061's AT-COM-017 apply-time guard names. Two lists that must agree and are writ
+ not ok 43 - VEN-05: ...and the WRITE refuses it independently, so hiding the option is not what is doing the work        +
+ not ok 44 - VEN-06: the invite path refuses it too        +
+ not ok 46 - VEN-08: and the owner is refused anyway. Seniority does not convert an outside party into an inside one.        +
+ not ok 57 - INV-08: the directory shows it        +
+ not ok 64 - AUD-02: with the role that was granted        +
+ # Looks like you failed 7 tests of 73
+
+════════ BREAK 2 · trz_role_grant_refusal always returns null (no new-role check at all) ════════
+ not ok 31 - ESC-01: management cannot hand out `owner`. The platform's own path DOES - see GAP-01/02.        +
+ not ok 32 - ESC-02: nor lsp_account_manager (level 11 against management's 16), which carries 42 permissions - 19 of them ones management does not hold   
+ not ok 33 - ESC-03: nor lsp_operations_manager - a DOMESTIC role, but at level 13 it out-ranks management's 16, so management cannot seat an ops person. T
+ not ok 42 - VEN-04: management is offered NONE of them...        +
+ not ok 43 - VEN-05: ...and the WRITE refuses it independently, so hiding the option is not what is doing the work        +
+ not ok 44 - VEN-06: the invite path refuses it too        +
+ not ok 46 - VEN-08: and the owner is refused anyway. Seniority does not convert an outside party into an inside one.        +
+ not ok 50 - INV-01: management cannot invite anybody into `owner`        +
+ not ok 51 - INV-02: nor into a role above its own level                                                            +
+ not ok 57 - INV-08: the directory shows it        +
+ not ok 64 - AUD-02: with the role that was granted        +
+ # Looks like you failed 11 tests of 73
+
+════════ BREAK 3 · trz_require_any never refuses (the permission gate removed) ════════
+ not ok 14 - DRV-01: a driver cannot read the seat directory        +
+ not ok 16 - DRV-03: cannot change anybody's role                                      +
+ not ok 17 - DRV-04: including his OWN, which is the escalation a handset would actually try        +
+ not ok 18 - DRV-05: cannot invite anybody        +
+ not ok 22 - AIR-01: an airport seat cannot read the seat directory        +
+ not ok 23 - AIR-02: cannot change a role                                              +
+ not ok 24 - AIR-03: cannot invite        +
+ not ok 25 - DEL-01: a delivery seat cannot read the seat directory        +
+ not ok 26 - DEL-02: cannot change a role                                              +
+ not ok 27 - DEL-03: cannot invite        +
+ not ok 28 - ACC-01: the ACCOUNTS seat is refused too - invoicing is not administration        +
+ not ok 37 - ESC-07: and none of it on ANOTHER TENANT - the permission layer ANDs onto tenant isolation rather than replacing it        +
+ not ok 57 - INV-08: the directory shows it        +
+ # Looks like you failed 13 tests of 73
+
+════════ BREAK 4 · the persona is NOT moved when the role changes ════════
+ not ok 67 - PSN-01: re-seating an airport hand as delivery moves the demo persona with them...        +
+ not ok 68 - PSN-02: ...in the field_personas row itself        +
+ not ok 69 - PSN-03: so the change creates no drift. Without this the screen would manufacture, on every use, exactly the state migration 062 exists t
+ # Looks like you failed 3 tests of 73
+
+════════ BREAK 5 · the permission gate removed (trz_require_any is a no-op) · vitest ════════
+     → promise resolved "Result{ command: 'SELECT', …(9) }" instead of rejecting
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+
+════════ BREAK 6 · the audit RLS policy opened to every authenticated seat · vitest ════════
+     → ravi reads no membership history: expected 19 to be +0 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+
+════════ BREAK 7 · the outside-party rule removed · vitest ════════
+     → management seating an outside party as customer: expected 200 to be 403 // Object.is equality
+     → expected 'customer' to be 'lsp_driver' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 11 passed (13)
+
+════════ BREAK 8 · the ROUTE-level check removed (requireAny in routes/rol.ts made a no-op) ════════
+           the DATABASE gate is left intact, so this is the API layer alone
+     → lsp_driver on GET /rol/invitations: expected 200 to be 403 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+
+════════ BREAK 9 · a new route shipped without its registry row (the census) ════════
+     → the scan found a surface rather than silently matching nothing: expected 7 to be 6 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+
+════════ BREAK 8b · RE-RUN after making every read refuse the same way ════════
+           route-level requireAny neutered again; the DATABASE gate alone must now hold
+  with the route check GONE, a driver on each read:
+    /rol/members         -> 403  You need one of members.manage, roles.manage on this account to see wh
+    /rol/invitations     -> 403  You need one of members.manage, roles.manage on this account to read t
+    /rol/audit           -> 200  (no message)
+     → lsp_driver on GET /rol/audit: expected 200 to be 403 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+
+════════ BREAK 10 · the caller-side rule removed (permission check only) ════════
+ not ok 51 - CLR-04: ...and is refused the directory anyway, for being an outside party rather than for lacking a permission        +
+ not ok 52 - CLR-05: cannot change a role - which without this rule it could, for the three field roles at levels 25-27 that a level-19 seat out-ranks
+ not ok 53 - CLR-06: and cannot invite anybody into them either        +
+ not ok 63 - INV-08: the directory shows it        +
+ not ok 70 - AUD-02: with the role that was granted        +
+ # Looks like you failed 5 tests of 79
+
+════════ BREAK 10 · the caller-side rule removed (permission check only) ════════
+ not ok 51 - CLR-04: ...and is refused the directory anyway, for being an outside party rather than for lacking a permission
+ not ok 52 - CLR-05: cannot change a role - which without this rule it could, for the three field roles at levels 25-27 that a level-19 seat out-ranks
+ not ok 53 - CLR-06: and cannot invite anybody into them either
+ # Looks like you failed 5 tests of 79
+
+════════ NOT A DELIBERATE BREAK · the first merged clean-room went red on its own ════════
+ packages/domain/tests/buySideConfidentiality.test.ts
+   → every HTTP endpoint the demo API serves is classified, and none is customer-reachable yet
+     (the six /rol/ paths were unclassified in TRZ-COM's AT-COM-014 census)
+ packages/domain/tests/rolNegativePaths.integration.test.ts
+   → management must see history, or the zeros below prove only that the table is empty:
+     expected 0 to be greater than 0
+     (on a FRESH database trz_membership_audit is empty when that test runs; it had only ever
+      passed because earlier runs on this lane's own database had populated it)
+
+Every break above was reverted and the suite re-run green before the next one was applied.
+Final state, on a clean-room built from empty: pgTAP 775, vitest 398, CLEAN-ROOM VERDICT: PASS.

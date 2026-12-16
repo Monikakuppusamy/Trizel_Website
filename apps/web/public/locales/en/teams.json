@@ -1,0 +1,492 @@
+{
+  "home": {
+    "pageTitle": "Home"
+  },
+  "settings": {
+    "pageTitle": "Settings",
+    "pageDescription": "Manage your Team details",
+    "teamLogo": "Team Logo",
+    "teamLogoDescription": "Update your team's logo to make it easier to identify",
+    "teamName": "Team Name",
+    "teamNameDescription": "Update your team's name",
+    "dangerZone": "Danger Zone",
+    "dangerZoneDescription": "This section contains actions that are irreversible",
+    "dashboard": {
+      "pageTitle": "Dashboard Settings",
+      "title": "Dashboard Configuration",
+      "label": "Dashboard",
+      "configureTitle": "Configure Dashboard Widgets",
+      "configureDescription": "Customize your dashboard by adding, removing, and arranging widgets to suit your workflow",
+      "noWidgets": "No widgets configured. Add widgets from the Available Widgets tab."
+    }
+  },
+  "members": {
+    "pageTitle": "Members"
+  },
+  "billing": {
+    "pageTitle": "Billing",
+    "title": "Billing"
+  },
+  "usage": {
+    "pageTitle": "Usage & Billing",
+    "pageDescription": "Monitor your usage and manage billing",
+    "title": "Usage",
+    "detailedTitle": "Detailed Usage Analytics"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "configTitle": "Usage Alerts Configuration"
+  },
+  "yourTeams": "Your Teams ({{teamsCount}})",
+  "createTeam": "Create a Team",
+  "pendingActivation": {
+    "pageTitle": "Account Pending Activation",
+    "title": "Account Pending Activation",
+    "subtitle": "Your account is awaiting activation",
+    "alertTitle": "Account Activation Required",
+    "message": "Your account subscription is pending activation. You will have full access to all features once your account is activated.",
+    "contactTitle": "Need help?",
+    "contactEmail": "Please contact the Trizel team at support@trizel.com to activate your account.",
+    "none": {
+      "title": "No Active Subscription",
+      "message": "Your account has been activated. To access all features, please select a subscription plan and submit for approval.",
+      "cta": "Go to Billing"
+    },
+    "pendingApproval": {
+      "title": "Subscription Pending Approval",
+      "message": "Your subscription request has been submitted and is awaiting admin approval. You will be notified once it has been reviewed.",
+      "cta": "View Status"
+    },
+    "pendingActivationStatus": {
+      "title": "Subscription Pending Activation",
+      "message": "Your subscription has been approved. Please complete payment to activate your account.",
+      "cta": "Complete Payment"
+    },
+    "rejected": {
+      "title": "Subscription Request Rejected",
+      "message": "Your subscription request was rejected. Please contact support or submit a new request.",
+      "cta": "Go to Billing"
+    },
+    "lspProfile": {
+      "title": "Complete Your LSP Profile",
+      "message": "Your LSP profile is incomplete. Complete your profile to access all features and enable your customers to find you.",
+      "cta": "Complete Profile"
+    },
+    "adminInvited": {
+      "activating": {
+        "title": "Your Account Is Being Activated",
+        "message": "Welcome! Your account has been set up by the Trizel team and is currently being activated. You will have full access to all features shortly. In the meantime, you can complete your profile setup."
+      },
+      "pending": {
+        "title": "Account Setup In Progress",
+        "message": "Welcome! Your account has been set up by the Trizel team and is being reviewed. You will be notified once your account is fully activated."
+      }
+    }
+  },
+  "vendors": {
+    "pageTitle": "Vendor Management",
+    "title": "Vendors"
+  },
+  "customers": {
+    "pageTitle": "My Customers",
+    "totalCustomers": "Total Customers",
+    "activeCustomers": "Active Customers",
+    "pendingInvitations": "Pending Invitations",
+    "inactiveCustomers": "Inactive Customers",
+    "customersList": "Customers List",
+    "inviteCustomer": "Invite Customer",
+    "pendingInvitationsTitle": "Pending Invitations",
+    "customerName": "Customer Name",
+    "email": "Email",
+    "sentDate": "Sent Date",
+    "expiresIn": "Expires In",
+    "expiresInDays_one": "{{count}} day",
+    "expiresInDays_other": "{{count}} days",
+    "actions": "Actions",
+    "resendInvitation": "Resend Invitation",
+    "cancelInvitation": "Cancel Invitation",
+    "activeCustomersTitle": "Active Customers",
+    "customerCode": "Customer Code",
+    "primaryContact": "Primary Contact",
+    "rateCards": "Rate Cards",
+    "status": "Status",
+    "viewDetails": "View Details",
+    "manageRateCards": "Manage Rate Cards",
+    "noCustomersFound": "No customers found. Start by inviting your first customer.",
+    "inviteCustomerTitle": "Invite Customer",
+    "inviteCustomerDescription": "Send an invitation to a shipper to become your customer",
+    "customerEmail": "Customer Email",
+    "customerEmailDescription": "The email address of your customer contact",
+    "customerCompanyName": "Customer Company Name",
+    "customerCompanyNameDescription": "The company name of the shipper",
+    "personalMessage": "Personal Message",
+    "personalMessageDescription": "Add a personal message to your invitation",
+    "sendingInvitation": "Sending...",
+    "sendInvitation": "Send Invitation"
+  },
+  "roles": {
+    "title": "Roles & Permissions",
+    "management": {
+      "title": "Role Management",
+      "description": "Create and manage custom roles with specific permissions for your team members"
+    },
+    "createNew": "Create New Role",
+    "table": {
+      "name": "Role Name",
+      "description": "Description",
+      "permissions": "Permissions",
+      "type": "Type",
+      "actions": "Actions"
+    },
+    "create": {
+      "title": "Create Custom Role",
+      "description": "Define a new role with specific permissions for your organization",
+      "button": "Create Role"
+    },
+    "edit": {
+      "title": "Edit Role",
+      "description": "Update role details and permissions for {{role}}"
+    },
+    "update": {
+      "button": "Update Role"
+    },
+    "delete": {
+      "button": "Delete Role",
+      "confirmTitle": "Delete Role?",
+      "confirmDescription": "Are you sure you want to delete the role '{{role}}'? This action cannot be undone.",
+      "confirm": "Delete"
+    },
+    "fields": {
+      "roleName": "Role Name",
+      "roleNameHelp": "Unique identifier for the role (lowercase, underscores only)",
+      "roleNameImmutable": "Role names cannot be changed after creation",
+      "displayName": "Display Name",
+      "displayNameHelp": "User-friendly name shown in the interface",
+      "description": "Description",
+      "hierarchyLevel": "Hierarchy Level",
+      "hierarchyLevelHelp": "Lower numbers have higher authority (50-999 for custom roles)",
+      "permissions": "Permissions"
+    },
+    "systemRole": "System Role",
+    "customRole": "Custom Role",
+    "systemRoleTooltip": "System roles cannot be modified",
+    "permissions": {
+      "viewAll": "View all permissions",
+      "viewTitle": "Permissions for {{role}}",
+      "viewDescription": "This role has {{count}} permissions across different areas of the application."
+    },
+    "creating": "Creating...",
+    "updating": "Updating...",
+    "deleting": "Deleting..."
+  },
+  "creatingTeam": "Creating Team...",
+  "personalAccount": "Personal Account",
+  "searchAccount": "Search Account...",
+  "membersTabLabel": "Members",
+  "memberName": "Name",
+  "youLabel": "You",
+  "emailLabel": "Email",
+  "roleLabel": "Role",
+  "primaryOwnerLabel": "Primary Owner",
+  "joinedAtLabel": "Joined at",
+  "invitedAtLabel": "Invited at",
+  "inviteMembersPageSubheading": "Invite members to your Team",
+  "createTeamModalHeading": "Create Team",
+  "createTeamModalDescription": "Create a new Team to manage your projects and members.",
+  "createAccountModalHeading": "Create Account",
+  "createAccountModalDescription": "Choose the type of account you want to create.",
+  "accountTypeLabel": "Account Type",
+  "shipperAccountType": "Shipper Account",
+  "shipperAccountDescription": "For companies that need to ship goods and manage logistics providers.",
+  "lspAccountType": "LSP Account",
+  "lspAccountDescription": "For logistics service providers offering freight and transportation services.",
+  "shipperNameLabel": "Company Name",
+  "shipperNameDescription": "Enter your company name",
+  "lspNameLabel": "LSP Company Name",
+  "lspNameDescription": "Enter your logistics company name",
+  "createAccountSubmitLabel": "Create Account",
+  "creatingAccount": "Creating Account...",
+  "createAccountErrorHeading": "Account Creation Failed",
+  "createAccountErrorMessage": "We couldn't create your account. Please try again.",
+  "teamNameLabel": "Team Name",
+  "teamNameDescription": "Your team name should be unique and descriptive",
+  "createTeamSubmitLabel": "Create Team",
+  "createTeamSuccess": "Team created successfully",
+  "createTeamError": "Team not created. Please try again.",
+  "createTeamLoading": "Creating team...",
+  "settingsPageLabel": "General",
+  "createTeamDropdownLabel": "New team",
+  "changeRole": "Change Role",
+  "removeMember": "Remove from Account",
+  "inviteMembersSuccess": "Members invited successfully!",
+  "inviteMembersError": "Sorry, we encountered an error! Please try again",
+  "inviteMembersLoading": "Inviting members...",
+  "removeInviteButtonLabel": "Remove invite",
+  "addAnotherMemberButtonLabel": "Add another one",
+  "inviteMembersButtonLabel": "Send Invites",
+  "removeMemberModalHeading": "You are removing this user",
+  "removeMemberModalDescription": "Remove this member from the team. They will no longer have access to the team.",
+  "removeMemberSuccessMessage": "Member removed successfully",
+  "removeMemberErrorMessage": "Sorry, we encountered an error. Please try again",
+  "removeMemberErrorHeading": "Sorry, we couldn't remove the selected member.",
+  "removeMemberLoadingMessage": "Removing member...",
+  "removeMemberSubmitLabel": "Remove User from Team",
+  "chooseDifferentRoleError": "Role is the same as the current one",
+  "updateRole": "Update Role",
+  "updateRoleLoadingMessage": "Updating role...",
+  "updateRoleSuccessMessage": "Role updated successfully",
+  "updatingRoleErrorMessage": "Sorry, we encountered an error. Please try again.",
+  "updateMemberRoleModalHeading": "Update Member's Role",
+  "updateMemberRoleModalDescription": "Change the role of the selected member. The role determines the permissions of the member.",
+  "roleMustBeDifferent": "Role must be different from the current one",
+  "memberRoleInputLabel": "Member role",
+  "updateRoleDescription": "Pick a role for this member.",
+  "updateRoleSubmitLabel": "Update Role",
+  "transferOwnership": "Transfer Ownership",
+  "transferOwnershipDescription": "Transfer ownership of the team to another member.",
+  "transferOwnershipInputLabel": "Please type TRANSFER to confirm the transfer of ownership.",
+  "transferOwnershipInputDescription": "By transferring ownership, you will no longer be the primary owner of the team.",
+  "deleteInvitation": "Delete Invitation",
+  "deleteInvitationDialogDescription": "You are about to delete the invitation. The user will no longer be able to join the team.",
+  "deleteInviteSuccessMessage": "Invite deleted successfully",
+  "deleteInviteErrorMessage": "Invite not deleted. Please try again.",
+  "deleteInviteLoadingMessage": "Deleting invite. Please wait...",
+  "confirmDeletingMemberInvite": "You are deleting the invite to <b>{{ email }}</b>",
+  "transferOwnershipDisclaimer": "You are transferring ownership of the selected team to <b>{{ member }}</b>.",
+  "transferringOwnership": "Transferring ownership...",
+  "transferOwnershipSuccess": "Ownership successfully transferred",
+  "transferOwnershipError": "Sorry, we could not transfer ownership to the selected member. Please try again.",
+  "deleteInviteSubmitLabel": "Delete Invite",
+  "youBadgeLabel": "You",
+  "updateTeamLoadingMessage": "Updating Team...",
+  "updateTeamSuccessMessage": "Team successfully updated",
+  "updateTeamErrorMessage": "Could not update Team. Please try again.",
+  "updateLogoErrorMessage": "Could not update Logo. Please try again.",
+  "teamNameInputLabel": "Team Name",
+  "teamLogoInputHeading": "Upload your team's Logo",
+  "teamLogoInputSubheading": "Please choose a photo to upload as your team logo.",
+  "updateTeamSubmitLabel": "Update Team",
+  "inviteMembersHeading": "Invite Members to your Team",
+  "inviteMembersDescription": "Invite members to your team by entering their email and role.",
+  "emailPlaceholder": "member@email.com",
+  "membersPageHeading": "Members",
+  "inviteMembersButton": "Invite Members",
+  "invitingMembers": "Inviting members...",
+  "inviteMembersSuccessMessage": "Members invited successfully",
+  "inviteMembersErrorMessage": "Sorry, members could not be invited. Please try again.",
+  "pendingInvitesHeading": "Pending Invites",
+  "pendingInvitesDescription": " Here you can manage the pending invitations to your team.",
+  "noPendingInvites": "No pending invites found",
+  "loadingMembers": "Loading members...",
+  "loadMembersError": "Sorry, we couldn't fetch your team's members.",
+  "loadInvitedMembersError": "Sorry, we couldn't fetch your team's invited members.",
+  "loadingInvitedMembers": "Loading invited members...",
+  "invitedBadge": "Invited",
+  "duplicateInviteEmailError": "You have already entered this email address",
+  "invitingOwnAccountError": "Hey, that's your email!",
+  "dangerZone": "Danger Zone",
+  "dangerZoneSubheading": "Delete or leave your team",
+  "deleteTeam": "Delete Team",
+  "deleteTeamDescription": "This action cannot be undone. All data associated with this team will be deleted.",
+  "deletingTeam": "Deleting team",
+  "deleteTeamModalHeading": "Deleting Team",
+  "deletingTeamDescription": "You are about to delete the team {{ teamName }}. This action cannot be undone.",
+  "deleteTeamInputField": "Type the name of the team to confirm",
+  "leaveTeam": "Leave Team",
+  "leavingTeamModalHeading": "Leaving Team",
+  "leavingTeamModalDescription": "You are about to leave this team. You will no longer have access to it.",
+  "leaveTeamDescription": "Click the button below to leave the team. Remember, you will no longer have access to it and will need to be re-invited to join.",
+  "deleteTeamDisclaimer": "You are deleting the team {{ teamName }}. This action cannot be undone.",
+  "leaveTeamDisclaimer": "You are leaving the team {{ teamName }}. You will no longer have access to it.",
+  "deleteTeamErrorHeading": "Sorry, we couldn't delete your team.",
+  "leaveTeamErrorHeading": "Sorry, we couldn't leave your team.",
+  "searchMembersPlaceholder": "Search members",
+  "createTeamErrorHeading": "Sorry, we couldn't create your team.",
+  "createTeamErrorMessage": "We encountered an error creating your team. Please try again.",
+  "transferTeamErrorHeading": "Sorry, we couldn't transfer ownership of your team.",
+  "transferTeamErrorMessage": "We encountered an error transferring ownership of your team. Please try again.",
+  "updateRoleErrorHeading": "Sorry, we couldn't update the role of the selected member.",
+  "updateRoleErrorMessage": "We encountered an error updating the role of the selected member. Please try again.",
+  "searchInvitations": "Search Invitations",
+  "updateInvitation": "Update Invitation",
+  "removeInvitation": "Remove Invitation",
+  "acceptInvitation": "Accept Invitation",
+  "renewInvitation": "Renew Invitation",
+  "resendInvitation": "Resend Invitation",
+  "resendingInvitation": "Resending...",
+  "resendInvitationDialogDescription": "You are about to resend the invitation email to {{ email }}. They will receive a new invitation email.",
+  "resendInvitationErrorTitle": "Sorry, we couldn't resend the invitation.",
+  "resendInvitationErrorDescription": "We encountered an error resending the invitation email. Please try again.",
+  "resendInvitationSuccessTitle": "Invitation email sent!",
+  "resendInvitationSuccessDescription": "The invitation email has been successfully resent.",
+  "expiresAtLabel": "Expires at",
+  "expired": "Expired",
+  "active": "Active",
+  "inviteStatus": "Status",
+  "inviteNotFoundOrExpired": "Invite not found or expired",
+  "inviteNotFoundOrExpiredDescription": "The invite you are looking for is either expired or does not exist. Please contact the team owner to renew the invite.",
+  "inviteForAnotherAddress": "This invitation is for another address",
+  "inviteForAnotherAddressDescription": "You're signed in as {{email}}, but this invitation was sent to a different email address. Sign out and sign in with the address it was sent to, and you'll come back here to accept it.",
+  "backToHome": "Back to Home",
+  "renewInvitationDialogDescription": "You are about to renew the invitation to {{ email }}. The user will be able to join the team.",
+  "renewInvitationErrorTitle": "Sorry, we couldn't renew the invitation.",
+  "renewInvitationErrorDescription": "We encountered an error renewing the invitation. Please try again.",
+  "signInWithDifferentAccount": "Sign in with a different account",
+  "signInWithDifferentAccountDescription": "If you wish to accept the invitation with a different account, please sign out and back in with the account you wish to use.",
+  "acceptInvitationHeading": "Join {{accountName}}",
+  "acceptInvitationDescription": "Click the button below to accept the invitation to join {{accountName}}",
+  "continueAs": "Continue as {{email}}",
+  "joinTeamAccount": "Join Team",
+  "joiningTeam": "Joining team...",
+  "leaveTeamInputLabel": "Please type LEAVE to confirm leaving the team.",
+  "leaveTeamInputDescription": "By leaving the team, you will no longer have access to it.",
+  "reservedNameError": "This name is reserved. Please choose a different one.",
+  "specialCharactersError": "This name cannot contain special characters. Please choose a different one.",
+  "connections": {
+    "pageTitle": "Connections",
+    "title": "Connections"
+  },
+  "analytics": {
+    "pageTitle": "Analytics",
+    "title": "Analytics"
+  },
+  "services": {
+    "pageTitle": "Services",
+    "title": "Services"
+  },
+  "partnerNetwork": {
+    "pageTitle": "Partner Network",
+    "pageDescription": "Manage your LSP-to-LSP partner relationships",
+    "partnerships": "Partner Relationships",
+    "totalPartners": "Total Partners",
+    "invitePartner": "Invite Partner",
+    "noActivePartners": "No active partners. Invite LSPs to expand your service network.",
+    "partnerName": "Partner"
+  },
+  "subscription": {
+    "status": {
+      "pageTitle": "Subscription Status",
+      "title": "Subscription Status",
+      "description": "Track your subscription requests and plan changes",
+      "pendingRequests": "Pending Requests",
+      "pendingDescription": "These requests are awaiting admin approval",
+      "requestHistory": "Request History",
+      "historyDescription": "View all past subscription requests and their outcomes",
+      "noHistory": "No subscription requests found",
+      "plan": "Plan",
+      "requestedBy": "Requested By",
+      "requestDate": "Request Date",
+      "status": "Status",
+      "reviewedBy": "Reviewed By",
+      "reviewNotes": "Review Notes",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "cancel": "Cancel",
+      "cancelSuccess": "Subscription request cancelled successfully",
+      "cancelError": "Failed to cancel subscription request",
+      "cancelDialog": {
+        "title": "Cancel Subscription Request",
+        "description": "Are you sure you want to cancel this subscription request? This action cannot be undone.",
+        "confirm": "Yes, Cancel Request"
+      }
+    }
+  },
+  "myRateCards": {
+    "pageTitle": "My Rate Cards",
+    "title": "My Rate Cards",
+    "description": "View all rate cards assigned to your account across all vendors in one place."
+  },
+  "rateCards": {
+    "title": "Rate Cards",
+    "description": "Manage and compare shipping rates",
+    "createNew": "Create Rate Card",
+    "viewAll": "View All Rate Cards",
+    "compare": "Compare Rates",
+    "noRatesFound": "No rate cards found",
+    "selectToCompare": "Select rate cards to compare"
+  },
+  "rateComparison": {
+    "title": "Rate Comparison",
+    "description": "Compare rates across different LSPs to find the best options for your shipments",
+    "pageTitle": "Rate Comparison Dashboard",
+    "comparingRateCards": "Comparing {{count}} rate cards across multiple lanes",
+    "noRatesSelected": "No Rate Cards Selected",
+    "selectRatesToCompare": "Please select rate cards from the main rate cards page to compare them here."
+  },
+  "teamSlugLabel": "Team URL",
+  "teamSlugDescription": "Only English letters (a-z), numbers (0-9), and hyphens (-) are allowed. Example: my-team-name",
+  "slugRequiredForNonLatinName": "Since your team name uses non-English characters, please provide a URL using only English letters",
+  "invalidSlugError": "Only English letters (a-z), numbers (0-9), and hyphens (-) are allowed",
+  "duplicateSlugError": "This URL is already taken. Please choose a different one.",
+  "checkingPolicies": "Loading. Please wait...",
+  "policyCheckError": "We are unable to verify invitations restrictions. Please try again.",
+  "invitationsBlockedMultiple": "Invitations are currently not allowed for the following reasons:",
+  "invitationsBlockedDefault": "Invitations are currently not allowed due to policy restrictions.",
+  "policyErrors": {
+    "subscriptionRequired": "An active subscription is required to invite team members.",
+    "paddleTrialRestriction": "Cannot invite members during trial period with per-seat billing on Paddle."
+  },
+  "policyRemediation": {
+    "subscriptionRequired": "Please upgrade your plan or activate your subscription",
+    "paddleTrialRestriction": "Wait until trial period ends or upgrade to full plan"
+  },
+  "shipments": {
+    "upload": {
+      "headings": {
+        "page": "Upload Shipments",
+        "dropzone": "Upload Shipments",
+        "downloadTemplate": "Download Shipments Template",
+        "templateColumns": "Shipment Template Columns"
+      },
+      "helper": {
+        "dropzone": "Upload a CSV or Excel file with shipment data. PO Number is required per row.",
+        "downloadTemplate": "Pre-filled with your current shipment data. Modify and re-upload."
+      },
+      "preview": {
+        "stats": {
+          "totalRows": "Total Rows",
+          "totalRowsDescription": "All shipment details",
+          "toUpdate": "To Update",
+          "toUpdateDescription": "Existing shipments",
+          "toCreate": "To Create",
+          "toCreateDescription": "New shipments",
+          "noPo": "No PO",
+          "noPoDescription": "Rows without a PO",
+          "unmatched": "Unmatched POs",
+          "unmatchedDescription": "PO refs not on file",
+          "errors": "Errors",
+          "errorsDescription": "Data with errors"
+        }
+      }
+    },
+    "targetDeliveryUpload": {
+      "headings": {
+        "page": "Update Target Delivery Dates",
+        "dropzone": "Upload Target Delivery Dates",
+        "columns": "Required Columns"
+      },
+      "helper": {
+        "dropzone": "Upload a CSV or Excel file with two columns: HBL and Target Delivery Date. Matches each row to a shipment by HBL number.",
+        "columns": "The uploaded date replaces the system-calculated target delivery date and won't be recalculated again — it stays exactly as uploaded until it's edited again."
+      },
+      "preview": {
+        "stats": {
+          "totalRows": "Total Rows",
+          "totalRowsDescription": "All uploaded rows",
+          "toUpdate": "To Update",
+          "toUpdateDescription": "Matched, date changing",
+          "noChange": "No Change",
+          "noChangeDescription": "Already up to date",
+          "unmatched": "Unmatched",
+          "unmatchedDescription": "HBL not on file",
+          "duplicate": "Duplicate",
+          "duplicateDescription": "Ambiguous HBL",
+          "errors": "Errors",
+          "errorsDescription": "Missing/invalid data"
+        }
+      }
+    }
+  }
+}

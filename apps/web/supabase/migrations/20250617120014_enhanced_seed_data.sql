@@ -1,0 +1,256 @@
+-- =====================================================
+-- ENHANCED SEED DATA FOR COMPREHENSIVE TESTING
+-- Provides sample data across all InAudit tables for development and testing
+-- =====================================================
+
+-- DO $$
+-- DECLARE
+--     v_account_id UUID;
+--     v_personal_account_id UUID;
+--     v_carrier_id UUID;
+--     v_service_type_id UUID;
+--     v_organization_id UUID;
+--     v_currency_usd_id UUID;
+--     v_currency_eur_id UUID;
+--     v_currency_aud_id UUID;
+--     v_activity_id UUID;
+--     v_container_40ft_id UUID;
+--     v_container_20ft_id UUID;
+--     v_rate_card_id UUID;
+--     v_lane_pair_id UUID;
+--     v_invoice_id UUID;
+--     v_line_item_id UUID;
+--     v_user_id UUID;
+-- BEGIN
+--     -- Get existing account and user IDs
+--     SELECT id INTO v_account_id FROM public.accounts WHERE is_personal_account = false LIMIT 1;
+--     SELECT id INTO v_personal_account_id FROM public.accounts WHERE is_personal_account = true LIMIT 1;
+--     SELECT id INTO v_user_id FROM auth.users WHERE email = 'test@makerkit.dev' LIMIT 1;
+    
+--     IF v_account_id IS NULL THEN
+--         RAISE NOTICE 'No team account found. Please create a team account first.';
+--         RETURN;
+--     END IF;
+    
+--     -- Get currency IDs
+--     SELECT id INTO v_currency_usd_id FROM public.currencies WHERE currency_code = 'USD' LIMIT 1;
+--     SELECT id INTO v_currency_eur_id FROM public.currencies WHERE currency_code = 'EUR' LIMIT 1;
+--     SELECT id INTO v_currency_aud_id FROM public.currencies WHERE currency_code = 'AUD' LIMIT 1;
+    
+--     -- Get container type IDs
+--     SELECT id INTO v_container_40ft_id FROM public.container_types WHERE container_type = 'fcl' LIMIT 1;
+--     SELECT id INTO v_container_20ft_id FROM public.container_types WHERE container_type = 'lcl' LIMIT 1;
+    
+--     -- 1. SEED ADDITIONAL LOCATIONS (Major ports and cities)
+--     INSERT INTO public.locations (location_code, description, country_id, is_custom) 
+--     SELECT loc.code, loc.description, c.id, false
+--     FROM (VALUES
+--         ('CNYTN', 'Yantai, China', 'CHN'),
+--         ('CNSHK', 'Shekou, China', 'CHN'),
+--         ('CNSHA', 'Shanghai, China', 'CHN'),
+--         ('CNNBO', 'Ningbo, China', 'CHN'),
+--         ('AUMEL', 'Melbourne, Australia', 'AUS'),
+--         ('AUSYD', 'Sydney, Australia', 'AUS'),
+--         ('AUBNE', 'Brisbane, Australia', 'AUS'),
+--         ('AULVH', 'Laverton, Australia', 'AUS'),
+--         ('USNYC', 'New York, USA', 'USA'),
+--         ('USLAX', 'Los Angeles, USA', 'USA'),
+--         ('USLGB', 'Long Beach, USA', 'USA'),
+--         ('DEHAM', 'Hamburg, Germany', 'GER'),
+--         ('NLRTM', 'Rotterdam, Netherlands', 'EUR'),
+--         ('GBFXT', 'Felixstowe, UK', 'GBR'),
+--         ('SGSIN', 'Singapore', 'SGP'),
+--         ('AEJEA', 'Jebel Ali, UAE', 'UAE'),
+--         ('INMAA', 'Chennai, India', 'IND'),
+--         ('JPTYO', 'Tokyo, Japan', 'JPN')
+--     ) AS loc(code, description, country_code)
+--     JOIN public.countries c ON c.country_code = loc.country_code
+--     ON CONFLICT (location_code) DO NOTHING;
+    
+--     -- 2. SEED CARRIERS
+--     INSERT INTO public.carriers (account_id, carrier_name, description, created_by) VALUES
+--     (v_account_id, 'ANLU', 'Asia-Australia Logistics Union', v_user_id),
+--     (v_account_id, 'Maersk Line', 'A.P. Moller-Maersk Group', v_user_id),
+--     (v_account_id, 'MSC', 'Mediterranean Shipping Company', v_user_id),
+--     (v_account_id, 'CMA CGM', 'CMA CGM Group', v_user_id),
+--     (v_account_id, 'COSCO SHIPPING', 'China COSCO Shipping Corporation', v_user_id),
+--     (v_account_id, 'Hapag-Lloyd', 'Hapag-Lloyd AG', v_user_id),
+--     (v_account_id, 'ONE', 'Ocean Network Express', v_user_id),
+--     (v_account_id, 'Evergreen', 'Evergreen Marine Corporation', v_user_id)
+--     ON CONFLICT DO NOTHING;
+    
+--     SELECT id INTO v_carrier_id FROM public.carriers WHERE carrier_name = 'ANLU' AND account_id = v_account_id LIMIT 1;
+    
+--     -- 3. SEED SERVICE TYPES
+--     INSERT INTO public.service_types (account_id, service_type, description, created_by) VALUES
+--     (v_account_id, 'Ocean Freight', 'Ocean freight transportation', v_user_id),
+--     (v_account_id, 'Air Freight', 'Air freight transportation', v_user_id),
+--     (v_account_id, 'Road Freight', 'Road freight transportation', v_user_id),
+--     (v_account_id, 'Rail Freight', 'Rail freight transportation', v_user_id),
+--     (v_account_id, 'Multimodal', 'Multiple modes of transportation', v_user_id),
+--     (v_account_id, 'Express', 'Express delivery service', v_user_id),
+--     (v_account_id, 'LCL Consolidation', 'Less than Container Load consolidation', v_user_id),
+--     (v_account_id, 'Project Cargo', 'Project and heavy lift cargo', v_user_id)
+--     ON CONFLICT DO NOTHING;
+    
+--     SELECT id INTO v_service_type_id FROM public.service_types WHERE service_type = 'Ocean Freight' AND account_id = v_account_id LIMIT 1;
+    
+--     -- 4. SEED ORGANIZATIONS (Customers)
+--     INSERT INTO public.organizations (account_id, org_name, org_street_address_1, city, state, country, contact_first_name, contact_last_name, email_address, phone_number, created_by) VALUES
+--     (v_account_id, 'Global Trade Corp', '123 Commerce Street', 'Melbourne', 'VIC', 'Australia', 'John', 'Smith', 'john.smith@globaltrade.com', '+61-3-9000-1234', v_user_id),
+--     (v_account_id, 'Asia Pacific Imports', '456 Harbor Drive', 'Sydney', 'NSW', 'Australia', 'Sarah', 'Johnson', 'sarah.johnson@apimports.com', '+61-2-8000-5678', v_user_id),
+--     (v_account_id, 'European Logistics Ltd', '789 Industrial Way', 'Hamburg', 'Hamburg', 'Germany', 'Hans', 'Mueller', 'h.mueller@eurolog.de', '+49-40-1234-5678', v_user_id),
+--     (v_account_id, 'American Trading Co', '321 Port Boulevard', 'Los Angeles', 'CA', 'United States', 'Michael', 'Davis', 'm.davis@amtrading.com', '+1-310-555-0123', v_user_id),
+--     (v_account_id, 'China Export Alliance', '654 Manufacturing Road', 'Shanghai', 'Shanghai', 'China', 'Li', 'Wei', 'li.wei@chinaexport.cn', '+86-21-6000-9999', v_user_id)
+--     ON CONFLICT DO NOTHING;
+    
+--     SELECT id INTO v_organization_id FROM public.organizations WHERE org_name = 'Global Trade Corp' AND account_id = v_account_id LIMIT 1;
+    
+--     -- 5. SEED ACTIVITIES (Charge Types)
+--     INSERT INTO public.activities (account_id, activity_name, description, category, sub_category, rate, created_by) VALUES
+--     (v_account_id, 'Ocean Freight', 'Basic ocean freight charge', 'Transportation', 'Ocean', 1200.00, v_user_id),
+--     (v_account_id, 'Bunker Adjustment Factor', 'Fuel surcharge for ocean freight', 'Surcharge', 'Fuel', 350.00, v_user_id),
+--     (v_account_id, 'Terminal Handling Charge', 'Port terminal handling', 'Terminal', 'Handling', 180.00, v_user_id),
+--     (v_account_id, 'Documentation Fee', 'Document processing fee', 'Documentation', 'Processing', 75.00, v_user_id),
+--     (v_account_id, 'Customs Clearance', 'Customs clearance service', 'Customs', 'Clearance', 120.00, v_user_id),
+--     (v_account_id, 'Delivery Order', 'Delivery order processing', 'Documentation', 'Delivery', 45.00, v_user_id),
+--     (v_account_id, 'Container Deposit', 'Container security deposit', 'Equipment', 'Deposit', 500.00, v_user_id),
+--     (v_account_id, 'Cargo Insurance', 'Cargo insurance premium', 'Insurance', 'Cargo', 0.15, v_user_id),
+--     (v_account_id, 'Demurrage', 'Container demurrage charges', 'Equipment', 'Demurrage', 150.00, v_user_id),
+--     (v_account_id, 'Detention', 'Container detention charges', 'Equipment', 'Detention', 100.00, v_user_id)
+--     ON CONFLICT DO NOTHING;
+    
+--     SELECT id INTO v_activity_id FROM public.activities WHERE activity_name = 'Ocean Freight' AND account_id = v_account_id LIMIT 1;
+    
+--     -- 6. SEED AGREEMENT TYPES
+--     INSERT INTO public.agreement_types (account_id, agreement_type, description, created_by) VALUES
+--     (v_account_id, 'contract', 'Long-term freight contract', v_user_id),
+--     (v_account_id, 'spot_rate', 'Spot rate agreement', v_user_id),
+--     (v_account_id, 'tender', 'Freight tender agreement', v_user_id),
+--     (v_account_id, 'master_agreement', 'Master service agreement', v_user_id)
+--     ON CONFLICT DO NOTHING;
+    
+--     -- 7. SEED LANE PAIRS
+--     INSERT INTO public.lane_pairs (account_id, origin_country_id, delivery_country_id, created_by)
+--     SELECT v_account_id, 
+--            (SELECT id FROM public.countries WHERE country_code = 'CHN'),
+--            (SELECT id FROM public.countries WHERE country_code = 'AUS'),
+--            v_user_id
+--     ON CONFLICT DO NOTHING;
+    
+--     -- 8. CREATE SAMPLE RATE CARD
+--     INSERT INTO public.rate_cards (
+--         account_id, rate_card_id, carrier_id, service_type_id, currency_id, 
+--         comments, transit_time_days, created_by
+--     ) VALUES (
+--         v_account_id, 'ANLU-2025-DEMO', v_carrier_id, v_service_type_id, v_currency_usd_id,
+--         'Demo rate card for testing - China to Australia', 25, v_user_id
+--     ) RETURNING id INTO v_rate_card_id;
+    
+--     -- 9. CREATE LANE PAIRS FOR RATE CARD
+--     INSERT INTO public.rate_card_lane_pairs (
+--         account_id, rate_card_id, origin_location_code, port_of_loading_code, 
+--         port_of_discharge_code, delivery_location_code, service_scope, 
+--         transit_time, is_active, created_by
+--     ) VALUES 
+--     (v_account_id, v_rate_card_id, 'CNSHA', 'CNSHA', 'AUMEL', 'AULVH', 'DOOR_TO_DOOR', '25 days', true, v_user_id),
+--     (v_account_id, v_rate_card_id, 'CNYTN', 'CNYTN', 'AUSYD', 'AUSYD', 'PORT_TO_PORT', '22 days', true, v_user_id),
+--     (v_account_id, v_rate_card_id, 'CNSHK', 'CNSHK', 'AUBNE', 'AUBNE', 'DOOR_TO_DOOR', '28 days', true, v_user_id)
+--     RETURNING id INTO v_lane_pair_id;
+    
+--     -- 10. CREATE CHARGE MAPPINGS FOR RATE CARD
+--     -- Ocean Freight charges
+--     INSERT INTO public.rate_card_charge_mappings (
+--         account_id, rate_card_id, charge_code_id, charge_amount, charge_currency, 
+--         charge_segment, container_type_id, lane_pair_id, is_active, created_by
+--     ) VALUES
+--     -- PTP charges (USD)
+--     (v_account_id, v_rate_card_id, (SELECT id FROM public.charge_codes WHERE charge_code = 2001 LIMIT 1), 1200.00, 'USD', 'PTP', v_container_40ft_id, v_lane_pair_id, true, v_user_id),
+--     (v_account_id, v_rate_card_id, (SELECT id FROM public.charge_codes WHERE charge_code = 2004 LIMIT 1), 450.00, 'USD', 'PTP', v_container_40ft_id, v_lane_pair_id, true, v_user_id),
+--     -- DEST charges (AUD)
+--     (v_account_id, v_rate_card_id, (SELECT id FROM public.charge_codes WHERE charge_code = 3001 LIMIT 1), 280.00, 'AUD', 'DEST', v_container_40ft_id, v_lane_pair_id, true, v_user_id),
+--     (v_account_id, v_rate_card_id, (SELECT id FROM public.charge_codes WHERE charge_code = 3003 LIMIT 1), 150.00, 'AUD', 'DEST', v_container_40ft_id, v_lane_pair_id, true, v_user_id),
+--     -- ORG charges (USD)
+--     (v_account_id, v_rate_card_id, (SELECT id FROM public.charge_codes WHERE charge_code = 1001 LIMIT 1), 85.00, 'USD', 'ORG', v_container_40ft_id, v_lane_pair_id, true, v_user_id);
+    
+--     -- 11. CREATE SAMPLE INVOICES
+--     INSERT INTO public.invoices (
+--         account_id, invoice_number, bol_number, booking_date, bol_date, invoice_date,
+--         carrier_id, organization_id, currency_id, total_amount, status,
+--         email_subject, email_sender, email_received_at, file_name, created_by
+--     ) VALUES
+--     (v_account_id, 'INV-2025-001', 'BOL123456789', '2025-01-15', '2025-01-16', '2025-01-20',
+--      v_carrier_id, v_organization_id, v_currency_usd_id, 2165.00, 'received',
+--      'Invoice INV-2025-001 from ANLU', 'billing@anlu.com', NOW() - INTERVAL '2 days',
+--      'INV-2025-001.pdf', v_user_id),
+--     (v_account_id, 'INV-2025-002', 'BOL987654321', '2025-01-18', '2025-01-19', '2025-01-22',
+--      v_carrier_id, v_organization_id, v_currency_usd_id, 1875.50, 'processing',
+--      'Invoice INV-2025-002 from ANLU', 'billing@anlu.com', NOW() - INTERVAL '1 day',
+--      'INV-2025-002.pdf', v_user_id),
+--     (v_account_id, 'INV-2025-003', 'BOL456789123', '2025-01-20', '2025-01-21', '2025-01-24',
+--      v_carrier_id, v_organization_id, v_currency_usd_id, 3240.75, 'validated',
+--      'Invoice INV-2025-003 from ANLU', 'billing@anlu.com', NOW() - INTERVAL '6 hours',
+--      'INV-2025-003.pdf', v_user_id)
+--     RETURNING id INTO v_invoice_id;
+    
+--     -- 12. CREATE INVOICE LINE ITEMS
+--     INSERT INTO public.invoice_line_items (
+--         invoice_id, line_number, activity_id, description, quantity, unit_rate, 
+--         total_amount, currency_id, unit_of_measurement_id, container_size_id, service_type_id
+--     ) VALUES
+--     (v_invoice_id, 1, v_activity_id, 'Ocean Freight - 40ft FCL', 1, 1200.00, 1200.00, 
+--      v_currency_usd_id, (SELECT id FROM public.units_of_measurement WHERE unit_of_measurement = 'TEU' LIMIT 1),
+--      (SELECT id FROM public.container_sizes WHERE container_size = '40GP' LIMIT 1), v_service_type_id),
+--     (v_invoice_id, 2, (SELECT id FROM public.activities WHERE activity_name = 'Bunker Adjustment Factor' AND account_id = v_account_id LIMIT 1), 
+--      'BAF - Fuel Surcharge', 1, 450.00, 450.00, v_currency_usd_id, 
+--      (SELECT id FROM public.units_of_measurement WHERE unit_of_measurement = 'TEU' LIMIT 1),
+--      (SELECT id FROM public.container_sizes WHERE container_size = '40GP' LIMIT 1), v_service_type_id),
+--     (v_invoice_id, 3, (SELECT id FROM public.activities WHERE activity_name = 'Terminal Handling Charge' AND account_id = v_account_id LIMIT 1),
+--      'THC - Terminal Handling', 1, 180.00, 180.00, v_currency_usd_id,
+--      (SELECT id FROM public.units_of_measurement WHERE unit_of_measurement = 'TEU' LIMIT 1),
+--      (SELECT id FROM public.container_sizes WHERE container_size = '40GP' LIMIT 1), v_service_type_id)
+--     RETURNING id INTO v_line_item_id;
+    
+--     -- 13. CREATE INVOICE VALIDATIONS (Discrepancy examples)
+--     INSERT INTO public.invoice_validations (
+--         invoice_id, line_item_id, rate_card_id, expected_rate, invoiced_rate, 
+--         rate_difference, expected_amount, invoiced_amount, amount_difference,
+--         discrepancy_type, is_discrepancy, validation_notes
+--     ) VALUES
+--     (v_invoice_id, v_line_item_id, v_rate_card_id, 1200.00, 1200.00, 0.00, 
+--      1200.00, 1200.00, 0.00, NULL, false, 'Rate matches contract'),
+--     (v_invoice_id, 
+--      (SELECT id FROM public.invoice_line_items WHERE invoice_id = v_invoice_id AND line_number = 2 LIMIT 1),
+--      v_rate_card_id, 450.00, 450.00, 0.00, 450.00, 450.00, 0.00, 
+--      NULL, false, 'BAF rate correct'),
+--     (v_invoice_id,
+--      (SELECT id FROM public.invoice_line_items WHERE invoice_id = v_invoice_id AND line_number = 3 LIMIT 1),
+--      v_rate_card_id, 160.00, 180.00, 20.00, 160.00, 180.00, 20.00,
+--      'rate_mismatch', true, 'THC rate higher than contract - needs review');
+    
+--     -- 14. CREATE EMAIL SETTINGS
+--     INSERT INTO public.email_settings (
+--         account_id, email_address, is_active, allowed_senders, auto_process, created_by
+--     ) VALUES
+--     (v_account_id, 'invoices@' || (SELECT slug FROM public.accounts WHERE id = v_account_id) || '.inaudit.com', 
+--      true, ARRAY['billing@anlu.com', 'invoices@maersk.com', 'billing@msc.com'], true, v_user_id),
+--     (v_account_id, 'freight-bills@' || (SELECT slug FROM public.accounts WHERE id = v_account_id) || '.inaudit.com',
+--      true, ARRAY['billing@cosco.com', 'invoices@hapag-lloyd.com'], true, v_user_id);
+    
+--     -- 15. CREATE SAMPLE EXCHANGE RATES
+--     IF NOT EXISTS (SELECT 1 FROM public.exchange_rates WHERE account_id = v_account_id LIMIT 1) THEN
+--         INSERT INTO public.exchange_rates (account_id, from_currency, to_currency, rate, effective_date, created_by) VALUES
+--         (v_account_id, 'USD', 'AUD', 1.48, CURRENT_DATE, v_user_id),
+--         (v_account_id, 'AUD', 'USD', 0.673, CURRENT_DATE, v_user_id),
+--         (v_account_id, 'USD', 'EUR', 0.92, CURRENT_DATE, v_user_id),
+--         (v_account_id, 'EUR', 'USD', 1.087, CURRENT_DATE, v_user_id),
+--         (v_account_id, 'USD', 'CNY', 7.25, CURRENT_DATE, v_user_id),
+--         (v_account_id, 'CNY', 'USD', 0.138, CURRENT_DATE, v_user_id);
+--     END IF;
+    
+--     RAISE NOTICE 'Enhanced seed data created successfully for account: %', v_account_id;
+--     RAISE NOTICE 'Sample rate card ID: %', v_rate_card_id;
+--     RAISE NOTICE 'Sample invoice ID: %', v_invoice_id;
+    
+-- END;
+-- $$; 

@@ -1,0 +1,122 @@
+name: Evidence Assertion Counts
+
+# Every assertion count an evidence README states must be the `select plan(N)` of the pgTAP suite
+# it names. `domestic/scripts/check-evidence-assertion-counts.sh` is the detector; this workflow is
+# the second of its two callers, beside `step 3d` of `domestic/scripts/cleanroom-verify.sh`.
+#
+# WHY A WORKFLOW OF ITS OWN, rather than a job inside `workflow.yml` - and the first half of this
+# reason has since been fixed, so read both halves. `workflow.yml` was scoped to
+# `branches: [main, develop, qa]`, as were `codeql.yml` and `branch-guard.yml`, while the domestic
+# work lands on the DEFAULT branch `domestic/phase-1a` - so a job added there would not have run on
+# a single domestic pull request, including the one that introduced this workflow, which reported
+# zero checks. That is wiring a detector into CI in name only, and it is the exact defect this
+# detector's own history is a record of: it sat in the repository from 24 Aug being run by nothing,
+# and the stale count it was written to catch landed on 9 Oct and stood until 13 Oct. See
+# `docs/CLEANROOM.md`, "Itself, a fourth time".
+#
+# `workflow.yml` and `codeql.yml` now also match `'domestic/**'` (fixed 13 Oct 2026), so that
+# particular gap is closed. This file stays separate anyway, for the reason below that needs nobody
+# to maintain a branch list - and for one that outranks it: `workflow.yml` cannot run here AT ALL
+# while `allowed_actions` is `local_only`, because its first step is `actions/checkout@v4`, and a
+# job added to it would inherit that startup failure. This one inherits nothing, because it uses no
+# action. See `docs/infra/01-devops.md` section 3.
+#
+# So: NO branch filter on `pull_request`. Every pull request, whatever its base. The job needs no
+# database, no node and no package install - bash, awk, find and grep, which every runner has - so
+# running it unconditionally costs seconds and asking "which branches deserve this" costs a class
+# of defect.
+#
+# And NO `paths` filter, deliberately, though `supabase-deploy.yml` shows the house knows how to
+# write one. A path filter here would be wrong twice. First, the two halves of the comparison live
+# in different trees: a PR that touches only `migrations/tests/*.test.sql` can make a README stale
+# without touching `docs/evidence/`, and vice versa, so either path alone is an incomplete trigger
+# and both together are nearly every PR anyway. Second, a filtered job does not run, and a
+# required check that does not run is a merge button waiting on a status that will never arrive.
+on:
+  pull_request:
+  # Also on the branches pull requests land on, because two PRs that each pass alone can produce a
+  # stale count when they merge: one raises a suite's `plan(N)`, the other never touches the README
+  # that names it. `docs/GATE-finding-silently-skipped-steps.md` records the same hazard in this
+  # repository's own words - "a clean merge of two changes to one file is not a tested tree."
+  push:
+    branches:
+      - main
+      - develop
+      - qa
+      - 'domestic/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-counts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evidence-assertion-counts:
+    name: 🔢 Evidence assertion counts
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      # NO `uses:` ANYWHERE IN THIS JOB, and that is not a style preference. This repository sets
+      # `allowed_actions: local_only` - the API answers "Only local actions and workflows are
+      # allowed on this repository" - so any `uses:` of an action defined elsewhere, including
+      # `actions/checkout@v4`, fails the run at STARTUP before one step executes. Measured on
+      # 13 Oct rather than assumed: every run of a workflow that `uses:` an external action is
+      # `startup_failure` at 0s, the scheduled `Dev Database Backup` and `CodeQL` runs of that
+      # morning included. NOT every run in the repository, though - the Dependabot `dynamic` runs
+      # complete successfully, and that distinction is load-bearing: it is how we know the Actions
+      # service itself is live here and that neither an org policy nor a spending limit is the
+      # cause, so `local_only` really is the whole of it. A
+      # detector in a workflow that cannot start is a detector nobody runs, which is the exact
+      # defect this change exists to close. So the checkout is plain git.
+      #
+      # If `allowed_actions` is ever widened to permit GitHub-owned actions, this can become a
+      # normal checkout step again and lose fifteen lines. Write it PINNED, not as a tag -
+      # `- uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0` - because
+      # every other `uses:` in this repository was pinned to a full commit SHA on 13 Oct 2026 so
+      # that `sha_pinning_required` can be turned on, and a bare `@v4` here would fail the run the
+      # moment it is. It is written the long way because of how the repository is configured
+      # TODAY, not because the long form is better.
+      - name: Check out the commit under test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          # refs/pull/<n>/HEAD, not /merge. Measured against this remote on 13 Oct: `git ls-remote`
+          # finds 69 `refs/pull/*/head` and only 17 `refs/pull/*/merge`, and PR 67's own /merge did
+          # not exist, so a fetch of GITHUB_REF (which is refs/pull/<n>/merge on a pull_request)
+          # fails with "couldn't find remote ref". GitHub writes a /merge ref only once it has
+          # computed mergeability, and for this repository it frequently has not. /head always
+          # exists for an open PR.
+          #
+          # This tests the PR's own tip rather than its merge with the base, which is the right
+          # trade here and not a compromise: the merge-result hazard (one PR raises a plan(N) while
+          # another leaves the README naming it alone) is covered by the `push` trigger on the
+          # branches PRs land on, above.
+          if [ -n "${PR_NUMBER:-}" ]; then ref="refs/pull/${PR_NUMBER}/head"; else ref="${GITHUB_REF}"; fi
+          git init -q .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch -q --depth 1 origin "$ref"
+          git checkout -q FETCH_HEAD
+          echo "checked out $(git rev-parse --short HEAD) from $ref"
+
+      # Rule 12, and the `secret-scan` job in `workflow.yml` sets the precedent: a clean run means
+      # nothing until the detector is proven able to fire. Twenty-four synthetic cases, twelve of
+      # which must come back RED - a deliberately stale README failing and a correct one passing are
+      # two claims, and neither is worth anything without the other.
+      #
+      # It is a STEP OF ITS OWN so it has a status of its own, exactly as `step 3d` tests the
+      # selftest's status separately from the verdict's. Folded into the line below, a broken
+      # detector and a clean tree would be indistinguishable.
+      - name: Self-test the detector
+        run: bash domestic/scripts/check-evidence-assertion-counts.sh --selftest
+
+      # The detector reports how many counts it compared and fails BELOW A FLOOR, pinned at the
+      # measured four, so this step cannot pass by finding nothing to read - nor by finding fewer
+      # than last time, which is the realistic accident: one README sentence reworded out of the
+      # detector's reach leaves three compared and a PASS printed over the fourth.
+      - name: Check every evidence README against its suite's plan(N)
+        run: bash domestic/scripts/check-evidence-assertion-counts.sh

@@ -1,0 +1,122 @@
+{
+  "assignedPos": {
+    "title": "Assigned Purchase Orders"
+  },
+  "list": {
+    "stats": {
+      "total": "Total POs",
+      "totalDescription": "All purchase orders",
+      "active": "Active",
+      "activeDescription": "Ready to ship",
+      "draft": "Draft",
+      "draftDescription": "Pending review",
+      "shipped": "Shipped",
+      "shippedDescription": "In transit"
+    }
+  },
+  "upload": {
+    "dropzone": {
+      "idleTitle": "Drop Excel file here or browse",
+      "idleHint": "Accepts .xlsx files using the PO Upload Template",
+      "parsingTitle": "Parsing {{filename}}…",
+      "parsingFallbackName": "file",
+      "parsingHint": "Please wait",
+      "browseButton": "Browse"
+    },
+    "errors": {
+      "tooManyFiles": "Please upload one PO file at a time",
+      "wrongType": "Please upload a .xlsx file using the PO Upload Template",
+      "tooLarge": "File exceeds 10 MiB limit. Please reduce file size.",
+      "invalidXlsx": "This file isn't a valid .xlsx",
+      "emptyWorkbook": "The file appears empty or corrupted",
+      "forbidden": "You do not have permission to upload purchase orders for this account.",
+      "invalidInput": "Upload payload was rejected — please try again"
+    },
+    "actions": {
+      "downloadTemplate": "Download Template",
+      "cancel": "Cancel",
+      "confirmUpload": "Confirm Upload",
+      "confirmUploadCount_one": "Confirm Upload ({{count}} PO)",
+      "confirmUploadCount_other": "Confirm Upload ({{count}} POs)",
+      "importing": "Importing…"
+    },
+    "preview": {
+      "fileMeta": "{{size}} · {{count}} POs parsed",
+      "stats": {
+        "posFound": "POs found",
+        "posFoundDescription": "Unique PO numbers in this file",
+        "lineItems": "Line items",
+        "lineItemsDescription": "Total rows across all POs",
+        "ready": "Ready",
+        "readyDescription": "POs with no errors",
+        "withErrors": "With errors",
+        "withErrorsDescription": "POs blocking confirm"
+      },
+      "noPos": {
+        "title": "No POs found in this file.",
+        "hint": "Make sure your data starts on row 5 below the template headers."
+      },
+      "blockedHelper_one": "Fix errors in {{count}} PO before confirming.",
+      "blockedHelper_other": "Fix errors in {{count}} POs before confirming."
+    },
+    "toast": {
+      "success": "{{created}} created, {{updated}} updated.",
+      "partialSuccess": "{{created}} created, {{updated}} updated, {{errors}} failed."
+    }
+  },
+  "previewTable": {
+    "errorsSectionHeader": "Errors ({{count}})",
+    "readySectionHeader": "Ready ({{count}})",
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{total}}"
+    },
+    "columns": {
+      "poNumber": "PO Number",
+      "store": "Store",
+      "lineItems": "Line Items",
+      "status": "Status"
+    },
+    "unassignedRows": "Unassigned rows",
+    "status": {
+      "ready": "Ready",
+      "errorCount_one": "{{count}} error",
+      "errorCount_other": "{{count}} errors",
+      "warningCount_one": "{{count}} warning (Ready)",
+      "warningCount_other": "{{count}} warnings (Ready)"
+    },
+    "errorRowsExpanded_one": "{{count}} PO with errors — click chevron to collapse",
+    "errorRowsExpanded_other": "{{count}} POs with errors — click chevron to collapse",
+    "toggleAriaLabel": "Toggle error details for PO {{poNumber}}",
+    "unifiedRow": {
+      "rowLabel": "Row {{row}}",
+      "missingValue": "—",
+      "itemNo": "Item: {{itemNo}}",
+      "qty": "Qty: {{qty}}",
+      "unitPrice": "Unit price: {{price}}"
+    }
+  },
+  "detail": {
+    "lineItems": {
+      "columns": {
+        "itemNo": "Item No",
+        "description": "Description",
+        "qty": "Qty",
+        "unitPrice": "Unit Price",
+        "total": "Total"
+      }
+    },
+    "uploadHistory": {
+      "title": "Upload History",
+      "empty": "No upload history yet.",
+      "columns": {
+        "revision": "Rev",
+        "date": "Date",
+        "user": "User",
+        "file": "File",
+        "summary": "Summary"
+      }
+    }
+  }
+}

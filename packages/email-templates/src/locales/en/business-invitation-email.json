@@ -1,0 +1,32 @@
+{
+  "subject": "Welcome to {{productName}} - Manage {{accountName}}",
+  "heading": "Welcome to {{productName}}",
+  "hello": "Hi {{contactName}},",
+  "helloNoName": "Hi there,",
+  "invitedBy": "{{inviterName}} has invited you to become the primary owner of",
+  "accountDetails": "Account Details:",
+  "companyName": "Company Name:",
+  "accountType": "Account Type:",
+  "role": "Role:",
+  "primaryOwner": "Primary Owner",
+  "shipperAccount": "Shipper Account",
+  "lspAccount": "LSP Account",
+  "asOwnerYouCan": "As the primary owner, you'll have full administrative privileges including:",
+  "manageTeamMembers": "Managing team members and their permissions",
+  "configureSettings": "Configuring account settings and preferences",
+  "shipperPrivileges": {
+    "createShipments": "Creating and managing freight shipments",
+    "inviteVendors": "Inviting and managing LSP vendors",
+    "accessAnalytics": "Accessing analytics and reports"
+  },
+  "lspPrivileges": {
+    "manageRates": "Managing rate cards and pricing",
+    "handleAssignments": "Handling shipment assignments",
+    "submitInvoices": "Submitting invoices for approval"
+  },
+  "acceptInvitation": "Accept Invitation & Get Started",
+  "copyPasteUrl": "Or copy and paste this URL into your browser:",
+  "expiresOn": "This invitation will expire on {{expiryDate}}.",
+  "needNewInvitation": "If you need a new invitation, please contact your administrator.",
+  "notExpectingInvitation": "If you weren't expecting this invitation, you can safely ignore this email."
+}

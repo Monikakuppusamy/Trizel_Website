@@ -1,0 +1,45 @@
+name: CodeQL Security Analysis
+
+on:
+  # `domestic/**`: the default branch is `domestic/phase-1a`, so [main, develop, qa] alone matched
+  # no domestic pull request. Widening the trigger does NOT re-enable the analysis - the `analyze`
+  # job below is still `if: false`, and CodeQL cannot run here at all while `allowed_actions` is
+  # `local_only`, because github/codeql-action is an external action. See docs/infra/01-devops.md.
+  pull_request:
+    branches: [main, develop, qa, 'domestic/**']
+  schedule:
+    # Run weekly on Sunday at midnight AEST
+    - cron: "0 14 * * 0"
+
+permissions:
+  security-events: write
+  actions: read
+  contents: read
+
+jobs:
+  analyze:
+    if: false
+    name: Analyze
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["javascript-typescript"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@9f759ee644a3e7c15c1390abf49868036c00067b # v3.38.3
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-and-quality
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@9f759ee644a3e7c15c1390abf49868036c00067b # v3.38.3
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          category: "/language:${{ matrix.language }}"

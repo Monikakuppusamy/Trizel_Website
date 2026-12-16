@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freight Vendor Onboarding Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    h2 {
+      background-color: #e0e0e0;
+      padding: 10px;
+    }
+    form {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 5px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    textarea {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .section {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>1. Company Information</h2>
+    <div class="form-group"><label>Legal Business Name</label><input type="text" name="legal_name"></div>
+    <div class="form-group"><label>Trading Name</label><input type="text" name="trading_name"></div>
+    <div class="form-group"><label>Freight Type (Air / Sea / Road / Rail)</label><input type="text" name="freight_type"></div>
+    <div class="form-group"><label>ABN / Tax ID</label><input type="text" name="abn"></div>
+    <div class="form-group"><label>Date Established</label><input type="date" name="date_established"></div>
+    <div class="form-group"><label>Website URL</label><input type="text" name="website"></div>
+
+    <h2>2. Contact Information</h2>
+    <div class="form-group"><label>Primary Contact Name</label><input type="text" name="primary_contact"></div>
+    <div class="form-group"><label>Job Title</label><input type="text" name="job_title"></div>
+    <div class="form-group"><label>Email Address</label><input type="email" name="email"></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" name="phone"></div>
+    <div class="form-group"><label>Alternate Contact</label><input type="text" name="alternate_contact"></div>
+
+    <h2>3. Business Address</h2>
+    <div class="form-group"><label>Registered Address</label><textarea name="registered_address"></textarea></div>
+    <div class="form-group"><label>Shipping/Operational Address</label><textarea name="shipping_address"></textarea></div>
+
+    <h2>4. Banking Information</h2>
+    <div class="form-group"><label>Bank Name</label><input type="text" name="bank_name"></div>
+    <div class="form-group"><label>Bank Address</label><input type="text" name="bank_address"></div>
+    <div class="form-group"><label>Account Name</label><input type="text" name="account_name"></div>
+    <div class="form-group"><label>Account Number / IBAN</label><input type="text" name="account_number"></div>
+    <div class="form-group"><label>BSB / SWIFT Code</label><input type="text" name="bsb"></div>
+
+    <h2>5. Compliance & Certifications</h2>
+    <div class="form-group"><label>Business Registration Certificate</label><input type="text" name="cert_registration"></div>
+    <div class="form-group"><label>Insurance Certificate</label><input type="text" name="cert_insurance"></div>
+    <div class="form-group"><label>Chain of Responsibility Compliance</label><input type="text" name="cert_chain"></div>
+    <div class="form-group"><label>NHVAS / Accreditation</label><input type="text" name="cert_nhvas"></div>
+
+    <h2>6. Freight Services Provided</h2>
+    <div class="form-group"><label>Mode(s) Offered</label><input type="text" name="modes_offered"></div>
+    <div class="form-group"><label>Regions Covered</label><input type="text" name="regions"></div>
+    <div class="form-group"><label>Tracking Integration (Yes/No)</label><input type="text" name="tracking"></div>
+    <div class="form-group"><label>Dangerous Goods Handling (Yes/No)</label><input type="text" name="dg"></div>
+    <div class="form-group"><label>Subcontract Services (Yes/No)</label><input type="text" name="subcontract"></div>
+
+    <h2>7. Payment Terms</h2>
+    <div class="form-group"><label>Standard Payment Terms</label><input type="text" name="payment_terms"></div>
+    <div class="form-group"><label>Preferred Currency</label><input type="text" name="currency"></div>
+
+    <h2>8. Acknowledgement</h2>
+    <p>By submitting this form, the vendor confirms that the information provided is accurate and agrees to comply with our freight procurement and compliance policies.</p>
+    <div class="form-group"><label>Authorized Vendor Signature</label><input type="text" name="signature"></div>
+    <div class="form-group"><label>Full Name</label><input type="text" name="full_name"></div>
+    <div class="form-group"><label>Date</label><input type="date" name="date"></div>
+  </form>
+</body>
+</html>

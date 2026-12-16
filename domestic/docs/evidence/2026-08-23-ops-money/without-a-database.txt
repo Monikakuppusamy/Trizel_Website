@@ -1,0 +1,44 @@
+TRZ-MONEY · what is still provable with the Engine's Postgres unreachable
+captured 2026-08-23T16:17:30Z · mac on 172.20.10.6, engine offline on both LAN and tailnet
+
+═══ 1 · the permission gates, checked STATICALLY against the migration FILES ═══
+MP-01 asserts this at runtime by reading pg_policies. That needs a database. The same claim
+is checkable against the migration that PRODUCED the policy - weaker, and stated as weaker,
+but it fails on exactly the drift MP-01 exists to catch.
+
+dom084 policy on lr_cost_lines : ['costs.view', 'partners.manage']
+COST_VISIBILITY_PERMISSIONS    : ['costs.view', 'partners.manage']
+PASS: identical, 2 permissions
+
+dom064 policy on lr_charge_lines: ['analytics.view', 'costs.view', 'invoices.admin', 'invoices.create', 'invoices.process', 'invoices.view', 'rate_cards.manage', 'rate_cards.view', 'reports.view']
+SELL_VISIBILITY_PERMISSIONS    : ['analytics.view', 'costs.view', 'invoices.admin', 'invoices.create', 'invoices.process', 'invoices.view', 'rate_cards.manage', 'rate_cards.view', 'reports.view']
+PASS: identical, 9 permissions
+exit=0
+
+  made to go red on purpose:
+    · add 'reports.view' to COST_VISIBILITY_PERMISSIONS -> FAIL: the service asks a DIFFERENT question from the policy (exit 1)
+    · point the extractor at a policy name that does not exist -> FAIL: dom084 does not create lr_cost_lines_cost_visibility with an array literal (exit 1)
+    · restored -> PASS on both gates
+
+═══ 2 · tsc, SET-DIFFED BY ERROR LINE against the wave-9 base (ea2522f) ═══
+Counts are not the check (reference_tsc_baseline_comparison_traps): an error that MOVES keeps
+the count. Base built in a throwaway git worktree at ea2522f with node_modules symlinked.
+
+  base  ea2522f  : 32 error lines
+  head  lane/money: 32 error lines
+  ADDED by this lane   : 0
+  REMOVED by this lane : 0
+
+  proof the comparison can detect a difference (a fake line injected into the head set):
+    DETECTED: packages/domain/src/grossProfit.ts(999,1): error TS9999: CONTROL - this line is not in the base
+
+  the 32, by file (identical in both):
+       1 packages/demo-api/routes/cus.ts
+       1 packages/domain/src/settingsConfig.ts
+       3 packages/domain/tests/cusCustomers.integration.test.ts
+      27 packages/domain/tests/fltFleet.integration.test.ts
+
+  none of the four is a file this lane touched. This lane's .ts files - grossProfit.ts,
+  rateCardService.ts, routes/com.ts, opsMoneyPanel.integration.test.ts - were compiled and
+  produced nothing. Its .tsx files were NOT compiled by anything: tsconfig.json includes
+  packages/**/*.ts only.

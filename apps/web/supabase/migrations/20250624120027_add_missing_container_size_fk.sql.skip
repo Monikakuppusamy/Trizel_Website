@@ -1,0 +1,5 @@
+-- Add missing foreign key constraint for container_size_id
+ALTER TABLE public.rate_card_lane_pairs
+ADD CONSTRAINT rate_card_lane_pairs_container_size_id_fkey 
+FOREIGN KEY (container_size_id) 
+REFERENCES public.container_sizes(id);

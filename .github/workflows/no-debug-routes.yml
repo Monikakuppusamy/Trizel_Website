@@ -1,0 +1,69 @@
+name: No Debug Routes
+
+# TRZ-315: a debug or test route must not ship. `apps/web/scripts/check-no-debug-routes.mjs` is the
+# detector; this workflow is where it is wired into CI.
+#
+# It is built like `evidence-counts.yml`: NO `uses:`, NO branch filter on `pull_request` (every pull
+# request, whatever its base, `domestic/*` included), and NO `paths` filter (a filtered job that does
+# not run is a required check that never arrives). The checker uses Node built-ins only, and Node is
+# on every `ubuntu-latest` runner, so there is no install step and no action to allow-list.
+#
+# State measured on 3 Nov 2026 (read-only `gh api`; details in `docs/infra/01-devops.md` section 3):
+# the repository allows GitHub-owned actions and four named publishers, so an action would not be
+# blocked at startup here; `workflow.yml` is `disabled_manually` and `deploy.yml` is dispatch-only
+# behind a guard job that stops it. The same check also sits in those two files, but neither gates
+# anything today. This workflow is built the same way as `evidence-counts.yml`, which runs on every
+# pull request; the first run of this workflow is recorded after it lands. GitHub does not run
+# `pull_request` workflows on a pull request that has merge conflicts, so a conflicted PR gets no run
+# from this workflow until the conflict is resolved.
+#
+# It is NOT a required check. `domestic/phase-1a` has no branch protection and the only ruleset
+# (BP1) is disabled, so a red status here does not block a merge. Making it required is the owner's
+# decision (TRZ-168).
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - develop
+      - qa
+      - 'domestic/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: no-debug-routes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  no-debug-routes:
+    name: 🚫 No debug or test routes
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git, as in `evidence-counts.yml`: refs/pull/<n>/HEAD, because the /merge ref is not
+      # reliably written for this repository.
+      - name: Check out the commit under test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ -n "${PR_NUMBER:-}" ]; then ref="refs/pull/${PR_NUMBER}/head"; else ref="${GITHUB_REF}"; fi
+          git init -q .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch -q --depth 1 origin "$ref"
+          git checkout -q FETCH_HEAD
+          echo "checked out $(git rev-parse --short HEAD) from $ref"
+
+      # A clean run means nothing until the checker is proven able to fire: the self-test rejects
+      # every known way of spelling a debug or test route, accepts the legitimate routes that
+      # look similar, and finds a route planted in a scratch tree. It is the same step as the
+      # real check so a broken checker can never print a pass over a clean tree.
+      - name: Self-test the checker, then check the app tree
+        run: |
+          set -euo pipefail
+          node apps/web/scripts/check-no-debug-routes.mjs --self-test
+          node apps/web/scripts/check-no-debug-routes.mjs

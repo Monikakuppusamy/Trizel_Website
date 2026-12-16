@@ -1,0 +1,20 @@
+{
+  "subject": "Subscription Request Received - {{productName}}",
+  "previewText": "Your request for {{planName}} plan has been received",
+  "heading": "Subscription Request Submitted",
+  "hello": "Hi {{name}},",
+  "helloGeneric": "Hello,",
+  "requestReceived": "We've received your subscription request for {{accountName}}. Our team will review your request and get back to you shortly.",
+  "subscriptionDetails": "Request Details",
+  "plan": "Plan",
+  "price": "Price", 
+  "billing": "Billing Cycle",
+  "monthly": "Monthly",
+  "annual": "Annual",
+  "submittedOn": "Submitted On",
+  "whatHappensNext": "What happens next?",
+  "reviewProcess": "Our billing team will review your subscription request within 24-48 hours. You'll receive an email notification once your request has been processed.",
+  "questionsContact": "If you have any questions or need to make changes to your request, please contact our support team.",
+  "regards": "Best regards,",
+  "team": "The {{productName}} Team"
+}

@@ -1,0 +1,117 @@
+name: Sync UAT Feedback to Notion
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  sync-to-notion:
+    name: Create Notion Task
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.labels.*.name, 'uat-feedback')
+    steps:
+      - name: Create Notion Task
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+        with:
+          script: |
+            const labels = context.payload.issue.labels.map(l => l.name);
+            let issueTitle = context.payload.issue.title;
+            const issueUrl = context.payload.issue.html_url;
+            const issueNumber = context.payload.issue.number;
+
+            // Module + severity prefix (v2)
+            const moduleLabels = {
+              'rate-cards': 'Rate Cards',
+              'shipments': 'Shipments',
+              'purchase-orders': 'Purchase Orders',
+              'invoice-validation': 'Invoice Validation',
+              'charge-templates': 'Charge Templates',
+              'lsp-management': 'LSP Management',
+              'onboarding': 'Onboarding',
+              'other': 'Other'
+            };
+            const moduleLabel = labels.find(l => l.startsWith('module:'));
+            const modulePrefix = moduleLabel
+              ? `[${moduleLabels[moduleLabel.slice(7)] || moduleLabel.slice(7)}]`
+              : '';
+            const severityLabel = labels.find(l => l.startsWith('severity:'));
+            const severityPrefix = severityLabel ? `[SEV:${severityLabel.slice(9)}]` : '';
+            issueTitle = `${modulePrefix}${severityPrefix} ${issueTitle}`.trim();
+
+            // Determine Source from labels
+            let source = 'Unknown';
+            if (labels.includes('lovisa')) {
+              source = 'Lovisa UAT';
+            } else if (labels.includes('nagi')) {
+              source = 'Nagi';
+            }
+
+            // Determine Type from labels
+            let type = 'Bug';
+            if (labels.includes('bug')) {
+              type = 'Bug';
+            } else if (labels.includes('enhancement')) {
+              type = 'Enhancement';
+            } else if (labels.includes('question')) {
+              type = 'Question';
+            }
+
+            // Determine Priority from labels
+            let priority = 'Medium';
+            if (labels.includes('priority:p0') || labels.includes('priority:p1')) {
+              priority = 'High';
+            } else if (labels.includes('priority:p2')) {
+              priority = 'Medium';
+            } else if (labels.includes('priority:p3')) {
+              priority = 'Low';
+            }
+
+            const body = {
+              parent: { database_id: '2be9a113-20b6-815d-96dc-000b6d245ae4' },
+              properties: {
+                'Task name': {
+                  title: [{ text: { content: issueTitle } }]
+                },
+                'Source': {
+                  select: { name: source }
+                },
+                'Portal': {
+                  select: { name: 'Customer' }
+                },
+                'Type': {
+                  select: { name: type }
+                },
+                'Priority': {
+                  select: { name: priority }
+                },
+                'Status': {
+                  status: { name: 'Not Started' }
+                },
+                'Assign': {
+                  people: [{ id: '300d872b-594c-8155-81b6-0002b610ed50' }]
+                },
+                'GitHub Issue': {
+                  url: issueUrl
+                }
+              }
+            };
+
+            const response = await fetch('https://api.notion.com/v1/pages', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${process.env.NOTION_API_KEY}`,
+                'Notion-Version': '2022-06-28',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(body)
+            });
+
+            if (!response.ok) {
+              const errorBody = await response.text();
+              core.setFailed(`Notion API error ${response.status}: ${errorBody}`);
+              return;
+            }
+
+            console.log(`Created Notion task for issue #${issueNumber}`);

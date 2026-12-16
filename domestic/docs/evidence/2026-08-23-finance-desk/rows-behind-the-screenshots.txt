@@ -1,0 +1,172 @@
+Rows behind the screenshots · the finance desk · 23 August 2026
+==============================================================================
+Database   : trizel_cleanroom_174752 — clean-room, built from empty in the run whose verdict was
+             "CLEAN-ROOM VERDICT: PASS · 1184 pgTAP across 28 suites · 489 vitest ·
+             applied=562 (platform 493 + domestic 69/69)".
+Account    : broekman-demo (213a02d3-54c6-4c86-8523-ca9e0ebfb041)
+Signed in  : meena / invoice — persona 'finance', platform role lsp_billing_specialist,
+             which holds invoices.create, invoices.process, invoices.view.
+Demo API   : packages/demo-api/server.ts — the finance harness's own port is 8792 (rule 4)
+Harness    : port 5277 (packages/ui-harness/vite.fin.config.ts)
+
+Every screen ran as an authenticated session with RLS in force — never service-role.
+The queries below read the OPERATIONAL tables, not the screen's own endpoints, so a
+reader can check the screen against the source rather than against itself.
+
+==============================================================================
+01-invoices.png · the invoice list
+==============================================================================
+    invoice_number    |  status   |     kind     | gst_type  | lr_count | taxable_paise | total_tax_paise | grand_total_paise 
+----------------------+-----------+--------------+-----------+----------+---------------+-----------------+-------------------
+ BLIS/INV/26-27/00001 | issued    | individual   | igst      |        1 |        757400 |          136332 |            908732
+                      | draft     | individual   | igst      |        1 |        140000 |           25200 |            165200
+                      | cancelled | individual   | igst      |        1 |         86000 |           15480 |            101480
+ BLIS/INV/26-27/09003 | issued    | individual   | igst      |        1 |        100000 |           18000 |            122000
+ BLIS/INV/26-27/09008 | issued    | individual   | igst      |        1 |        150000 |           27000 |            177000
+ BLIS/INV/26-27/09009 | issued    | individual   | cgst_sgst |        1 |         86000 |           15480 |            104480
+ BLIS/INV/26-27/09002 | issued    | consolidated | cgst_sgst |        3 |        525000 |           94500 |            634500
+ BLIS/INV/26-27/09007 | issued    | individual   | igst      |        1 |        115000 |           20700 |            139700
+ BLIS/INV/26-27/09010 | issued    | individual   | igst      |        0 |        125000 |           22500 |            147500
+ BLIS/INV/26-27/09001 | issued    | consolidated | igst      |        5 |        875000 |          157500 |           1057500
+ BLIS/INV/26-27/09006 | issued    | individual   | igst      |        1 |        130000 |           23400 |            157400
+ BLIS/INV/26-27/09004 | issued    | individual   | igst      |        1 |        100000 |           18000 |            122000
+ BLIS/INV/26-27/09005 | issued    | individual   | igst      |        1 |        100000 |           18000 |            122000
+(13 rows)
+
+
+==============================================================================
+02-invoice-detail-and-warnings.png · BLIS/INV/26-27/00001, and its four warnings
+==============================================================================
+The charge lines the print model renders. The MATHADI line is a disbursement:
+billed, and NOT taxed as a supply — note gst is zero on that line only.
+ line_no | charge_code | sac_code | taxable_paise | is_disbursement | gst_rate_pct | igst_paise | line_total_paise 
+---------+-------------+----------+---------------+-----------------+--------------+------------+------------------
+       1 | FREIGHT     | 996531   |        662400 | f               |        18.00 |     119232 |           781632
+       2 | PICKUP      | 996532   |         60000 | f               |        18.00 |      10800 |            70800
+       3 | HANDLING    | 996763   |         35000 | f               |        18.00 |       6300 |            41300
+       4 | MATHADI     |          |         15000 | t               |         0.00 |          0 |            15000
+(4 rows)
+
+Warning 2 on that screen is an OPEN DECISION, not a rendering nicety: docs/01 §13.1
+routes the place of supply to the destination state, while IGST Act s.12(8)(a) sends it
+to the registered recipient's own state. The seeded data disagrees with itself here —
+the recipient is registered in Tamil Nadu and the invoice bills IGST to Telangana:
+    invoice_number    | origin_state | destination_state | place_of_supply | gst_type 
+----------------------+--------------+-------------------+-----------------+----------
+ BLIS/INV/26-27/00001 | Tamil Nadu   | Telangana         | Telangana       | igst
+(1 row)
+
+
+==============================================================================
+03-ar-register.png · the tracker, AFTER a receipt was recorded THROUGH the screen
+==============================================================================
+The screen's summary read: outstanding ₹32,045.20 across 8 invoices.
+ invoices_owing | outstanding_paise 
+----------------+-------------------
+              8 |           3204520
+(1 row)
+
+
+THE CENTRAL CLAIM OF ADR-015 §4, on one row.
+A receipt of ₹1,220.00 was typed into the AR register at 18:0x and submitted.
+The invoice then read PAID on screen. NOTHING SET THAT. The recorded ACT is still
+'pending' — the operator never submitted or couriered it — and PAID is COMPUTED:
+    invoice_number    | stored_act | paid_paise | credited_paise | grand_total_paise | computed_status 
+----------------------+------------+------------+----------------+-------------------+-----------------
+ BLIS/INV/26-27/09005 | pending    |     122000 |              0 |            122000 | PAID
+(1 row)
+
+and provision_entries has no status column at all — only the acts:
+   id, account_id, customer_invoice_id, billing_customer_id, submission_state, submission_date, submission_reference, courier_date, courier_vendor, courier_reference, credit_days, due_date, notes, created_by, created_at, last_modified
+
+
+The receipt itself, written by the screen (reference typed into the form):
+    invoice_number    | direction | amount_paise | method |     reference      | receipt_date 
+----------------------+-----------+--------------+--------+--------------------+--------------
+ BLIS/INV/26-27/09005 | receipt   |       122000 | rtgs   | UTR/SST/2026/99001 | 2026-08-23
+(1 row)
+
+
+==============================================================================
+04/05-credit-note-*.png · the creditable amounts the form is bounded by
+==============================================================================
+The form showed 'still creditable ₹9,087.32' and four line inputs. Those numbers are
+the server's, from invoiced minus already credited, so the form is bounded by the SAME
+figures FN008 (cumulative) and FN009 (per line) enforce, not by a client-side guess.
+    invoice_number    | grand_total_paise | credited_paise | creditable_paise 
+----------------------+-------------------+----------------+------------------
+ BLIS/INV/26-27/00001 |            908732 |              0 |           908732
+(1 row)
+
+The one credit note already on the account, and what issuing it did — ADR-015 §2/§3:
+  credit_note_number  | scope |     reason_code      | status | grand_total_paise |       against        
+----------------------+-------+----------------------+--------+-------------------+----------------------
+ BLIS/CRN/26-27/09001 | full  | service_not_rendered | issued |            147500 | BLIS/INV/26-27/09010
+(1 row)
+
+It was scope='full', so it RELEASED that invoice's LR links rather than deleting them
+(the six-year record still says which shipment it billed) and WITHDREW the stored copy
+(the bytes are kept; what changed is that the customer can no longer download it):
+    invoice_number    | lr_links_total | still_live | released 
+----------------------+----------------+------------+----------
+ BLIS/INV/26-27/09010 |              1 |          0 |        1
+(1 row)
+
+
+==============================================================================
+06-customer-principal-refused.png · the gap this session closed
+==============================================================================
+Signed in to the finance desk as `nilgiri` — the DEMO-C7 portal login, persona 'customer' —
+the screen shows: "Your role (customer) cannot open the invoice desk. This was decided by
+the server, not the app." and zero rows.
+
+Before this session it showed an EMPTY INVOICE LIST and a 200. Measured on the running API:
+
+    /fin/provision     -> 403        /rpt/reports    -> 403
+    /fin/credit-notes  -> 403        /fin/invoices   -> 200 {"invoices":[]}
+
+TRZ-FIN2 made this decision for the AR register and wrote down why; the gate went into
+routes/fin2.ts only, because that was the file that lane owned. routes/fin.ts is the same
+surface and was never given it. Nothing leaked — RLS held throughout, and a customer's own
+account carries no LR to bill — but "no rows on your side of a tenant boundary" reads exactly
+like "you have no invoices", which is the argument fin2.ts and rpt.ts each already rejected.
+
+The reason it was reachable at all is that `customer` genuinely holds invoices.create:
+          role          |               invoice_permissions                
+------------------------+--------------------------------------------------
+ customer               | invoices.approve, invoices.create, invoices.view
+ lsp_billing_specialist | invoices.create, invoices.process, invoices.view
+ partner                | invoices.view
+ vendor                 | invoices.view
+(4 rows)
+
+nerv/SESSIONS.md rule 16: check a permission's grant list, never its name.
+
+==============================================================================
+07-portal-customer-account-view.png · the SAME money, from the customer's side
+==============================================================================
+Signed in to the portal as nilgiri (DEMO-C7). Database trizel_cleanroom_181341 — the second
+clean-room run, so the figures differ from screens 01-06 above, which is the point:
+these are that customer's own rows, not the carrier's.
+
+The customer sees 5 invoices, 1 credit note, 1 PO. Screen read: 3,597.88 open.
+ invoices | invoiced_paise | paid_paise | credited_paise | outstanding_paise 
+----------+----------------+------------+----------------+-------------------
+        5 |         726080 |     218792 |         147500 |            359788
+(1 row)
+
+BLIS/INV/26-27/09009 shows a PART payment — 417.92 of 1,044.80. ADR-015 §4 rejected the
+client's single payment_date for exactly this: partial payment is rows, not a column.
+BLIS/INV/26-27/09010 reads 'Settled' at 0.00 paid, because it was CREDITED in full.
+
+ADR-015 §5's confidentiality claim, checked against the payload rather than the screen.
+Every key in GET /portal/finance, scanned for cost / buy / vendor / margin / profit:
+  keys in the customer's finance payload: 60
+  buy-side / margin keys present:         NONE
+  money keys: authorised_paise, cgst_paise, consumed_paise, credit_total_paise,
+              credited_paise, disbursement_paise, igst_paise, invoice_total_paise,
+              invoiced_paise, outstanding_paise, paid_paise, remaining_paise,
+              sgst_paise, tax_total_paise, taxable_paise
+Every one is sell-side. They are not filtered out at the handler — those columns do not
+exist in portal_invoices, portal_credit_notes or portal_spend_authorisations, which is why
+pgTAP ST-01c fails on the day a _paise column is added to the wrong portal relation.

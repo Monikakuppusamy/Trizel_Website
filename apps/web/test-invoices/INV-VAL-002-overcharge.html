@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invoice INV-VAL-002</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 30px 40px; color: #333; font-size: 12px; }
+  .header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+  .company { text-align: right; font-size: 11px; font-weight: bold; }
+  .company .name { font-size: 16px; }
+  .title-row { display: flex; justify-content: space-between; align-items: flex-start; border: 1px solid #999; padding: 10px; margin-bottom: 10px; }
+  .title-row h1 { font-size: 22px; margin: 0; }
+  .inv-details { text-align: right; }
+  .inv-details table { margin-left: auto; }
+  .inv-details td { padding: 2px 8px; font-size: 12px; }
+  .inv-details .label { font-weight: bold; text-align: right; }
+  .inv-details .value { text-align: left; font-weight: bold; }
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; font-size: 11px; }
+  .party-box { border: 1px solid #ccc; padding: 8px; }
+  .party-box .label { font-size: 10px; color: #666; font-weight: bold; margin-bottom: 4px; }
+  .shipment { border: 1px solid #999; margin-bottom: 10px; }
+  .shipment-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; border-bottom: 1px solid #ccc; }
+  .shipment-row:last-child { border-bottom: none; }
+  .shipment-cell { padding: 6px 8px; border-right: 1px solid #ccc; }
+  .shipment-cell:last-child { border-right: none; }
+  .shipment-cell .label { font-size: 9px; color: #666; font-weight: bold; }
+  .shipment-cell .value { font-size: 12px; font-weight: bold; }
+  .goods { border: 1px solid #ccc; padding: 8px; margin-bottom: 5px; font-size: 11px; }
+  .goods .label { font-size: 9px; color: #666; font-weight: bold; }
+  .remarks { font-size: 10px; color: #555; margin-bottom: 10px; padding: 5px 8px; border: 1px solid #ccc; }
+  .remarks .label { font-size: 9px; color: #666; font-weight: bold; margin-bottom: 2px; }
+  table.charges { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  table.charges th { border-top: 2px solid #333; border-bottom: 1px solid #333; padding: 6px 8px; text-align: left; font-size: 10px; text-transform: uppercase; }
+  table.charges td { padding: 5px 8px; border-bottom: 1px solid #ddd; font-size: 12px; }
+  .text-right { text-align: right; }
+  .fx-row { border-top: 2px solid #333; }
+  .fx-row td { padding: 6px 8px; font-size: 11px; }
+  .tax-summary { margin-top: 15px; border: 1px solid #999; padding: 10px; }
+  .tax-summary table { width: 100%; border-collapse: collapse; }
+  .tax-summary th { text-align: left; font-size: 10px; border-bottom: 1px solid #999; padding: 4px; }
+  .tax-summary td { padding: 4px 8px; font-size: 12px; }
+  .total-row { font-size: 16px; font-weight: bold; border-top: 2px solid #333; }
+  .total-row td { padding: 10px 8px; }
+  .footer { margin-top: 20px; display: flex; justify-content: space-between; font-size: 10px; }
+  .footer .bank { line-height: 1.6; }
+  .footer .terms { font-weight: bold; font-size: 13px; border: 2px solid #333; padding: 8px; }
+  .page-num { text-align: right; font-size: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjAiIHk9IjMwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWEzYTVjIj5TRUtPPC90ZXh0Pjx0ZXh0IHg9IjgwIiB5PSIyNCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2Ij5MT0dJU1RJQ1M8L3RleHQ+PC9zdmc+" alt="Seko Logistics">
+  </div>
+  <div class="company">
+    <div class="name">SEKO LOGISTICS AUSTRALIA PTY LTD</div>
+    Level 5, 123 International Drive<br>
+    SYDNEY NSW 2000<br>
+    AUSTRALIA<br>
+    TEL: 02 8888 7777<br>
+    ABN: 45 123 456 789
+  </div>
+</div>
+
+<div class="title-row">
+  <div>
+    <h1>TAX INVOICE</h1>
+    <div style="margin-top:8px;">
+      <div class="label" style="font-size:10px;color:#666;">INVOICE TO</div>
+      <div>1000001234</div>
+      <div><strong>LOVISA CORP</strong></div>
+      <div>Level 1, 49 King Street</div>
+      <div>MELBOURNE VIC 3000</div>
+      <div>AUSTRALIA</div>
+      <div>ABN: 67 890 123 456</div>
+    </div>
+  </div>
+  <div class="inv-details">
+    <table>
+      <tr><td class="label">INVOICE NUMBER</td><td class="value">INV-VAL-002</td></tr>
+      <tr><td class="label">INVOICE DATE</td><td class="value">15-Jun-25</td></tr>
+      <tr><td class="label">SEKO REF</td><td class="value">OD-SEK-2025-0002</td></tr>
+    </table>
+    <div style="margin-top: 12px; font-size: 11px;">
+      <div><span style="font-size:9px;color:#666;">SHIPPER NAME</span><br><strong>SHANGHAI FASHION EXPORTS LTD</strong><br>200 PUDONG ROAD, SHANGHAI 200120<br>CHINA</div>
+      <div style="margin-top:6px;"><span style="font-size:9px;color:#666;">SHIPPER REF</span><br>PO-2025-SH-4402</div>
+      <div style="margin-top:6px;"><span style="font-size:9px;color:#666;">CONSIGNEE NAME</span><br>LOVISA CORP<br>Level 1, 49 King Street<br>MELBOURNE VIC 3000<br>AUSTRALIA</div>
+    </div>
+  </div>
+</div>
+
+<div class="shipment">
+  <div class="shipment-row">
+    <div class="shipment-cell"><div class="label">HAWB / HBL</div><div class="value">SEK250060102</div></div>
+    <div class="shipment-cell"><div class="label">MAWB / MBL</div><div class="value">COSU2506002</div></div>
+    <div class="shipment-cell"><div class="label">DEPARTURE DATE</div><div class="value">01-Jun-2025</div></div>
+    <div class="shipment-cell"><div class="label">ARRIVAL DATE</div><div class="value">22-Jun-2025</div></div>
+  </div>
+  <div class="shipment-row">
+    <div class="shipment-cell"><div class="label">CARRIER / VESSEL</div><div class="value">EVER GIVEN</div></div>
+    <div class="shipment-cell"><div class="label">FLIGHT / VOYAGE</div><div class="value">112W</div></div>
+    <div class="shipment-cell"><div class="label">ORIGIN AIRPORT / PORT</div><div class="value">SHANGHAI</div></div>
+    <div class="shipment-cell"><div class="label">DESTINATION AIRPORT / PORT</div><div class="value">MELBOURNE</div></div>
+  </div>
+  <div class="shipment-row">
+    <div class="shipment-cell"><div class="label">PIECES</div><div class="value">1,800</div></div>
+    <div class="shipment-cell"><div class="label">ACTUAL WEIGHT</div><div class="value">14,500.000 KG</div></div>
+    <div class="shipment-cell"><div class="label">CHARGEABLE WEIGHT</div><div class="value">54,000.000 KG</div></div>
+    <div class="shipment-cell"><div class="label">VOLUME</div><div class="value">54.000 CBM</div></div>
+  </div>
+</div>
+
+<div class="goods">
+  <div class="label">DESCRIPTION OF GOODS</div>
+  FASHION JEWELLERY AND ACCESSORIES
+  <div style="margin-top:3px;">Purchase Orders: PO-2025-SH-4402</div>
+</div>
+
+<div class="remarks">
+  <div class="label">INVOICE REMARKS</div>
+  Containers: TGHU7654321
+</div>
+
+<table class="charges">
+  <thead>
+    <tr>
+      <th>DESCRIPTION OF CHARGES</th>
+      <th>CURRENCY</th>
+      <th class="text-right">CHARGE AMOUNT</th>
+      <th class="text-right">INVOICE AMOUNT</th>
+      <th class="text-right">TAX RATE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2001 - Basic Ocean Freight</td>
+      <td>USD</td>
+      <td class="text-right">1,400.00</td>
+      <td class="text-right">2,170.00</td>
+      <td class="text-right">0.00%</td>
+    </tr>
+    <tr>
+      <td>3001 - Terminal Handling Charge</td>
+      <td>AUD</td>
+      <td class="text-right">370.00</td>
+      <td class="text-right">370.00</td>
+      <td class="text-right">10.00%</td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="charges" style="margin-top: 0;">
+  <tr class="fx-row">
+    <td style="width:30%"><strong>EXCHANGE RATE</strong></td>
+    <td><strong>CURRENCY</strong></td>
+    <td class="text-right"><strong>INVOICE AMOUNT</strong></td>
+    <td></td><td></td>
+  </tr>
+  <tr>
+    <td>1,400.00 USD x 1.55000000</td>
+    <td>AUD</td>
+    <td class="text-right">2,170.00</td>
+    <td></td><td></td>
+  </tr>
+</table>
+
+<div class="tax-summary">
+  <table>
+    <tr><th>TAX SUMMARY</th><th>DESCRIPTION</th><th class="text-right">TAXABLE AMOUNT</th><th class="text-right">GST VALUE</th></tr>
+    <tr><td>20</td><td>GST SALES 10%</td><td class="text-right">370.00</td><td class="text-right">37.00</td></tr>
+    <tr><td>00</td><td>GST FREE AMOUNT</td><td class="text-right">2,170.00</td><td class="text-right">0.00</td></tr>
+    <tr><td></td><td></td><td class="text-right">Total before GST</td><td class="text-right"><strong>2,540.00</strong></td></tr>
+  </table>
+</div>
+
+<table class="charges" style="margin-top: 15px;">
+  <tr class="total-row">
+    <td colspan="3">TOTAL IN OUR FAVOUR</td>
+    <td class="text-right">2,577.00</td>
+    <td class="text-right">AUD</td>
+  </tr>
+</table>
+
+<div class="footer">
+  <div class="terms">PAYMENT TERMS: Payment due<br>within 30 DAYS FROM INVOICE DATE</div>
+  <div class="bank">
+    AUD INVOICES: ANZ BANK<br>BSB: 013-000 &nbsp; ACCOUNT: 987654321<br>
+    USD INVOICES: ANZ BANK<br>BSB: 013-000 &nbsp; ACCOUNT: 987654322<br>
+    SWIFT CODE: ANZBAU3MXXX
+  </div>
+</div>
+
+<div class="page-num">PAGE 1 OF 1</div>
+
+</body>
+</html>

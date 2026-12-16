@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "trizel:schemas/nic-einvoice-v1.1",
+  "title": "NIC e-Invoice v1.1 IRN-ready payload",
+  "description": "Shape of the payload produced by invoiceService.printModel()'s irn_payload block (docs/01 §13.3, ASM-08). This is the subset of the NIC e-invoice v1.1 schema this codebase actually populates, not a mirror of the full GSTN spec.",
+  "type": "object",
+  "required": ["Version", "TranDtls", "DocDtls", "SellerDtls", "BuyerDtls", "ItemList", "ValDtls"],
+  "properties": {
+    "Version": { "type": "string", "const": "1.1" },
+    "TranDtls": {
+      "type": "object",
+      "required": ["TaxSch", "SupTyp", "RegRev", "IgstOnIntra"],
+      "properties": {
+        "TaxSch": { "type": "string" },
+        "SupTyp": { "type": "string" },
+        "RegRev": { "type": "string", "enum": ["Y", "N"] },
+        "IgstOnIntra": { "type": "string", "enum": ["Y", "N"] }
+      }
+    },
+    "DocDtls": {
+      "type": "object",
+      "required": ["Typ", "No", "Dt"],
+      "properties": {
+        "Typ": { "type": "string" },
+        "No": { "type": "string" },
+        "Dt": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" }
+      }
+    },
+    "SellerDtls": {
+      "type": "object",
+      "required": ["Gstin", "LglNm", "Addr1", "Loc", "Pin", "Stcd"],
+      "properties": {
+        "Gstin": { "type": "string" },
+        "LglNm": { "type": "string" },
+        "Addr1": { "type": "string" },
+        "Loc": { "type": "string" },
+        "Pin": { "type": "integer" },
+        "Stcd": { "type": "string" }
+      }
+    },
+    "BuyerDtls": {
+      "type": "object",
+      "required": ["Gstin", "LglNm", "Pos", "Addr1", "Loc", "Pin", "Stcd"],
+      "properties": {
+        "Gstin": { "type": "string" },
+        "LglNm": { "type": "string" },
+        "Pos": { "type": "string" },
+        "Addr1": { "type": "string" },
+        "Loc": { "type": "string" },
+        "Pin": { "type": "integer" },
+        "Stcd": { "type": "string" }
+      }
+    },
+    "ItemList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["SlNo", "PrdDesc", "IsServc", "HsnCd", "Qty", "Unit", "UnitPrice", "TotAmt", "AssAmt", "GstRt", "TotItemVal"],
+        "properties": {
+          "SlNo": { "type": "string" },
+          "PrdDesc": { "type": "string" },
+          "IsServc": { "type": "string", "enum": ["Y", "N"] },
+          "HsnCd": { "type": "string" },
+          "Qty": { "type": "number" },
+          "Unit": { "type": "string", "enum": ["KGS", "OTH"] },
+          "UnitPrice": { "type": "number" },
+          "TotAmt": { "type": "number" },
+          "AssAmt": { "type": "number" },
+          "GstRt": { "type": "number" },
+          "TotItemVal": { "type": "number" }
+        }
+      }
+    },
+    "ValDtls": {
+      "type": "object",
+      "required": ["AssVal", "CgstVal", "SgstVal", "IgstVal", "TotInvVal"],
+      "properties": {
+        "AssVal": { "type": "number" },
+        "CgstVal": { "type": "number" },
+        "SgstVal": { "type": "number" },
+        "IgstVal": { "type": "number" },
+        "OthChrg": { "type": "number" },
+        "TotInvVal": { "type": "number" },
+        "RndOffAmt": { "type": "number", "minimum": -99.99, "maximum": 99.99 }
+      }
+    },
+    "EwbDtls": {
+      "type": "object",
+      "description": "Deliberate divergence from the literal NIC spec (which ties one Ewbno to one invoice): a consolidated invoice here can span shipments with distinct E-Way Bills, so EwbNo is plural. See ASM-12 in invoiceService.ts.",
+      "required": ["EwbNo"],
+      "properties": {
+        "EwbNo": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

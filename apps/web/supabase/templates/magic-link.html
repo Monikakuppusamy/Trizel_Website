@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="ltr" lang="en">
+<head>
+  <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+  <meta name="x-apple-disable-message-reformatting"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign in to Trizel</title>
+</head>
+<body style="background-color:#f4f4f4;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#333333;">
+  <!-- Preview text -->
+  <div style="display:none;overflow:hidden;line-height:1px;opacity:0;max-height:0;max-width:0">
+    Your secure sign-in link for Trizel
+  </div>
+
+  <!-- Main container -->
+  <table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:0;padding:0;background-color:#f4f4f4;">
+    <tbody>
+      <tr>
+        <td align="center" style="padding:40px 20px;">
+          <!-- Email wrapper -->
+          <table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+            <tbody>
+              <!-- Header with logo -->
+              <tr>
+                <td style="background-color:#1e3a8a;padding:30px;text-align:center;">
+                  <img src="{{ .SiteURL }}/images/trizel-logo-lite.svg" alt="Trizel" width="140" height="40" style="display:block;margin:0 auto;"/>
+                </td>
+              </tr>
+
+              <!-- Content -->
+              <tr>
+                <td style="padding:40px 40px 30px 40px;">
+                  <h1 style="margin:0 0 20px 0;font-size:24px;font-weight:600;color:#1e3a8a;text-align:center;">
+                    Sign In to Trizel
+                  </h1>
+
+                  <p style="margin:0 0 24px 0;font-size:16px;line-height:26px;color:#333333;">
+                    Click the button below to securely sign in to your Trizel account. This link is valid for a limited time.
+                  </p>
+
+                  <!-- CTA Button -->
+                  <table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:30px 0;">
+                    <tbody>
+                      <tr>
+                        <td align="center">
+                          <a href="{{ .SiteURL }}/auth/verify-email?token_hash={{ .TokenHash }}&type=magiclink&next={{ .RedirectTo }}"
+                             style="display:inline-block;background-color:#2563eb;color:#ffffff;font-size:16px;font-weight:600;padding:14px 32px;border-radius:6px;text-decoration:none;text-align:center;">
+                            Sign In to Trizel
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <p style="margin:24px 0 0 0;font-size:14px;line-height:22px;color:#6b7280;">
+                    If you didn't request this sign-in link, you can safely ignore this email.
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Footer -->
+              <tr>
+                <td style="background-color:#f9fafb;padding:24px 40px;border-top:1px solid #e5e7eb;">
+                  <p style="margin:0;font-size:12px;line-height:18px;color:#6b7280;text-align:center;">
+                    &copy; 2025 Trizel. All rights reserved.
+                  </p>
+                  <p style="margin:8px 0 0 0;font-size:12px;line-height:18px;color:#9ca3af;text-align:center;">
+                    Streamlining freight logistics with intelligent solutions.
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

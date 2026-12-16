@@ -1,0 +1,968 @@
+{
+  "version": 1,
+  "rules": [
+    "hex",
+    "color-fn",
+    "raw-palette",
+    "gradient",
+    "backdrop",
+    "font-family",
+    "named-color"
+  ],
+  "note": "Violations recorded on creation. A count may only fall. This file is deleted on Thu 17 Dec 2026, after which the check is strict everywhere (CR-99).",
+  "files": {
+    "apps/web/app/(marketing)/_components/dashboard-carousel.tsx": {
+      "raw-palette": 6,
+      "gradient": 1
+    },
+    "apps/web/app/(marketing)/_components/site-navigation-item.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/(marketing)/_components/site-page-header.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/(marketing)/blog/_components/draft-post-badge.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/(marketing)/blog/_components/post-header.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/(marketing)/changelog/_components/changelog-entry.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/(marketing)/changelog/_components/changelog-header.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/(marketing)/contact/_lib/email-templates/contact-acknowledgment-email.tsx": {
+      "hex": 50,
+      "font-family": 1
+    },
+    "apps/web/app/(marketing)/contact/_lib/email-templates/contact-form-email.tsx": {
+      "hex": 48,
+      "font-family": 1
+    },
+    "apps/web/app/(marketing)/docs/_components/docs-card.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/(marketing)/docs/_components/floating-docs-navigation.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/(marketing)/page-option1.tsx": {
+      "raw-palette": 80,
+      "gradient": 1
+    },
+    "apps/web/app/(marketing)/page-option2.tsx": {
+      "raw-palette": 96,
+      "gradient": 14,
+      "backdrop": 4
+    },
+    "apps/web/app/(marketing)/page-option3.tsx": {
+      "color-fn": 4,
+      "raw-palette": 93,
+      "gradient": 15,
+      "named-color": 10
+    },
+    "apps/web/app/(marketing)/page.tsx": {
+      "raw-palette": 127,
+      "gradient": 14
+    },
+    "apps/web/app/(marketing)/pricing/_components/pricing-card.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/(marketing)/pricing/_components/pricing-comparison.tsx": {
+      "raw-palette": 5
+    },
+    "apps/web/app/admin/account-applications/[type]/[id]/_components/application-action-dropdown.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/admin/account-applications/[type]/[id]/_components/application-detail-view.tsx": {
+      "raw-palette": 16
+    },
+    "apps/web/app/admin/account-applications/_components/account-applications-list.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/admin/accounts/[id]/billing/_components/account-billing-manager.tsx": {
+      "raw-palette": 5
+    },
+    "apps/web/app/admin/accounts/[id]/usage/page.tsx": {
+      "raw-palette": 39
+    },
+    "apps/web/app/admin/accounts/create/_components/create-business-account-form.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/applications/_components/lsp-applications-list.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/admin/applications/_components/shipper-applications-list.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/admin/applications/shipper/_components/application-actions-admin.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/admin/applications/shipper/_components/application-documents-admin.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/admin/carriers/_components/import-carriers-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/carriers/_components/pending-carriers-review.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/admin/charge-codes/_components/import-charge-codes-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/countries/_components/import-countries-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/locations/_components/import-locations-dialog-enhanced.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/pricing/_components/create-pricing-tier-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/pricing/_components/pricing-tiers-list.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/service-types/_components/import-service-types-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/transport-mode-mappings/_components/transport-mode-mappings-container.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/admin/usage/_components/real-time-usage-monitor.tsx": {
+      "hex": 2
+    },
+    "apps/web/app/admin/usage/_components/usage-overview-client.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/admin/usage/analytics/_components/usage-analytics-dashboard.tsx": {
+      "hex": 17,
+      "raw-palette": 8
+    },
+    "apps/web/app/approve/_components/approval-response-form.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/approve/page.tsx": {
+      "raw-palette": 20
+    },
+    "apps/web/app/approve/rate-card/[id]/page.tsx": {
+      "raw-palette": 16
+    },
+    "apps/web/app/approve/rate-card/_components/rate-card-approval-form.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/approve/rate-card/page.tsx": {
+      "raw-palette": 36
+    },
+    "apps/web/app/claim-business/[token]/page.tsx": {
+      "gradient": 1
+    },
+    "apps/web/app/home/(user)/_components/user-dashboard-client.tsx": {
+      "raw-palette": 138,
+      "gradient": 7
+    },
+    "apps/web/app/home/(user)/upgrade-to-lsp/[applicationId]/page.tsx": {
+      "raw-palette": 18
+    },
+    "apps/web/app/home/(user)/upgrade-to-shipper/[applicationId]/_components/application-documents.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/(user)/upgrade-to-shipper/[applicationId]/_components/application-status.tsx": {
+      "raw-palette": 7
+    },
+    "apps/web/app/home/(user)/upgrade-to-shipper/[applicationId]/page.tsx": {
+      "raw-palette": 12
+    },
+    "apps/web/app/home/(user)/upgrade-to-shipper/_components/upgrade-to-shipper-form.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/(user)/upgrade-to-shipper/confirmation/page.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/_components/analytics-dashboard.tsx": {
+      "raw-palette": 27
+    },
+    "apps/web/app/home/[account]/_components/customer-dashboard-client.tsx": {
+      "gradient": 1
+    },
+    "apps/web/app/home/[account]/_components/freight-dashboard-client.tsx": {
+      "raw-palette": 108,
+      "gradient": 4
+    },
+    "apps/web/app/home/[account]/_components/global-operations-map.tsx": {
+      "hex": 11,
+      "raw-palette": 5
+    },
+    "apps/web/app/home/[account]/_components/logistics-overview.tsx": {
+      "raw-palette": 47
+    },
+    "apps/web/app/home/[account]/_components/lsp-incomplete-profile-banner.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/_components/partner-dashboard-client.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/_components/partner-dashboard-stats.tsx": {
+      "raw-palette": 22
+    },
+    "apps/web/app/home/[account]/_components/pending-tasks-card.tsx": {
+      "raw-palette": 11
+    },
+    "apps/web/app/home/[account]/_components/platform-dashboard.tsx": {
+      "hex": 4,
+      "raw-palette": 39,
+      "gradient": 1
+    },
+    "apps/web/app/home/[account]/_components/team-account-layout-sidebar-modern.tsx": {
+      "raw-palette": 1,
+      "gradient": 2
+    },
+    "apps/web/app/home/[account]/_components/vendor-dashboard-client.tsx": {
+      "raw-palette": 18,
+      "gradient": 1
+    },
+    "apps/web/app/home/[account]/billing/_components/activated-subscription-card.tsx": {
+      "raw-palette": 11
+    },
+    "apps/web/app/home/[account]/billing/_components/approved-subscription-card.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/billing/_components/change-plan-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/billing/_components/usage-dashboard.tsx": {
+      "raw-palette": 19
+    },
+    "apps/web/app/home/[account]/billing/return/page.tsx": {
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/charge-codes/_components/charge-codes-view.tsx": {
+      "raw-palette": 19
+    },
+    "apps/web/app/home/[account]/charge-templates/_components/charge-template-form-dialog.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/charge-templates/_components/deviation-badge.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/charge-templates/_components/inheritance-warning-dialog.tsx": {
+      "raw-palette": 9
+    },
+    "apps/web/app/home/[account]/charge-templates/_components/overlap-warning-dialog.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/charge-templates/_components/publish-template-dialog.tsx": {
+      "raw-palette": 5
+    },
+    "apps/web/app/home/[account]/charge-templates/_components/template-update-impact-dialog.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/[account]/customer-rates/_components/customer-rate-cards-client.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/customers/[id]/_components/customer-details-view.tsx": {
+      "raw-palette": 16
+    },
+    "apps/web/app/home/[account]/customers/[id]/_components/customer-metrics-cards.tsx": {
+      "raw-palette": 6
+    },
+    "apps/web/app/home/[account]/customers/[id]/_components/customer-rate-cards-tab.tsx": {
+      "raw-palette": 20
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/approval-action-bar.tsx": {
+      "raw-palette": 6
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/assignee-selector.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/category-selector.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/container-details-grid.tsx": {
+      "raw-palette": 37,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/corrected-field-badge.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/currency-info-card.tsx": {
+      "raw-palette": 21
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/discrepancy-resolution.tsx": {
+      "raw-palette": 13
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/editable-line-item-row.tsx": {
+      "raw-palette": 14
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/exchange-rate-summary.tsx": {
+      "raw-palette": 32
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/extracted-line-items.tsx": {
+      "raw-palette": 23
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/invoice-audit-trail-client.tsx": {
+      "raw-palette": 9
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/invoice-chain-view.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/invoice-comments-client.tsx": {
+      "raw-palette": 27
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/invoice-detail-view-client.tsx": {
+      "raw-palette": 294,
+      "gradient": 9,
+      "backdrop": 4
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/invoice-line-items.tsx": {
+      "raw-palette": 116
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/invoice-token-usage.tsx": {
+      "raw-palette": 37
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/invoice-validation-results.tsx": {
+      "raw-palette": 131,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/multi-currency-line-items.tsx": {
+      "raw-palette": 27
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/pending-approvals.tsx": {
+      "raw-palette": 18
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/purchase-orders-list.tsx": {
+      "raw-palette": 19,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/resolve-dispute-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/route-timeline-card.tsx": {
+      "raw-palette": 60,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/task-card.tsx": {
+      "raw-palette": 12
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/task-creation-form.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/task-indicator-badge.tsx": {
+      "raw-palette": 28
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/task-override-dialog.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/task-status-badge.tsx": {
+      "raw-palette": 30
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/tax-summary-card.tsx": {
+      "raw-palette": 29
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/unified-line-items-view.tsx": {
+      "raw-palette": 71
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_components/voyage-details-card.tsx": {
+      "raw-palette": 62,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/invoices/[id]/_lib/server/invoice-export.ts": {
+      "hex": 34,
+      "named-color": 1
+    },
+    "apps/web/app/home/[account]/invoices/_components/bulk-operations-toolbar.tsx": {
+      "raw-palette": 5
+    },
+    "apps/web/app/home/[account]/invoices/_components/create-partner-invoice-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/invoices/_components/extraction-preview.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/invoices/_components/invoice-list-with-bulk-selection.tsx": {
+      "raw-palette": 68
+    },
+    "apps/web/app/home/[account]/invoices/_components/invoice-list.tsx": {
+      "raw-palette": 56
+    },
+    "apps/web/app/home/[account]/invoices/_components/invoice-summary-cards.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/invoices/_components/invoice-upload-section.tsx": {
+      "raw-palette": 14
+    },
+    "apps/web/app/home/[account]/invoices/_components/lsp-invoice-dashboard.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/invoices/_components/validation-help-dialog.tsx": {
+      "raw-palette": 17
+    },
+    "apps/web/app/home/[account]/invoices/_lib/server/email.service.ts": {
+      "hex": 3,
+      "named-color": 1
+    },
+    "apps/web/app/home/[account]/my-rate-cards/_components/my-rate-cards-filter-section.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/my-rate-cards/_components/my-rate-cards-stats-cards.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/my-rate-cards/_components/my-rate-cards-table-view.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/partners/[id]/_components/partner-invoices.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/[account]/partners/[id]/_components/partner-metrics.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/partners/rate-cards/_components/partner-excel-upload-wrapper.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/partners/rate-cards/page.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/purchase-orders/_components/po-preview-table.tsx": {
+      "raw-palette": 7
+    },
+    "apps/web/app/home/[account]/purchase-orders/_components/po-stats-cards.tsx": {
+      "raw-palette": 6
+    },
+    "apps/web/app/home/[account]/purchase-orders/_components/po-upload-page.tsx": {
+      "raw-palette": 3,
+      "backdrop": 2
+    },
+    "apps/web/app/home/[account]/purchase-orders/_lib/server/po-template-config.ts": {
+      "named-color": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/[id]/approve/_components/rate-card-approval-form.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/apply-changes-to-assigned-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/assign-customers-with-markup-dialog.tsx": {
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/charge-markup-dialog.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/charges-accordion.tsx": {
+      "raw-palette": 51
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/charges-grid-editor.tsx": {
+      "raw-palette": 60
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/comparison-currency-context.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/dynamic-rates-toggle.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/excel-upload.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/import-sample-rate-cards-button.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/lane-pair-billing-info.tsx": {
+      "raw-palette": 5
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/lane-pairs-accordion.tsx": {
+      "raw-palette": 116
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/lane-pairs-edit-accordion.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/location-search-select.tsx": {
+      "raw-palette": 12
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/merge-vendor-rate-cards.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/pending-approvals-list.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-approval-badge.tsx": {
+      "raw-palette": 6
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-approval-history.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-creation-form.tsx": {
+      "raw-palette": 26,
+      "backdrop": 3
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-exchange-rate-info.tsx": {
+      "raw-palette": 13
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-expiring-update-prompt.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-filter-section.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-list-with-selection.tsx": {
+      "raw-palette": 25,
+      "gradient": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-list-with-tabs.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-list-with-vendor-client.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-list-with-vendor.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-list.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-preview.tsx": {
+      "raw-palette": 39
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-selector.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-source-badge.tsx": {
+      "raw-palette": 24
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-stats-cards.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-summary-section.tsx": {
+      "raw-palette": 24
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-upgrade-button.tsx": {
+      "raw-palette": 16
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-card-upload-outcome.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-comparison-dashboard.tsx": {
+      "hex": 24,
+      "raw-palette": 109,
+      "gradient": 4
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-comparison-results.tsx": {
+      "raw-palette": 28,
+      "gradient": 3
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/rate-comparison-view.tsx": {
+      "hex": 17,
+      "raw-palette": 42,
+      "gradient": 3
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/summed-charges-alert.tsx": {
+      "raw-palette": 39
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/template-match-dialog.tsx": {
+      "raw-palette": 23
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/validation-error-summary.tsx": {
+      "raw-palette": 17
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/validation-warnings-alert.tsx": {
+      "raw-palette": 49
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/vendor-rate-card-upload-async.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/[account]/rate-cards/_components/vendor-rate-card-upload.tsx": {
+      "raw-palette": 7,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/_lib/server/notification-service.ts": {
+      "hex": 23,
+      "named-color": 5
+    },
+    "apps/web/app/home/[account]/rate-cards/_lib/types/rate-card-redesigned.ts": {
+      "named-color": 4
+    },
+    "apps/web/app/home/[account]/rate-cards/approve/_components/rate-card-approval-view.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/rate-cards/page-vendor.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/rate-cards/page.tsx": {
+      "raw-palette": 3
+    },
+    "apps/web/app/home/[account]/settings/dashboard/_components/dashboard-configuration.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/settings/exchange-rates/_components/create-exchange-rate-dialog.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/settings/exchange-rates/_components/edit-exchange-rate-dialog.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/settings/exchange-rates/_components/exchange-rates-container.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/settings/profile/_components/coverage-map.tsx": {
+      "hex": 6
+    },
+    "apps/web/app/home/[account]/settings/profile/_components/shipper-compliance-form.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/settings/profile/_components/world-map-component.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/settings/profile/_components/world-map-geojson.tsx": {
+      "hex": 6,
+      "raw-palette": 16
+    },
+    "apps/web/app/home/[account]/shipments/[shipmentId]/_components/milestone-timeline.tsx": {
+      "raw-palette": 20
+    },
+    "apps/web/app/home/[account]/shipments/[shipmentId]/_components/upload-document-modal.tsx": {
+      "raw-palette": 5
+    },
+    "apps/web/app/home/[account]/shipments/_components/global-search-bar.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/shipments/_components/po-link-status-pill.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/shipments/_components/shipment-kpi-cards.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/shipments/_components/shipment-table.tsx": {
+      "raw-palette": 9
+    },
+    "apps/web/app/home/[account]/shipments/_components/target-delivery-date-upload-page.tsx": {
+      "raw-palette": 7,
+      "backdrop": 2
+    },
+    "apps/web/app/home/[account]/shipments/_components/upload-template-page.tsx": {
+      "raw-palette": 23,
+      "backdrop": 2
+    },
+    "apps/web/app/home/[account]/shipments/container/[containerId]/_components/container-detail.tsx": {
+      "raw-palette": 41
+    },
+    "apps/web/app/home/[account]/shipments/container/[containerId]/page.tsx": {
+      "raw-palette": 2
+    },
+    "apps/web/app/home/[account]/shipments/hierarchy/_components/hierarchy-view.tsx": {
+      "raw-palette": 16
+    },
+    "apps/web/app/home/[account]/shipments/mbl/[mblId]/_components/mbl-detail.tsx": {
+      "raw-palette": 45
+    },
+    "apps/web/app/home/[account]/tasks/_components/dashboard-task-card.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/tasks/_components/task-dashboard-client.tsx": {
+      "raw-palette": 22
+    },
+    "apps/web/app/home/[account]/units-of-measurement/_components/units-of-measurement-view.tsx": {
+      "raw-palette": 27
+    },
+    "apps/web/app/home/[account]/usage/_components/customer-usage-dashboard.tsx": {
+      "hex": 5,
+      "raw-palette": 39
+    },
+    "apps/web/app/home/[account]/validations/_components/validation-results-display.tsx": {
+      "raw-palette": 19,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/validations/_components/validation-summary-cards.tsx": {
+      "raw-palette": 18
+    },
+    "apps/web/app/home/[account]/validations/_components/validation-trends-chart.tsx": {
+      "raw-palette": 2,
+      "backdrop": 1
+    },
+    "apps/web/app/home/[account]/vendor-onboarding/_components/lsp-vendor-alert.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/app/home/[account]/vendor-profile/_components/vendor-lsp-profile-link.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/vendor-profile/_components/vendor-profile-wrapper.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/home/[account]/vendors/_components/vendor-lsp-profile-link.tsx": {
+      "raw-palette": 8
+    },
+    "apps/web/app/home/[account]/vendors/_components/vendors-list-client.tsx": {
+      "raw-palette": 7
+    },
+    "apps/web/app/onboarding/lsp/_components/company-info-step.tsx": {
+      "raw-palette": 6
+    },
+    "apps/web/app/onboarding/lsp/_components/completion-step.tsx": {
+      "raw-palette": 1
+    },
+    "apps/web/app/onboarding/lsp/_components/lsp-onboarding-wizard.tsx": {
+      "raw-palette": 10
+    },
+    "apps/web/app/onboarding/lsp/_components/pricing-step.tsx": {
+      "raw-palette": 17
+    },
+    "apps/web/app/teams/new-lsp/create-lsp-account-client.tsx": {
+      "raw-palette": 40,
+      "gradient": 2
+    },
+    "apps/web/app/teams/new-lsp/page.tsx": {
+      "raw-palette": 4
+    },
+    "apps/web/styles/makerkit.css": {
+      "color-fn": 3,
+      "gradient": 2
+    },
+    "apps/web/styles/markdoc.css": {
+      "raw-palette": 14
+    },
+    "apps/web/styles/modern-theme.css": {
+      "color-fn": 7,
+      "gradient": 7
+    },
+    "apps/web/styles/shadcn-ui.css": {
+      "hex": 5,
+      "color-fn": 22
+    },
+    "packages/billing/gateway/src/components/billing-session-status.tsx": {
+      "raw-palette": 4
+    },
+    "packages/billing/gateway/src/components/current-lifetime-order-card.tsx": {
+      "raw-palette": 4
+    },
+    "packages/billing/gateway/src/components/current-subscription-card.tsx": {
+      "raw-palette": 3
+    },
+    "packages/billing/gateway/src/components/embedded-checkout.tsx": {
+      "backdrop": 1
+    },
+    "packages/billing/gateway/src/components/plan-picker.tsx": {
+      "raw-palette": 1
+    },
+    "packages/billing/gateway/src/components/pricing-table.tsx": {
+      "raw-palette": 1
+    },
+    "packages/billing/stripe/src/components/stripe-embedded-checkout.tsx": {
+      "raw-palette": 1
+    },
+    "packages/email-templates/src/components/body-style.tsx": {
+      "hex": 2
+    },
+    "packages/email-templates/src/components/content.tsx": {
+      "hex": 1
+    },
+    "packages/email-templates/src/components/cta-button.tsx": {
+      "hex": 2
+    },
+    "packages/email-templates/src/components/footer.tsx": {
+      "hex": 4
+    },
+    "packages/email-templates/src/components/header.tsx": {
+      "hex": 1
+    },
+    "packages/email-templates/src/components/heading.tsx": {
+      "hex": 1
+    },
+    "packages/email-templates/src/components/trizel-footer.tsx": {
+      "raw-palette": 4
+    },
+    "packages/email-templates/src/components/wrapper.tsx": {
+      "hex": 3,
+      "color-fn": 1
+    },
+    "packages/email-templates/src/emails/account-delete.email.tsx": {
+      "hex": 17,
+      "color-fn": 1
+    },
+    "packages/email-templates/src/emails/business-invitation-simple.email.tsx": {
+      "hex": 6,
+      "font-family": 1
+    },
+    "packages/email-templates/src/emails/business-invitation.email.tsx": {
+      "hex": 37,
+      "color-fn": 1
+    },
+    "packages/email-templates/src/emails/customer-invite.email.tsx": {
+      "hex": 11,
+      "raw-palette": 1
+    },
+    "packages/email-templates/src/emails/invite.email.tsx": {
+      "hex": 5,
+      "raw-palette": 1
+    },
+    "packages/email-templates/src/emails/invoice-approval.email.tsx": {
+      "hex": 18,
+      "raw-palette": 15
+    },
+    "packages/email-templates/src/emails/invoice-status-update.email.tsx": {
+      "hex": 2,
+      "raw-palette": 24
+    },
+    "packages/email-templates/src/emails/invoice-validation.email.tsx": {
+      "hex": 25,
+      "raw-palette": 1
+    },
+    "packages/email-templates/src/emails/otp.email.tsx": {
+      "hex": 3,
+      "raw-palette": 2
+    },
+    "packages/email-templates/src/emails/partner-invite.email.tsx": {
+      "hex": 10,
+      "raw-palette": 2
+    },
+    "packages/email-templates/src/emails/rate-card-approval.email.tsx": {
+      "hex": 30
+    },
+    "packages/email-templates/src/emails/shipment-email-outcome.email.tsx": {
+      "hex": 10,
+      "raw-palette": 9
+    },
+    "packages/email-templates/src/emails/subcontractor-invite.email.tsx": {
+      "hex": 10,
+      "raw-palette": 2
+    },
+    "packages/email-templates/src/emails/subscription-activated.tsx": {
+      "raw-palette": 21
+    },
+    "packages/email-templates/src/emails/subscription-request-admin-notification.tsx": {
+      "raw-palette": 19
+    },
+    "packages/email-templates/src/emails/subscription-request-approved.tsx": {
+      "raw-palette": 18
+    },
+    "packages/email-templates/src/emails/subscription-request-rejected.tsx": {
+      "raw-palette": 15
+    },
+    "packages/email-templates/src/emails/subscription-request-submitted.tsx": {
+      "raw-palette": 18
+    },
+    "packages/email-templates/src/emails/team-welcome.email.tsx": {
+      "hex": 5,
+      "raw-palette": 9
+    },
+    "packages/email-templates/src/emails/validation-summary.email.tsx": {
+      "hex": 2,
+      "raw-palette": 19
+    },
+    "packages/email-templates/src/emails/vendor-invite.email.tsx": {
+      "hex": 12,
+      "raw-palette": 1
+    },
+    "packages/features/accounts/src/components/personal-account-dropdown.tsx": {
+      "raw-palette": 2
+    },
+    "packages/features/accounts/src/components/personal-account-settings/mfa/multi-factor-auth-setup-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "packages/features/admin/src/components/admin-account-page.tsx": {
+      "raw-palette": 1
+    },
+    "packages/features/notifications/src/components/notifications-popover.tsx": {
+      "raw-palette": 6
+    },
+    "packages/features/team-accounts/src/components/invitations/resend-invitation-dialog.tsx": {
+      "raw-palette": 7
+    },
+    "packages/features/team-accounts/src/components/members/account-members-table.tsx": {
+      "raw-palette": 2
+    },
+    "packages/features/team-accounts/src/components/members/role-badge.tsx": {
+      "raw-palette": 55
+    },
+    "packages/features/team-accounts/src/components/superadmin-dashboard.tsx": {
+      "raw-palette": 1
+    },
+    "packages/token-usage/src/components/token-usage-widget.tsx": {
+      "hex": 2,
+      "raw-palette": 10
+    },
+    "packages/ui/src/makerkit/cookie-banner.tsx": {
+      "raw-palette": 2
+    },
+    "packages/ui/src/makerkit/data-table.tsx": {
+      "backdrop": 5
+    },
+    "packages/ui/src/makerkit/marketing/gradient-secondary-text.tsx": {
+      "gradient": 1
+    },
+    "packages/ui/src/makerkit/marketing/gradient-text.tsx": {
+      "gradient": 1
+    },
+    "packages/ui/src/makerkit/marketing/header.tsx": {
+      "backdrop": 1
+    },
+    "packages/ui/src/makerkit/marketing/hero-title.tsx": {
+      "raw-palette": 1
+    },
+    "packages/ui/src/makerkit/mobile-navigation-dropdown.tsx": {
+      "raw-palette": 1
+    },
+    "packages/ui/src/makerkit/mobile-navigation-menu.tsx": {
+      "raw-palette": 1
+    },
+    "packages/ui/src/makerkit/page.tsx": {
+      "raw-palette": 1,
+      "backdrop": 1
+    },
+    "packages/ui/src/makerkit/sidebar.tsx": {
+      "raw-palette": 1,
+      "backdrop": 1
+    },
+    "packages/ui/src/makerkit/stepper.tsx": {
+      "raw-palette": 1
+    },
+    "packages/ui/src/shadcn/alert-dialog.tsx": {
+      "raw-palette": 1
+    },
+    "packages/ui/src/shadcn/alert.tsx": {
+      "raw-palette": 12,
+      "gradient": 1
+    },
+    "packages/ui/src/shadcn/badge.tsx": {
+      "raw-palette": 12
+    },
+    "packages/ui/src/shadcn/chart.tsx": {
+      "hex": 5
+    },
+    "packages/ui/src/shadcn/dialog.tsx": {
+      "raw-palette": 1
+    },
+    "packages/ui/src/shadcn/heading.tsx": {
+      "raw-palette": 1
+    },
+    "packages/ui/src/shadcn/sheet.tsx": {
+      "raw-palette": 1
+    },
+    "domestic/packages/ui-harness/src/PORegister.tsx": {
+      "hex": 13,
+      "font-family": 1
+    },
+    "domestic/packages/ui-harness/src/admin/admin.css": {
+      "hex": 2
+    },
+    "domestic/packages/ui-harness/src/fin/fin.css": {
+      "hex": 9
+    },
+    "domestic/packages/ui-harness/src/ops/MasterDetail.tsx": {
+      "hex": 1
+    },
+    "domestic/packages/ui-harness/src/ops/theme.css": {
+      "hex": 29
+    },
+    "domestic/packages/ui-harness/src/portal/portal.css": {
+      "hex": 1,
+      "color-fn": 3
+    },
+    "domestic/packages/ui-harness/src/rpt/rpt.css": {
+      "hex": 5,
+      "color-fn": 1
+    },
+    "domestic/packages/ui-harness/src/shell/TrizelLogo.tsx": {
+      "hex": 14
+    },
+    "domestic/packages/ui-harness/src/shell/shell.css": {
+      "hex": 19,
+      "color-fn": 3
+    }
+  }
+}

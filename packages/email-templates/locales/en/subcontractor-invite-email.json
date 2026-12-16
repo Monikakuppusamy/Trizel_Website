@@ -1,0 +1,7 @@
+{
+  "subject": "Partnership Invitation from {{lspName}}",
+  "heading": "You're invited to partner with {{lspName}}",
+  "hello": "Hello {{invitedCompanyEmail}},",
+  "mainText": "{{inviter}} from <strong>{{lspName}}</strong> has invited you to become their subcontractor on {{productName}}. This partnership will allow you to collaborate on freight operations and expand your business opportunities.",
+  "joinAsSubcontractor": "Accept Partnership Invitation"
+}

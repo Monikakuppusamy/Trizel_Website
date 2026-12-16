@@ -1,0 +1,52 @@
+{
+  "name": "@kit/token-usage",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "clean": "git clean -xdf .turbo node_modules",
+    "format": "prettier --check \"**/*.{ts,tsx}\"",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "prettier": "@kit/prettier-config",
+  "exports": {
+    ".": "./src/index.ts",
+    "./components": "./src/components/index.ts",
+    "./hooks": "./src/hooks/index.ts",
+    "./token-extractors": "./src/lib/token-extractors/index.ts",
+    "./api-key-resolver": "./src/lib/api-key-resolver.ts",
+    "./types": "./src/lib/token-usage-types.ts",
+    "./utils": "./src/lib/token-usage-utils.ts",
+    "./api": "./src/lib/token-usage-api.ts"
+  },
+  "dependencies": {
+    "@kit/ui": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "lucide-react": "^0.555.0",
+    "recharts": "2.15.3"
+  },
+  "devDependencies": {
+    "@kit/eslint-config": "workspace:*",
+    "@kit/prettier-config": "workspace:*",
+    "@kit/supabase": "workspace:*",
+    "@kit/tsconfig": "workspace:*",
+    "@supabase/supabase-js": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "src/*"
+      ]
+    }
+  }
+}

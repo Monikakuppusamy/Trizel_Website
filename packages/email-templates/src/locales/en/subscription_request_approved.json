@@ -1,0 +1,16 @@
+{
+  "subject": "Your Subscription Request Has Been Approved! 🎉",
+  "previewText": "Your {{planName}} subscription has been approved",
+  "heading": "Subscription Approved!",
+  "hello": "Hi {{name}},",
+  "helloGeneric": "Hello,",
+  "approved": "Great news! Your subscription request for {{accountName}} has been approved. You're all set to start using the {{planName}} plan.",
+  "approvedPlan": "Your Approved Plan",
+  "adminNotes": "Notes from our team:",
+  "nextSteps": "What happens next?",
+  "activationInfo": "Our billing team will activate your subscription within the next 24 hours. Once activated, you'll have full access to all features included in your plan.",
+  "viewBilling": "View Billing Details",
+  "questions": "If you have any questions about your subscription or need assistance, please don't hesitate to contact our support team.",
+  "regards": "Best regards,",
+  "team": "The {{productName}} Team"
+}

@@ -1,0 +1,20 @@
+{
+  "subject": "Approval Required: Invoice {{invoiceNumber}}",
+  "heading": "Approval Required",
+  "hello": "Hello {{approverName}},",
+  "helloNoName": "Hello,",
+  "from": "from",
+  "hasRequested": "has requested your approval for:",
+  "invoiceNumber": "Invoice Number",
+  "invoiceAmount": "Invoice Amount",
+  "approvalType": {
+    "discrepancyResolution": "Discrepancy Resolution",
+    "invoiceApproval": "Invoice Approval",
+    "statusChange": "Status Change",
+    "default": "Approval"
+  },
+  "messageFromRequester": "Message from requester:",
+  "reviewAndRespond": "Review & Respond",
+  "expiresOn": "This approval link expires on {{expiryDate}}",
+  "questions": "If you have any questions, please contact the requester directly at"
+}

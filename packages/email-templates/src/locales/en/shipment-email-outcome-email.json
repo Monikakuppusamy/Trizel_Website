@@ -1,0 +1,13 @@
+{
+  "subjectProcessed": "Shipment upload processed: {{fileName}}",
+  "subjectNotProcessed": "Shipment upload not processed: {{fileName}}",
+  "headingProcessed": "Shipment Upload Processed",
+  "headingNotProcessed": "Shipment Upload Not Processed",
+  "introProcessed": "Thanks for the update — here's what happened with the shipment file you sent in.",
+  "introNotProcessed": "We received your shipment file, but weren't able to process it. Here's what happened:",
+  "file": "File",
+  "attachmentHeading": "Row-by-row results attached",
+  "attachmentBody": "We've attached {{attachmentFileName}} — a copy of your file with an added \"Import Status\" column showing the result for each row, so you can see exactly what was uploaded and what needs a fix.",
+  "viewShipments": "View Shipments",
+  "autoNotice": "This is an automated message. If you have questions about this import, please contact your account team."
+}

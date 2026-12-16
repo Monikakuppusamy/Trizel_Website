@@ -1,0 +1,169 @@
+TRZ-OPS10 · the Postgres rows behind every claim in this folder
+Database trizel_cleanroom_203433 · Engine trizel-pg (192.168.1.5:55432, supabase/postgres 15.8)
+Built from empty by domestic/scripts/cleanroom-verify.sh · VERDICT PASS
+  1184 pgTAP assertions across 28 suites · 757 vitest tests · 567 migrations (498 platform + 69 domestic)
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+1 · AT-DECA-003 · ARE THE CUSTOMER AND DESTINATION-AGENT COPIES DIFFERENT TEXT?
+═══════════════════════════════════════════════════════════════════════════════════════════════
+YES. Measured on notification_dispatches.rendered_body, not read off the renderer.
+
+  select pa.reference, pa.mawb_number, cardinality(pa.house_record_ids) as lrs,
+         length(pa.rendered_body), (select count(*) from notification_dispatches d
+                                     where d.pre_alert_id = pa.id)
+    from pre_alerts pa;
+
+  reference    | mawb         | flight  | lrs | doc_len | dispatches
+  PA/26/000001 | 098-44556677 | 6E-332  |   9 |    5162 |          4
+  PA/26/000002 | 098-44556600 | 6E-336  |   4 |    2647 |          3
+  PA/26/000003 | 098-30011122 | AI-717  |   1 |    1393 |          1
+  PA/26/000004 | 098-77001122 | AI-406  |   2 |    2091 |          1
+  PA/26/000005 | 312-55667788 | 6E-7234 |   1 |    1487 |          2
+  PA/26/000006 | 098-12345678 | AI-101  |   9 |    5290 |          2
+  PA/26/000007 | 098-10020001 | MAS-901 |   1 |    1257 |          2
+
+Take PA/26/000001 (MAWB 098-44556677, nine LRs, three customers, one destination agent).
+Four dispatch rows, four DIFFERENT bodies, four different md5s:
+
+  recipient_role     recipient                    len   md5(rendered_body)
+  customer           Latha Narayanan             2528   2d9fe9b0088199b7901d19cdf4a7445c
+  customer           Priya Natarajan             2245   3aa677f2ab1629737da27692b95c1934
+  customer           Karthik Raman               2220   52cacfa2b04069784e9a25ca832a0d58
+  destination_agent  Bombay Cargo Agents · BOM   5156   986db73902476f2804beba5016fdcff4
+  (and the master document on pre_alerts itself: 5162)
+
+WHICH LRs EACH COPY CARRIES — extracted from the stored body with a regex, so this is the text
+that was sent and not a re-derivation of who should have been on it:
+
+  customer  Karthik Raman     000976, 000978, 000985
+  customer  Latha Narayanan   000952, 000953, 000954
+  customer  Priya Natarajan   000956, 000990, 000991
+  dest.agent Bombay Cargo     000952, 000953, 000954, 000956, 000976, 000978, 000985, 000990, 000991
+  MASTER doc                  000952, 000953, 000954, 000956, 000976, 000978, 000985, 000990, 000991
+
+Three disjoint customer copies of three LRs each; the agent gets all nine. The subject line
+differs too: "· 3 LRs" on each customer copy, "· 9 LRs" on the agent's.
+
+Line 3 of each body names its audience:
+  customer:          Copy for Sample Industries Pvt Ltd · your shipments only
+  customer:          Copy for Southern Textiles · your shipments only
+  customer:          Copy for Coastal Polymers Pvt Ltd · your shipments only
+  destination_agent: Copy for the destination agent · full MAWB
+  MASTER:            Master document · every shipment under this MAWB
+
+ONE HONEST QUALIFICATION, because it is the case a demo could mislead with. Where a master
+carries a SINGLE LR and therefore one customer, the two copies differ only in that audience line
+and its length arithmetic — PA/26/000007 is 1265 (customer) against 1251 (agent), fourteen
+characters. The scoping is real in both cases; it just has nothing to remove when there is
+nothing to remove. The reader shows the LR counts side by side so an operator sees which case
+they are looking at.
+
+Renderer: packages/domain/src/notificationRender.ts, renderPreAlert(doc, audience) where
+audience is {kind:'document'} | {kind:'destination_agent'} | {kind:'customer', customerId}.
+Producer: packages/domain/src/outboxProcessor.ts:239-252 — the master body is stored once on
+pre_alerts; each dispatch gets its own render.
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+2 · AT-DECA-003 · WHY IT WAS UNREADABLE
+═══════════════════════════════════════════════════════════════════════════════════════════════
+· /ops/masters/:id selected d.rendered_subject and NOT d.rendered_body (routes/ops.ts:843-846),
+  so the per-recipient copies never left the database.
+· pre_alert.rendered_body WAS on the wire (routes/ops.ts:848) and was referenced in zero JSX:
+  MasterDetail.tsx rendered reference, house_record_ids.length and rendered_subject only.
+· GET /svc/pre-alerts and GET /svc/dispatches had zero callers.
+· vite.ops.config.ts proxied ^/ops/, ^/auth/, ^/changes, ^/version — so a hand-typed fetch to
+  /svc/ would not have reached the API either. ONE line added: '^/svc/': API.
+
+MAWB ENTRY WAS NOT MISSING — verified, not rebuilt. MasterDetail.tsx:101-137 (wave 8, TRZ-MAS)
+carries the input, the assign button and the re-entry copy.
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+3 · AT-DECA-002 · THE PHONE-IN BOOKING
+═══════════════════════════════════════════════════════════════════════════════════════════════
+CreateBooking: routes/ops.ts:176-215, reachable at POST /ops/commands, in OPS_ALLOWED for
+operations and supervisor. Zero UI: grep over packages/ui-harness/src found no component posting
+it — every booking in the demo came from scripts/seed-demo*.sql or from the customer portal
+(bookings.source = 'portal').
+New screen: packages/ui-harness/src/ops/NewBooking.tsx, nav entry "Take a booking", source='ops'.
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+4 · AT-FIN-017/018 · THE INVOICE CANCEL-DRAFT PATH
+═══════════════════════════════════════════════════════════════════════════════════════════════
+invoiceService.cancelDraft() — packages/domain/src/invoiceService.ts:416 — had zero callers.
+Measured on the seeded database:
+
+  select distinct event_type from domain_events where event_type like 'INVOICE%';
+    INVOICE_DRAFTED
+    INVOICE_ISSUED
+
+INVOICE_CANCELLED, the event that function emits, had never been written by anything. Its twin
+creditNoteService.cancelDraft() has had POST /fin/credit-notes/:id/cancel (routes/fin2.ts:273)
+and a test since wave 5.
+
+RULE 16 · THE GRANT LIST, NOT THE NAME — measured, and it changed what the test asserts:
+  select permission, array_agg(role) from role_permissions
+   where permission in ('invoices.create','invoices.admin') group by 1;
+
+  invoices.admin  → invoice_admin, owner                                            (2 roles)
+  invoices.create → customer, lsp_account_manager, lsp_accounts,
+                    lsp_billing_specialist, lsp_owner                               (5 roles)
+
+`customer` holds invoices.create. routes/fin.ts closes that at the door with DESK_PERSONAS.
+And an OPERATIONS MANAGER holds it on no tenant — which is why another tenant's operator is
+refused 403 by the permission and never reaches RLS at all. I had written "stopped by RLS" and
+the measurement said otherwise; the suite now says what is true and proves RLS separately as the
+second gate underneath it.
+
+Write-path census: the AT-PLT-015 scanner captures a `new RegExp` path up to the first `$`, so
+/issue and /cancel produce ONE path_key, `re:/fin/invoices/(`, already registered in dom063 for
+POST with {invoices.create,invoices.admin} — exactly what cancelDraft asserts. dom100 therefore
+adds no row; it corrects that row's NOTE, which described one act.
+
+═══════════════════════════════════════════════════════════════════════════════════════════════
+5 · THE SCREENSHOTS, AND THE ROW BEHIND EACH
+═══════════════════════════════════════════════════════════════════════════════════════════════
+01  AI-202 before          master_shipments dadd7359-a7db-4330-a5ae-ea891bba28fe · mawb_number NULL
+                           · four linked house_records · no pre_alerts row exists for it
+02  the MAWB typed         AssignMAWB through POST /ops/commands as priya · MAWB_ASSIGNED event
+03  the reader             pre_alerts PA/26/000008 · mawb 098-90010001 · 4 LRs · rendered_body 2553
+04  a customer's copy      one of its 2 notification_dispatches rows
+                           (the outbox run reported preAlertsCreated=1 dispatchesCreated=2 sent=2,
+                            unrouted=2 — two of the four LRs' customers have no notification_config)
+05  master document        pre_alerts PA/26/000001 · 098-44556677 · 9 of 9 · body 5162
+06  destination agent      notification_dispatches → Bombay Cargo Agents · BOM · 9 of 9 · body 5156
+07  a customer copy        notification_dispatches → Latha Narayanan · 3 of 9 · body 2528
+    ── the three screens 05/06/07 are the headline claim, and the on-screen figures are the same
+       ones section 1 measured in SQL. The screen computes them from the two strings it is
+       holding; the SQL read them off the stored rows. They agree.
+08  the booking form       filled, not yet submitted
+09  the booking recorded   bookings 2f2b99b4-71d7-4dbc-aa5e-b790ca46f243 · Bharat Forge Components
+                           · source 'ops' · air_d2d · to_be_billed · 4 pcs · 120.00 kg
+                           · po_number PO-2026-0043 · status requested · pickup 2026-08-24
+                           booking_customer_refs → INV-4471 · EWB 881234567899
+                                                 · part_numbers {PN-441,PN-442} quantities {12,6}
+                           domain_events → BOOKING_CREATED, payload source='ops'
+10  the server refusing    a part number with no quantity: the route's own sentence, not the form's
+11  a draft raised         customer_invoices da7c22f9-7278-4ea0-aad1-03a05efa8197 · draft · no number
+                           · grand_total 806780p (₹8,067.80) · 4 charge lines from BLIS/MAA/26/000942
+12  the reason required    'Discard it' is disabled while the reason is empty (asserted, not eyeballed)
+13  discarded              same row → status cancelled · cancel_reason 'Raised against the wrong LR'
+                           · cancelled_at set · invoice_lr_links for it: 0
+                           house_records BLIS/MAA/26/000942 → still pod_received, links 0.
+                           NOTHING ADVANCED: drafting linked it, discarding released it, net zero.
+                           domain_events → INVOICE_CANCELLED, source 'web', lr_ids carries 1 LR
+14  an issued invoice      no Discard control at all, and the Refusal panel saying why
+15  BREAK 5               the ^/svc/ proxy line removed — see deliberate-breaks.txt
+
+INVOICE_CANCELLED NOW EXISTS, AND EXACTLY ONCE — the row screen 13 produced. Before this lane the
+event had never been emitted by anything.
+
+  select event_type, source, payload->>'reason', jsonb_array_length(payload->'lr_ids')
+    from domain_events where event_type='INVOICE_CANCELLED';
+    INVOICE_CANCELLED | web | Raised against the wrong LR | 1
+
+ONE ROW I HAD TO EXPLAIN BEFORE TRUSTING THE ABOVE. A second cancelled invoice exists
+(caefe6bf…, 'Superseded by a corrected booking', Salem Steel Traders). It is NOT another lane's
+and not contamination: scripts/seed-demo-rpt.sql:344 INSERTs it already cancelled, so
+created_at == cancelled_at and no transition ever occurred. That is the sharper version of the
+finding — the demo has always HAD a cancelled invoice as a static fixture, which is exactly what
+made the absence of any way to PERFORM a cancellation easy to miss.

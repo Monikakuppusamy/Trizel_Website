@@ -1,0 +1,9 @@
+# basejump-supabase_test_helpers, vendored from usebasejump/supabase-test-helpers.
+# Upstream ships supabase_test_helpers.control with UNQUOTED values, which PostgreSQL
+# rejects as a syntax error; the dbdev packaging rewrites them. Quoted here, and the
+# version is pinned to the 0.0.6 the clean room asks for by name.
+comment = 'A collection of functions designed to make testing Supabase projects easier'
+default_version = '0.0.6'
+relocatable = false
+requires = 'pgtap'
+superuser = false

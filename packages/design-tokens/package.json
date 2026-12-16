@@ -1,0 +1,16 @@
+{
+  "name": "@kit/design-tokens",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Trizel design system tokens: one source of truth (tokens.json), generated CSS variables and TypeScript literals, and the check that keeps product code on them.",
+  "scripts": {
+    "generate": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/check-design-tokens.mjs",
+    "test": "node scripts/build.mjs --self-test && node scripts/check-design-tokens.mjs --self-test && node scripts/build.mjs --check"
+  },
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens": "./tokens.ts",
+    "./tokens.json": "./tokens.json"
+  }
+}

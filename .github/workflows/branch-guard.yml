@@ -1,0 +1,33 @@
+name: Branch Protection Guard
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches:
+      - qa
+      - main
+
+jobs:
+  check-source-branch:
+    name: Validate source branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce branch rules
+        run: |
+          SOURCE="${{ github.head_ref }}"
+          TARGET="${{ github.base_ref }}"
+
+          echo "Source branch: $SOURCE"
+          echo "Target branch: $TARGET"
+
+          if [ "$TARGET" = "qa" ] && [ "$SOURCE" != "develop" ]; then
+            echo "::error::PRs targeting 'qa' must originate from 'develop' only. Got source branch '$SOURCE'."
+            exit 1
+          fi
+
+          if [ "$TARGET" = "main" ] && [ "$SOURCE" != "qa" ]; then
+            echo "::error::PRs targeting 'main' must originate from 'qa' only. Got source branch '$SOURCE'."
+            exit 1
+          fi
+
+          echo "Branch rule check passed: '$SOURCE' -> '$TARGET'"

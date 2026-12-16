@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#
+# Pre-push gate census (TRZ-357).
+#
+# Installed by `git config core.hooksPath .githooks`, which the root "prepare" script sets on
+# `pnpm install`. Hosted CI is not running yet, so this and the clean room (step 3f) are where the
+# census runs: every apps/web route and server action must be declared in
+# apps/web/scripts/gate-census.json with a gate its code bears out. Node built-ins only; it reads
+# source text and takes about a second.
+
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+if ! command -v node >/dev/null 2>&1; then
+  echo 'push blocked: node is not on PATH, so the gate census (apps/web/scripts/check-gate-census.mjs) cannot run.' >&2
+  echo '  - must push anyway (rare)?  git push --no-verify' >&2
+  exit 1
+fi
+
+if ! node apps/web/scripts/check-gate-census.mjs; then
+  echo >&2
+  echo 'push blocked: a route or server action declares no gate, or declares one its code does not show (see FAIL above).' >&2
+  echo '  - declare it in apps/web/scripts/gate-census.json; `node apps/web/scripts/check-gate-census.mjs --suggest` prints what its code supports.' >&2
+  echo '  - must push anyway (rare)?  git push --no-verify' >&2
+  exit 1
+fi

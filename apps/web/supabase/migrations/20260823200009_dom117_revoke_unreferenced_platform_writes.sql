@@ -1,0 +1,171 @@
+-- 117 · TRZ-PLT · three platform SECURITY DEFINER writes lose EXECUTE from `authenticated`.
+--
+-- NOT A GATE, AND THAT IS THE POINT. check f (scripts/rls-coverage-audit.sql) finds 95 platform
+-- functions that are SECURITY DEFINER, executable by `authenticated`, and never consult the
+-- caller. Every header in this repository says a domestic migration re-defining a platform
+-- function is how a merge becomes a production incident - dom114's, check-stale-redefinition.py's
+-- and check f's own - and dom115 is the calibration: FOUR functions needed a full caller audit and
+-- one of them forced a FIFTH unrelated function to be re-defined. Eighty-four of those is a
+-- programme, not a change.
+--
+-- So this file does not touch a single function BODY. It withdraws one privilege from three of
+-- them, which is a one-line change per function with no behaviour to audit, nothing re-defined,
+-- and a one-line undo. docs/SEC-finding-platform-definer-functions.md carries the argument and the
+-- measurement; this is the first increment of it.
+--
+-- WAS dom116 AND IS NOW dom117. dom116 was taken by 20260823200008_dom116_name_the_ticket_reader
+-- _grantee.sql while this file sat in an open PR. Worth naming because git does NOT catch it: the
+-- two filenames differ, so both would have merged in silently and the tree would have carried two
+-- dom116 migrations with nothing in the gate asserting that the numbers are unique (step 3's
+-- apply-order check tests platform-then-domestic contiguity and not uniqueness).
+--
+--   public.admin_import_unlocode_file(text, uuid)        20250815093611
+--   public.delete_rate_card_cascade(uuid, uuid)          20250803124345
+--   public.send_billing_summary_for_account(uuid)        20250725071343
+--
+-- ── WHY THESE THREE AND NOT THE OTHER 92 ─────────────────────────────────────────────────────
+-- Two properties, both measured on 13 Oct 2026 against a migrated clean room, and both required:
+--
+-- 1 THEY ASK NOTHING. Each body contains ZERO references to is_super_admin, has_permission,
+--   has_role_on_account or auth.uid(), and each takes the account or the acting user as an
+--   ARGUMENT. They are three of the four worst by that reading.
+--
+-- 2 NOTHING CALLS THEM. Not from TypeScript: the only places any of these names appears in this
+--   repository are its own defining migration and the two GENERATED type files
+--   (apps/web/lib/database.types.ts, packages/supabase/src/database.types.ts), which name every
+--   function in the schema and are the reason an unfiltered grep reports every one as called. Not
+--   from SQL either: zero references from any other function body and zero from any RLS policy.
+--   36 of the 84 the census could see under the PREVIOUS harness have that shape, and these three
+--   are the writes among them. The census now sees 95 before this file (see the ceiling's own note
+--   in cleanroom-verify.sh: PR #73 moved the function grants ahead of the measurement, so it now
+--   counts what production actually holds), and the eleven that became visible with it have not
+--   been triaged by anyone.
+--
+-- `create_partner_notification` has the same zero-authorisation body and is DELIBERATELY NOT HERE:
+-- it carries one SQL reference, so revoking it is a behaviour change that needs the caller read
+-- first. That is the line between this file and the gating work.
+--
+-- ── WHAT admin_import_unlocode_file ACTUALLY DID, confirmed by execution ──────────────────────
+-- Not read off the body. Called as a plain signed-in session it gets PAST the function entry
+-- entirely and fails only on a foreign key, which is what says there is no authorisation check in
+-- front of it:
+--
+--     => set role authenticated;
+--     => select public.admin_import_unlocode_file('x', '00000000-0000-0000-0000-000000000000'::uuid);
+--     ERROR: insert or update on table "audit_logs" violates foreign key constraint
+--            "audit_logs_user_id_fkey"
+--     CONTEXT: SQL statement "INSERT INTO public.audit_logs ( ..."
+--
+-- Two things follow. Any signed-in user could run a function whose name begins `admin_`. And the
+-- audit_logs row it writes attributes the action to WHATEVER USER ID THE CALLER PASSED, so the
+-- audit trail was forgeable by the caller it exists to record. A real user id is not a secret:
+-- this product's own member listings return them.
+--
+-- ── WHAT THE END STATE IS, AND WHY service_role IS GRANTED RATHER THAN LEFT OUT ──────────────
+-- These three were granted to `authenticated` AND NOTHING ELSE. Measured: service_role=false,
+-- anon=false, PUBLIC revoked. So a bare revoke would have left them callable by the database OWNER
+-- only, and that turned out to be the wrong end state for two separate reasons.
+--
+-- 1 THE GRANT BRIDGE WOULD HAVE UNDONE IT. migrations/grants/GRANT-BRIDGE.sql repairs the
+--   missing-grant defect by granting `authenticated` EXECUTE on every public function it finds
+--   that has no grantee other than the owner - the state a bare revoke produces. Its own header
+--   names the ambiguity it cannot resolve: an ACL holding nothing but the owner is indistinguishable
+--   in pg_proc from one production never granted. Measured on a scratch database rather than
+--   argued, running the bridge's own selection predicate against the post-revoke ACL:
+--
+--       as shipped   acl = sr=X/sr authenticated=X/sr
+--       bare revoke  acl = sr=X/sr
+--       bridge       -> decided=false, needs_grant=true, i.e. it GRANTS IT BACK
+--
+--   Step 4 is the bridge and step 4b is the census, in that order, so the bare-revoke version of
+--   this file would have been undone before anything measured it and the ceiling below would have
+--   failed on its own change. Found by reading the bridge after PR #73 moved the function grants
+--   into it, not by the run.
+--
+-- 2 NAMING A GRANTEE IS WHAT MAKES THE DECISION VISIBLE. `grant execute ... to service_role` puts
+--   a grantee in the ACL that is neither PUBLIC nor the owner, which is exactly the signal the
+--   bridge reads as "a migration decided this; leave it alone". The privilege is not a widening:
+--   service_role is the server-side key, it already holds `grant execute on all routines in schema
+--   public` from the bridge's last line, and the product's own bootstrap revokes default privileges
+--   from anon and authenticated and NOT from it (20221215192558_schema.sql). So this records in the
+--   ACL the decision this file is making, in the one place the next reader and the next tool both
+--   look.
+--
+-- The hole still closes completely for the surface that had it: `authenticated` is the role
+-- PostgREST serves a signed-in session as, and it is the role all three were reachable through.
+--
+-- IT IS NOT A DROP AND IT IS NOT IRREVERSIBLE. The bodies, the comments, the search_path settings
+-- and the owner's own privilege are untouched. Undoing this file is three GRANT statements, and
+-- they are written out in the rollback section below.
+--
+-- ── PLAIN STATEMENTS, NOT GUARDED ONES, AND THE REASON ───────────────────────────────────────
+-- `revoke execute on function public.x(...) from authenticated` RAISES if x does not exist. That
+-- is deliberate rather than careless. These are objects this lane does not own: Makerkit could
+-- drop or rename one upstream, and the quiet version of this file - a DO block that revokes only
+-- what it finds - would then skip silently, leave the census ceiling one too loose, and protect
+-- nothing while printing nothing. A loud failure on a tree where one of these has moved is the
+-- outcome this repository prefers, every time; the fix for it is to read the upstream change and
+-- edit this file, not to make it tolerant.
+--
+-- None of the three is defined by one of the five env-tolerated platform migrations
+-- (cleanroom-verify.sh step 2's ENV_TOLERATED_EXPECTED), checked rather than assumed, so a build
+-- without pg_cron or pgsodium still has all three present and this file still applies.
+--
+-- ── HOW THIS IS ASSERTED ─────────────────────────────────────────────────────────────────────
+-- TWO WAYS, and the second only became possible on 13 Oct. An earlier draft of this file argued at
+-- length that a pgTAP suite COULD NOT assert the revoke, because cleanroom-verify.sh step 5 ran
+-- `grant execute on all functions in schema public to authenticated, anon, service_role` as test
+-- plumbing and step 6 runs every suite after it, so `authenticated` had the privilege back before
+-- any suite could look. That argument was correct when it was written and is now WRONG: PR #73
+-- removed that blanket line and bounded the function grants to GRANT-BRIDGE.sql, which grants only
+-- what the migrations have not already decided. So the revoke survives into step 6 and a suite can
+-- see it. The stale paragraph is deleted rather than softened, because a migration header that
+-- explains why something is impossible, next to the thing being done, is worse than no comment.
+--
+--   1 THE CENSUS, at step 4b. check f's platform count and
+--     RLS_CEIL_UNGATED_DEFINER_PLATFORM drop together, so a later re-grant to `authenticated`
+--     takes the count back up, exceeds the ceiling and fails the run.
+--   2 migrations/tests/plt_platform_revokes_dom117.test.sql, which asserts the privilege state
+--     directly: `authenticated` may not execute any of the three, service_role may, and the bridge
+--     has not handed them back. That suite is what would have caught the bare-revoke version of
+--     this file, and it runs after the bridge.
+--
+-- ── ROLLING IT BACK BY HAND ──────────────────────────────────────────────────────────────────
+-- scripts/generate-reverse.py attributes an object to the file that CREATES it, and this file
+-- creates nothing, so it gets a declared no-op per-file reverse (as dom097, dom113, dom114 and
+-- dom115 do). To take this file back alone, and then raise the ceiling in cleanroom-verify.sh
+-- back to 95 in the same change:
+--
+--     grant execute on function public.admin_import_unlocode_file(text, uuid) to authenticated;
+--     grant execute on function public.delete_rate_card_cascade(uuid, uuid) to authenticated;
+--     grant execute on function public.send_billing_summary_for_account(uuid) to authenticated;
+--     revoke execute on function public.admin_import_unlocode_file(text, uuid) from service_role;
+--     revoke execute on function public.delete_rate_card_cascade(uuid, uuid) from service_role;
+--     revoke execute on function public.send_billing_summary_for_account(uuid) from service_role;
+--
+-- The second three only to restore the ACL exactly; leaving them granted is harmless, since the
+-- bridge's last line grants service_role every routine in the schema anyway.
+--
+-- Nothing else has to be undone: no body changed, no signature changed, no policy changed, so
+-- there is no window in which a call is ambiguous and no object to re-create.
+
+revoke execute on function public.admin_import_unlocode_file(text, uuid) from authenticated;
+-- Names a grantee, so GRANT-BRIDGE.sql reads the revoke above as a decision rather than as
+-- the missing grant it exists to repair. See the end-state section.
+grant execute on function public.admin_import_unlocode_file(text, uuid) to service_role;
+comment on function public.admin_import_unlocode_file(text, uuid) is
+  'Platform (20250815093611). dom117 withdrew EXECUTE from authenticated: it is SECURITY DEFINER with no is_super_admin, has_permission, has_role_on_account or auth.uid() check anywhere in its body, it takes the acting user as an ARGUMENT, and the audit_logs row it writes attributes the import to whatever user id the caller passed. Nothing in this repository calls it. Re-granting it is a deliberate act that should come with a gate and a named caller.';
+
+revoke execute on function public.delete_rate_card_cascade(uuid, uuid) from authenticated;
+-- Names a grantee, so GRANT-BRIDGE.sql reads the revoke above as a decision rather than as
+-- the missing grant it exists to repair. See the end-state section.
+grant execute on function public.delete_rate_card_cascade(uuid, uuid) to service_role;
+comment on function public.delete_rate_card_cascade(uuid, uuid) is
+  'Platform (20250803124345). dom117 withdrew EXECUTE from authenticated: a SECURITY DEFINER cascading DELETE that takes the account as an argument and checks no permission on it, so any signed-in session could erase another tenant''s rate card and its children. Nothing in this repository calls it.';
+
+revoke execute on function public.send_billing_summary_for_account(uuid) from authenticated;
+-- Names a grantee, so GRANT-BRIDGE.sql reads the revoke above as a decision rather than as
+-- the missing grant it exists to repair. See the end-state section.
+grant execute on function public.send_billing_summary_for_account(uuid) to service_role;
+comment on function public.send_billing_summary_for_account(uuid) is
+  'Platform (20250725071343). dom117 withdrew EXECUTE from authenticated: SECURITY DEFINER, takes the account as an argument, checks no permission on it. Nothing in this repository calls it.';

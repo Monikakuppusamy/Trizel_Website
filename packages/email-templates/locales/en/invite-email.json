@@ -1,0 +1,7 @@
+{
+  "subject": "You've been invited to join a team",
+  "heading": "You're invited to {{teamName}} on {{productName}}",
+  "hello": "Hello {{invitedUserEmail}},",
+  "mainText": "{{inviter}} has invited you to join <strong>{{teamName}}</strong> on {{productName}}.",
+  "joinTeam": "Join {{teamName}}"
+}

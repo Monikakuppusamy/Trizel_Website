@@ -1,0 +1,13 @@
+{
+  "subject": "Invoice {{invoiceNumber}} Status Updated to {{newStatus}}",
+  "heading": "Invoice Status Update",
+  "hello": "Hello {{recipientName}},",
+  "statusChanged": "{{updatedBy}} from {{accountName}} has updated an invoice status:",
+  "invoiceDetails": "Invoice Details",
+  "invoiceNumber": "Invoice Number",
+  "amount": "Amount",
+  "statusChange": "Status Change",
+  "comments": "Comments from {{updatedBy}}",
+  "viewInvoice": "View Invoice Details",
+  "updatedByInfo": "This update was made by {{updatedBy}} ({{updatedByEmail}})."
+}

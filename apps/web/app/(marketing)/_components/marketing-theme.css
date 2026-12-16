@@ -1,0 +1,210 @@
+/*
+ * The public site's colours (see marketing-theme.tsx): the semantic colours point at the brand tokens the wrapper
+ * sets, --lt-* in light and --dk-* in dark. Both the Tailwind colour variables (--color-*, which the utilities read)
+ * and the shadcn variables (which some components read directly) are set, so everything inside follows.
+ * No colour is written here: every value is a variable from @kit/design-tokens.
+ */
+.marketing-theme {
+  --color-background: var(--lt-background);
+  --color-foreground: var(--lt-foreground);
+  --color-card: var(--lt-card);
+  --color-card-foreground: var(--lt-card-foreground);
+  --color-popover: var(--lt-popover);
+  --color-popover-foreground: var(--lt-popover-foreground);
+  --color-primary: var(--lt-primary);
+  --color-primary-foreground: var(--lt-primary-foreground);
+  --color-secondary: var(--lt-secondary);
+  --color-secondary-foreground: var(--lt-secondary-foreground);
+  --color-muted: var(--lt-muted);
+  --color-muted-foreground: var(--lt-muted-foreground);
+  --color-accent: var(--lt-accent);
+  --color-accent-foreground: var(--lt-accent-foreground);
+  --color-destructive: var(--lt-destructive);
+  --color-border: var(--lt-border);
+  --color-input: var(--lt-input);
+  --color-ring: var(--lt-ring);
+
+  --background: var(--lt-background);
+  --foreground: var(--lt-foreground);
+  --card: var(--lt-card);
+  --card-foreground: var(--lt-card-foreground);
+  --popover: var(--lt-popover);
+  --popover-foreground: var(--lt-popover-foreground);
+  --primary: var(--lt-primary);
+  --primary-foreground: var(--lt-primary-foreground);
+  --muted: var(--lt-muted);
+  --muted-foreground: var(--lt-muted-foreground);
+  --accent: var(--lt-accent);
+  --accent-foreground: var(--lt-accent-foreground);
+  --border: var(--lt-border);
+  --input: var(--lt-input);
+  --ring: var(--lt-ring);
+
+  --footer-background: var(--lt-footer);
+  --footer-foreground: var(--lt-footer-foreground);
+  --footer-muted: var(--lt-footer-muted);
+  --footer-line: var(--lt-footer-line);
+  --surface: var(--lt-surface);
+  --primary-wash: var(--lt-primary-wash);
+  --error-wash: var(--lt-error-wash);
+  --ok-ink: var(--lt-ok-ink);
+  --ok-wash: var(--lt-ok-wash);
+  --warn-ink: var(--lt-warn-ink);
+  --warn-wash: var(--lt-warn-wash);
+
+  /* The front door's shadows, from the token colours: elevation in the ink, glows in the brand blue. */
+  --shadow-ink: var(--lt-shadow-ink);
+  --elev-xs: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 4%, transparent);
+  --elev-lg:
+    0 12px 32px color-mix(in srgb, var(--shadow-ink) 14%, transparent),
+    0 2px 6px color-mix(in srgb, var(--shadow-ink) 6%, transparent);
+  --elev-xl: 0 24px 64px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
+  --glow-button: 0 8px 24px
+    color-mix(in srgb, var(--primary-solid) 30%, transparent);
+  --glow-tile: 0 6px 18px
+    color-mix(in srgb, var(--primary-solid) 25%, transparent);
+  --glow-hero: 0 -10px 60px -20px
+    color-mix(in srgb, var(--primary-solid) 35%, transparent);
+}
+
+.dark .marketing-theme {
+  --color-background: var(--dk-background);
+  --color-foreground: var(--dk-foreground);
+  --color-card: var(--dk-card);
+  --color-card-foreground: var(--dk-card-foreground);
+  --color-popover: var(--dk-popover);
+  --color-popover-foreground: var(--dk-popover-foreground);
+  --color-primary: var(--dk-primary);
+  --color-primary-foreground: var(--dk-primary-foreground);
+  --color-secondary: var(--dk-secondary);
+  --color-secondary-foreground: var(--dk-secondary-foreground);
+  --color-muted: var(--dk-muted);
+  --color-muted-foreground: var(--dk-muted-foreground);
+  --color-accent: var(--dk-accent);
+  --color-accent-foreground: var(--dk-accent-foreground);
+  --color-destructive: var(--dk-destructive);
+  --color-border: var(--dk-border);
+  --color-input: var(--dk-input);
+  --color-ring: var(--dk-ring);
+
+  --background: var(--dk-background);
+  --foreground: var(--dk-foreground);
+  --card: var(--dk-card);
+  --card-foreground: var(--dk-card-foreground);
+  --popover: var(--dk-popover);
+  --popover-foreground: var(--dk-popover-foreground);
+  --primary: var(--dk-primary);
+  --primary-foreground: var(--dk-primary-foreground);
+  --muted: var(--dk-muted);
+  --muted-foreground: var(--dk-muted-foreground);
+  --accent: var(--dk-accent);
+  --accent-foreground: var(--dk-accent-foreground);
+  --border: var(--dk-border);
+  --input: var(--dk-input);
+  --ring: var(--dk-ring);
+
+  --footer-background: var(--dk-footer);
+  --footer-foreground: var(--dk-footer-foreground);
+  --footer-muted: var(--dk-footer-muted);
+  --footer-line: var(--dk-footer-line);
+  --surface: var(--dk-surface);
+  --primary-wash: var(--dk-primary-wash);
+  --error-wash: var(--dk-error-wash);
+  --ok-ink: var(--dk-ok-ink);
+  --ok-wash: var(--dk-ok-wash);
+  --warn-ink: var(--dk-warn-ink);
+  --warn-wash: var(--dk-warn-wash);
+
+  /* darker, as the front door's dark shadows are */
+  --shadow-ink: var(--dk-shadow-ink);
+  --elev-xs: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 30%, transparent);
+  --elev-lg:
+    0 16px 40px color-mix(in srgb, var(--shadow-ink) 50%, transparent),
+    0 2px 6px color-mix(in srgb, var(--shadow-ink) 30%, transparent);
+  --elev-xl: 0 28px 72px color-mix(in srgb, var(--shadow-ink) 60%, transparent);
+}
+
+/*
+ * The hero's two notes drift up and down, as the front door's do (its si-float: 6 s, ease-in-out, 8 px up at the middle,
+ * the second note half a cycle behind). This is the one decorative motion on the page, asked for on 2 December 2026; the
+ * design system's rule 5 allows motion only for a state change, so it is Sai's to confirm. It stops for anyone whose
+ * system asks for reduced motion.
+ */
+@keyframes landing-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.marketing-theme .landing-float {
+  animation: landing-float 6s ease-in-out infinite;
+}
+
+.marketing-theme .landing-float-late {
+  animation-delay: -3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-theme .landing-float {
+    animation: none;
+  }
+}
+
+/*
+ * Long text on the public pages (the legal pages and blog posts): the shared .markdoc styles (styles/markdoc.css) give
+ * the structure, and inside the marketing theme the colours come from the tokens instead of its grey and yellow, so a
+ * policy or a post reads like the landing page in light and dark. Scoped here so the docs and the app are untouched.
+ */
+.marketing-theme .markdoc :is(h1, h2, h3, h4, h5, h6, b, strong) {
+  color: var(--foreground);
+}
+
+.marketing-theme .markdoc h2 {
+  margin-top: 40px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.marketing-theme .markdoc h3 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.marketing-theme .markdoc :is(p, li, blockquote) {
+  color: var(--muted-foreground);
+}
+
+.marketing-theme .markdoc p {
+  margin-top: 16px;
+}
+
+.marketing-theme .markdoc > :first-child {
+  margin-top: 0;
+}
+
+.marketing-theme .markdoc ul > li::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 12px;
+  border-radius: 9999px;
+  background: var(--muted-foreground);
+  vertical-align: middle;
+}
+
+.marketing-theme .markdoc a {
+  color: var(--primary);
+  border-bottom: 1px solid currentColor;
+}
+
+.marketing-theme .markdoc a:hover {
+  border-bottom-width: 2px;
+}

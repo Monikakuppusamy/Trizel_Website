@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "http://localhost:54321/mcp"
+    },
+    "makerkit": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["packages/mcp-server/build/index.js"]
+    }
+  }
+}
