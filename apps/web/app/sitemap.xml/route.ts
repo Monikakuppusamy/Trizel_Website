@@ -10,6 +10,8 @@ import appConfig from '~/config/app.config';
  * By default, the cache-control header is set to 'public, max-age=600, s-maxage=3600'.
  * This means that the sitemap will be cached for 600 seconds (10 minutes) and will be considered stale after 3600 seconds (1 hour).
  */
+export const dynamic = 'force-dynamic';
+
 const MAX_AGE = 60;
 const S_MAX_AGE = 3600;
 
@@ -27,10 +29,7 @@ export async function GET() {
 function getPaths() {
   const paths = [
     '/',
-    '/faq',
     '/blog',
-    '/docs',
-    '/pricing',
     '/contact',
     '/cookie-policy',
     '/terms-of-service',
@@ -47,12 +46,8 @@ function getPaths() {
 }
 
 async function getContentItems() {
-  // blog posts live in the database; documentation is still file-backed via
-  // Keystatic, so each collection needs its own client
-  const [blogClient, docsClient] = await Promise.all([
-    createCmsClient('supabase'),
-    createCmsClient('keystatic'),
-  ]);
+  // blog posts live in the database
+  const blogClient = await createCmsClient('supabase');
 
   // do not paginate the content items
   const limit = Infinity;
@@ -72,21 +67,5 @@ async function getContentItems() {
       })),
     );
 
-  const docs = docsClient
-    .getContentItems({
-      collection: 'documentation',
-      content: false,
-      limit,
-    })
-    .then((response) => response.items)
-    .then((docs) =>
-      docs.map((doc) => ({
-        loc: new URL(`/docs/${doc.slug}`, appConfig.url).href,
-        lastmod: doc.publishedAt
-          ? new Date(doc.publishedAt).toISOString()
-          : new Date().toISOString(),
-      })),
-    );
-
-  return Promise.all([posts, docs]).then((items) => items.flat());
+  return posts;
 }

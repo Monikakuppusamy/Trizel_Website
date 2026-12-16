@@ -1,5 +1,0 @@
-side,card_or_vendor_code,charge_or_cost_code,rate_basis,rate_paise,percent_bp,percent_of_code,minimum_charge_paise,weight_from_kg,weight_to_kg,effective_from,effective_to,notes
-sell,RC-SI-2026-AIR,FREIGHT,per_kg,4200,,,50000,,,2026-01-01,,valid row - freight per kg
-sell,RC-SI-2026-AIR,HANDLING,per_pound,1500,,,,,,2026-01-01,,bad unit - per_pound is not a recognised rate basis
-sell,RC-SI-2026-AIR,FREIGHT,slab,,,,,50,50,2026-01-01,,inverted slab - weight_to_kg equals weight_from_kg
-sell,RC-SI-2026-AIR,CUSTOMS,per_kg,2000,,,,,,2026-01-01,,unknown charge code - CUSTOMS is not configured for this account

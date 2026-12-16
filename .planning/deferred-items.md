@@ -1,2 +1,0 @@
-- [ ] Phase 36 e2e tests (Playwright) — deferred post-go-live. Ref: TRZ-41
-- [ ] POOPT-AUTOLINK-05 — Path B auto-link of `no_po` shipments via Container Number / HBL Number — deferred to v1.13. `purchase_orders` lacks `container_number` / `shipment_number` columns; manual mapping view (Phase 46) covers `no_po` rows in v1.12. Canonical record: `.planning/REQUIREMENTS.md` line 70 + Traceability table line 129.
