@@ -13,11 +13,11 @@
   },
   "author": "Trizel",
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.66.0",
     "@supabase/supabase-js": "catalog:",
     "@types/node": "catalog:",
     "dotenv": "18.0.10",
-    "node-html-parser": "^9.0.7",
+    "node-html-parser": "^9.0.21",
     "totp-generator": "^2.0.1"
   }
 }
