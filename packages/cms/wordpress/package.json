@@ -22,7 +22,7 @@
     "@kit/ui": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "wp-types": "^4.71.0"
+    "wp-types": "^4.72.0"
   },
   "typesVersions": {
     "*": {
