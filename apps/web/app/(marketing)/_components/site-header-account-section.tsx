@@ -6,9 +6,6 @@ import Link from 'next/link';
 import { LogIn } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { PersonalAccountDropdown } from '@kit/accounts/personal-account-dropdown';
-import { useSignOut } from '@kit/supabase/hooks/use-sign-out';
-import { JWTUserData } from '@kit/supabase/types';
 import { Button } from '@kit/ui/button';
 import { If } from '@kit/ui/if';
 
@@ -31,33 +28,11 @@ const MobileModeToggle = dynamic(
   { ssr: false },
 );
 
-const paths = {
-  home: pathsConfig.app.home,
-};
-
 const features = {
   enableThemeToggle: featuresFlagConfig.enableThemeToggle,
 };
 
-export function SiteHeaderAccountSection({
-  user,
-}: {
-  user: JWTUserData | null;
-}) {
-  const signOut = useSignOut();
-
-  if (user) {
-    return (
-      <PersonalAccountDropdown
-        showProfileName={false}
-        paths={paths}
-        features={features}
-        user={user}
-        signOutRequested={() => signOut.mutateAsync()}
-      />
-    );
-  }
-
+export function SiteHeaderAccountSection() {
   return <AuthButtonsWrapper />;
 }
 

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
 
 import { useCaptureException } from '@kit/monitoring/hooks';
-import { useUser } from '@kit/supabase/hooks/use-user';
 import { Button } from '@kit/ui/button';
 import { Heading } from '@kit/ui/heading';
 import { Trans } from '@kit/ui/trans';
@@ -34,11 +33,9 @@ const GlobalErrorPage = ({
 };
 
 function GlobalErrorContent({ reset }: { reset: () => void }) {
-  const user = useUser();
-
   return (
     <div className={'flex h-screen flex-1 flex-col'}>
-      <SiteHeader user={user.data} />
+      <SiteHeader />
 
       <div
         className={

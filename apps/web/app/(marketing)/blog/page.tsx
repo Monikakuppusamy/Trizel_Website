@@ -46,9 +46,8 @@ export const generateMetadata = async (
 
 const getContentItems = cache(
   async (language: string | undefined, limit: number, offset: number) => {
-    // 'supabase' explicitly: blog posts are database-backed, while docs and
-    // changelog still resolve through the default (Keystatic) client
-    const client = await createCmsClient('supabase');
+    // posts are file-backed (content/posts)
+    const client = await createCmsClient('keystatic');
     const logger = await getLogger();
 
     try {

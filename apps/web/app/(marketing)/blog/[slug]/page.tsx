@@ -17,8 +17,8 @@ interface BlogPageProps {
 const getPostBySlug = cache(postLoader);
 
 async function postLoader(slug: string) {
-  // blog posts are database-backed - see apps/web/app/(marketing)/blog/page.tsx
-  const client = await createCmsClient('supabase');
+  // posts are file-backed (content/posts)
+  const client = await createCmsClient('keystatic');
 
   return client.getContentItemBySlug({ slug, collection: 'posts' });
 }

@@ -11,8 +11,6 @@ import { If } from '@kit/ui/if';
 import { VersionUpdater } from '@kit/ui/version-updater';
 
 import { AnalyticsProvider } from '~/components/analytics-provider';
-import { AuthProvider } from '~/components/auth-provider';
-import { AuthErrorHandler } from '~/components/auth-error-handler';
 import { ClarityProvider } from '~/components/clarity-provider';
 import { CookieConsentBanner } from '~/components/cookie-consent-banner';
 import appConfig from '~/config/app.config';
@@ -68,8 +66,7 @@ export function RootProviders({
         <AnalyticsProvider>
           <ReactQueryProvider>
             <I18nProvider settings={i18nSettings} resolver={i18nResolver}>
-              <AuthProvider>
-                <AuthErrorHandler />
+              <>
                 <ThemeProvider
                   attribute="class"
                   disableTransitionOnChange
@@ -79,7 +76,7 @@ export function RootProviders({
                 >
                   {renderCookieConsentWrapper(children)}
                 </ThemeProvider>
-              </AuthProvider>
+              </>
 
               <If condition={featuresFlagConfig.enableVersionUpdater}>
                 <VersionUpdater />

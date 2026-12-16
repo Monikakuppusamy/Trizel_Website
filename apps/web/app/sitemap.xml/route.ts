@@ -46,8 +46,8 @@ function getPaths() {
 }
 
 async function getContentItems() {
-  // blog posts live in the database
-  const blogClient = await createCmsClient('supabase');
+  // posts are file-backed (content/posts)
+  const blogClient = await createCmsClient('keystatic');
 
   // do not paginate the content items
   const limit = Infinity;
