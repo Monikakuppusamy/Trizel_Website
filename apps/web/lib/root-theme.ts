@@ -40,8 +40,10 @@ export async function getRootTheme() {
   }
 
   // pass the default theme from the environment variable if it exists.
-  // 'system' is ignored: the app defaults to light and does not follow the OS setting.
-  if (appDefaultThemeMode.success && appDefaultThemeMode.data !== 'system') {
+  // Only 'light' is honoured here: the site always starts in light mode, whatever
+  // 'dark' or 'system' a deployment setting asks for. Visitors can still switch
+  // with the theme toggle, which sets the cookie above.
+  if (appDefaultThemeMode.success && appDefaultThemeMode.data === 'light') {
     return appDefaultThemeMode.data;
   }
 
