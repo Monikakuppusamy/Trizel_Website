@@ -28,7 +28,7 @@
     "@kit/tsconfig": "workspace:*",
     "@kit/ui": "workspace:*",
     "@types/react": "catalog:",
-    "date-fns": "^4.1.0",
+    "date-fns": "^4.4.0",
     "next": "catalog:",
     "react": "catalog:",
     "zod": "catalog:"
