@@ -14,7 +14,7 @@
     "./components": "./src/components/index.ts"
   },
   "devDependencies": {
-    "@hookform/resolvers": "^5.2.2",
+    "@hookform/resolvers": "^7.0.15",
     "@kit/email-templates": "workspace:*",
     "@kit/eslint-config": "workspace:*",
     "@kit/mailers": "workspace:*",
