@@ -13,7 +13,6 @@ import { VersionUpdater } from '@kit/ui/version-updater';
 import { AnalyticsProvider } from '~/components/analytics-provider';
 import { ClarityProvider } from '~/components/clarity-provider';
 import { CookieConsentBanner } from '~/components/cookie-consent-banner';
-import appConfig from '~/config/app.config';
 import featuresFlagConfig from '~/config/feature-flags.config';
 import { CookieConsentProvider } from '~/lib/cookie-consent';
 import { i18nResolver } from '~/lib/i18n/i18n.resolver';
@@ -34,7 +33,7 @@ type RootProvidersProps = React.PropsWithChildren<{
 
 export function RootProviders({
   lang,
-  theme = appConfig.theme,
+  theme = 'light',
   nonce,
   children,
 }: RootProvidersProps) {
@@ -69,6 +68,8 @@ export function RootProviders({
               <>
                 <ThemeProvider
                   attribute="class"
+                  enableSystem={false}
+                  storageKey="trizel-theme-v2"
                   disableTransitionOnChange
                   defaultTheme={theme}
                   enableColorScheme={false}
