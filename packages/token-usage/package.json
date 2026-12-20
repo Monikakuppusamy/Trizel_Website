@@ -22,7 +22,7 @@
   "dependencies": {
     "@kit/ui": "workspace:*",
     "@tanstack/react-query": "catalog:",
-    "lucide-react": "^0.555.0",
+    "lucide-react": "^1.94.0",
     "recharts": "2.15.3"
   },
   "devDependencies": {
