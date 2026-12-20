@@ -14,7 +14,7 @@
     "./renderer": "./src/content-renderer.tsx"
   },
   "dependencies": {
-    "@markdoc/markdoc": "^0.5.4"
+    "@markdoc/markdoc": "^0.7.0"
   },
   "devDependencies": {
     "@kit/cms-types": "workspace:*",
