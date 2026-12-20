@@ -29,7 +29,7 @@
     "@kit/ui": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "@types/react": "catalog:",
-    "date-fns": "^4.1.0",
+    "date-fns": "^4.4.0",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
